@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 30 (abuelos con sprite)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 31 (puertas en voto y hogar)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -983,6 +983,7 @@ function foeOn(k){var im=fimg(k);return !!(im&&im.complete&&im.naturalWidth>0);}
 function sprKind(t){
   if(stageIdx===0&&!phase2){if(t==='walker')return 'pol';if(t==='shooter')return 'oli';}
   if(stageIdx===1&&t==='shooter')return 'oli';
+  if(miniOn&&stageIdx===2){if(t==='walker')return 'pol';if(t==='shooter')return 'oli';}
   if(stageIdx===5&&(t==='walker'||t==='shooter'))return 'dam';
   return null;
 }
@@ -2407,8 +2408,14 @@ function drawHUD(){
 
 /* ===== puerta a la sala de votacion trucada (mini escena de la Decada Infame) ===== */
 var DOORX=2050,miniOn=false,doorDone=false,miniSave=null,miniWave=0,miniSpawnT=0,miniDoneT=0,doorDownPrev=false;
-function hasDoor(){return (stageIdx===0&&!phase2)||stageIdx===1;}
-function doorX(){return stageIdx===1?2500:2050;}
+var MINI={
+ 0:{dx:2050,lab:'CUARTO OSCURO',kinds:['walker','walker','jumper','shooter'],ni:'Cuarto oscuro',ti:'Entraste a una mesa de votación trucada. Vencé a los punteros y a las urnas amañadas para poder salir.',no:'¡Votos recuperados!',to:'Salís con la vida completa y disparo triple. Sin fraude, cada voto vale lo mismo.'},
+ 1:{dx:2500,lab:'GALPÓN',kinds:['shooter'],ni:'Campo sin derechos',ti:'Un galpón donde el peón trabaja sin descanso ni paga justa. Vencé a los patrones para salir.',no:'¡Derechos conquistados!',to:'Salís con la vida completa y disparo triple. El Estatuto del Peón fijó salario mínimo y descanso.'},
+ 2:{dx:2300,lab:'CUARTO DE VOTO',kinds:['walker','shooter','walker','shooter'],ni:'El cuarto de votación',ti:'Hasta 1947 las mujeres no podían votar. Abrite paso hasta la urna.',no:'¡Voto conquistado!',to:'Salís con la vida completa y disparo triple. La ley 13.010 (1947) les dio derechos políticos a las mujeres.'},
+ 5:{dx:3000,lab:'HOGAR',kinds:['walker','shooter'],ni:'El Hogar de ancianos',ti:'Antes la ayuda era caridad de la Sociedad de Beneficencia. Pasá entre las damas para abrir el Hogar.',no:'¡Hogar abierto!',to:'Salís con la vida completa y disparo triple. Los hogares de la Fundación ofrecían cama, comida y compañía.'}
+};
+function hasDoor(){return !!MINI[stageIdx]&&(stageIdx!==0||!phase2);}
+function doorX(){return MINI[stageIdx].dx;}
 function doorActive(){return state==='play'&&hasDoor()&&!miniOn&&!doorDone;}
 function drawDoor(){
   if(!hasDoor()||miniOn)return;
@@ -2421,7 +2428,7 @@ function drawDoor(){
   ctx.fillStyle='#8c7b6a';ctx.fillRect(sx-15,GY-30,30,2);ctx.fillRect(sx,GY-52,2,50);
   disc(sx+10,GY-26,1.8,'#e8c86a');
   rr(sx-27,GY-80,54,16,3,'#fff6d6',INK);
-  ctx.fillStyle=INK;ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText(doorDone?'ABIERTA':(stageIdx===1?'GALPÓN':'CUARTO OSCURO'),sx,GY-69);
+  ctx.fillStyle=INK;ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText(doorDone?'ABIERTA':MINI[stageIdx].lab,sx,GY-69);
   ctx.globalAlpha=1;
   if(!doorDone){
     var bob=Math.sin(frame/8)*3;
@@ -2437,12 +2444,12 @@ function startMini(){
   enemies=[];bullets=[];ebullets=[];pickups=[];expl=[];plats=[];spawns=[];gates=[];gateOn=false;allies=[];beams=[];
   camX=0;bossOn=true;carrierT=1e9;P.x=70;P.y=GY;P.vy=0;
   miniOn=true;miniWave=9;miniSpawnT=40;miniDoneT=0;sfx('alert');
-  announce=(stageIdx===1)?{w:{name:'Campo sin derechos',txt:'Un galpón donde el peón trabaja sin descanso ni paga justa. Vencé a los patrones para salir.',col:'#8c7b6a'},t:300}:{w:{name:'Cuarto oscuro',txt:'Entraste a una mesa de votación trucada. Vencé a los punteros y a las urnas amañadas para poder salir.',col:'#8c7b6a'},t:300};
+  announce={w:{name:MINI[stageIdx].ni,txt:MINI[stageIdx].ti,col:'#8c7b6a'},t:300};
 }
 function endMini(win){
   var v=miniSave;st=v.st;enemies=v.enemies;bullets=[];ebullets=[];pickups=v.pickups;expl=[];plats=v.plats;spawns=v.spawns;gates=v.gates;gateOn=v.gateOn;gateX=v.gateX;waveN=v.waveN;carrierT=v.carrierT;bossOn=v.bossOn;allies=v.allies;beams=[];
   camX=v.camX;P.x=doorX()+36;P.y=GY;P.vy=0;miniOn=false;miniSave=null;doorDone=true;sfx('pick');
-  if(win){P.hp=5;P.spread=900;announce={w:{name:stageIdx===1?'¡Derechos conquistados!':'¡Votos recuperados!',txt:stageIdx===1?'Salís con la vida completa y disparo triple. El Estatuto del Peón fijó salario mínimo y descanso.':'Salís con la vida completa y disparo triple. Sin fraude, cada voto vale lo mismo.',col:'#e8c86a'},t:300};}
+  if(win){P.hp=5;P.spread=900;announce={w:{name:MINI[stageIdx].no,txt:MINI[stageIdx].to,col:'#e8c86a'},t:300};}
 }
 function miniTick(){
   var live=0,i;
@@ -2450,7 +2457,7 @@ function miniTick(){
   if(miniWave>0){
     miniSpawnT--;
     if(miniSpawnT<=0){
-      var side=miniWave%2,t=pick(stageIdx===1?['shooter']:['walker','walker','jumper','shooter']),e=mkEnemy(t,side?W+14:-14);
+      var side=miniWave%2,t=pick(MINI[stageIdx].kinds),e=mkEnemy(t,side?W+14:-14);
       if(t==='shooter')e.x=side?W-70:70;
       e.wave=true;enemies.push(e);miniWave--;miniSpawnT=58;
     }
@@ -2458,6 +2465,28 @@ function miniTick(){
 }
 function drawMiniBG(){
   var i,x;
+  if(stageIdx===2){
+    ctx.fillStyle='#d9cce6';ctx.fillRect(0,0,W,GY);
+    ctx.fillStyle='#c7b6da';for(x=0;x<W;x+=46)ctx.fillRect(x,0,22,GY-30);
+    ctx.fillStyle='#8a6f9a';ctx.fillRect(0,GY-30,W,30);
+    ctx.fillStyle='#6b5846';ctx.fillRect(0,GY,W,H-GY);ctx.fillStyle='rgba(0,0,0,.16)';for(i=0;i<8;i++)ctx.fillRect(0,GY+8+i*8,W,1);
+    for(i=0;i<3;i++){var bx=W*(0.2+i*0.3);rr(bx-30,GY-100,60,100,3,'#f3ecf8',INK);ctx.fillStyle='#8a6f9a';ctx.fillRect(bx-26,GY-96,52,26);ctx.fillStyle='#fff';ctx.font='bold 9px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('VOTO',bx,GY-79);ctx.textAlign='left';}
+    rr(W/2-24,GY-52,48,52,3,'#8a6f9a',INK);rr(W/2-12,GY-62,24,12,2,'#fff6d6',INK);ctx.fillStyle=INK;ctx.fillRect(W/2-6,GY-58,12,2);
+    rr(W/2-90,GY-124,180,16,3,'#fff6d6',INK);ctx.fillStyle=INK;ctx.font='bold 9px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('LEY 13.010 · VOTO FEMENINO',W/2,GY-113);ctx.textAlign='left';
+    var vg3=ctx.createRadialGradient(W/2,GY*0.5,GY*0.4,W/2,GY*0.5,W*0.7);vg3.addColorStop(0,'rgba(0,0,0,0)');vg3.addColorStop(1,'rgba(0,0,0,.28)');ctx.fillStyle=vg3;ctx.fillRect(0,0,W,H);
+    return;
+  }
+  if(stageIdx===5){
+    ctx.fillStyle='#e6d9bd';ctx.fillRect(0,0,W,GY);
+    ctx.fillStyle='#cdbb95';for(x=0;x<W;x+=40)ctx.fillRect(x,0,2,GY-30);
+    ctx.fillStyle='#a58b5e';ctx.fillRect(0,GY-30,W,30);
+    ctx.fillStyle='#7a6a52';ctx.fillRect(0,GY,W,H-GY);ctx.fillStyle='rgba(0,0,0,.14)';for(x=0;x<W;x+=40)ctx.fillRect(x,GY+6,22,2);
+    for(i=0;i<3;i++){var cx2=W*(0.16+i*0.34);rr(cx2-16,GY-120,32,120,2,'#f2e8d0',INK);ctx.fillStyle='rgba(0,0,0,.08)';ctx.fillRect(cx2-4,GY-116,2,112);}
+    for(i=0;i<2;i++){var vx=W*(0.33+i*0.34);rr(vx-18,GY-96,36,48,3,'#bfe0ee',INK);ctx.fillStyle=INK;ctx.fillRect(vx-1,GY-96,2,48);ctx.fillRect(vx-18,GY-72,36,2);}
+    rr(W/2-100,GY-128,200,16,3,'#fff6d6',INK);ctx.fillStyle=INK;ctx.font='bold 9px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('SOCIEDAD DE BENEFICENCIA',W/2,GY-117);ctx.textAlign='left';
+    var vg4=ctx.createRadialGradient(W/2,GY*0.5,GY*0.4,W/2,GY*0.5,W*0.7);vg4.addColorStop(0,'rgba(0,0,0,0)');vg4.addColorStop(1,'rgba(0,0,0,.3)');ctx.fillStyle=vg4;ctx.fillRect(0,0,W,H);
+    return;
+  }
   if(stageIdx===1){
     ctx.fillStyle='#c9a46a';ctx.fillRect(0,0,W,GY);
     ctx.fillStyle='#a8814e';for(x=0;x<W;x+=34)ctx.fillRect(x,0,3,GY-30);
