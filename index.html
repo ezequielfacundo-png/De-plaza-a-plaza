@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 31 (puertas en voto y hogar)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 32 (modo prueba)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2701,7 +2701,22 @@ function loop(t){
 }
 
 /* ---------- entrada ---------- */
+var TESTM=/[?&]prueba/.test(location.search);
+function testSkip(){
+  if(!TESTM||(state!=='sign'&&state!=='talk'))return;
+  var z=(state==='sign')?(signCur&&signCur.qz):(talkCur&&talkCur.qz);
+  if(state==='talk'&&talkCur){talkCur.line=talkCur.c.d.length-1;}
+  if(z&&!z.done){z.done=true;z.autoT=1;}
+  else if(!z){trySkipSign();}
+}
+if(TESTM){
+  var tb=document.createElement('button');tb.textContent='Saltar pregunta (prueba) ▶▶';
+  tb.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99;display:none;padding:8px 12px;font:bold 12px DM Sans,sans-serif;background:#e8c86a;border:2px solid #1b1f3a;border-radius:10px;color:#1b1f3a';
+  tb.onclick=function(ev){ev.stopPropagation();testSkip();};document.body.appendChild(tb);
+  setInterval(function(){tb.style.display=(state==='sign'||state==='talk')?'block':'none';},150);
+}
 window.addEventListener('keydown',function(e){
+  if(TESTM&&e.code==='Escape'&&!e.repeat&&(state==='sign'||state==='talk')){testSkip();return;}
   if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat){
     if(state==='play'||state==='final')openOptions();
     else if(state==='paused')closeOptions();
