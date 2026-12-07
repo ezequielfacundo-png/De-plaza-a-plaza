@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 25 (cuarto oscuro)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 26 (galp&oacute;n del campo)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1130,7 +1130,7 @@ function moveP(minX,maxX){
 
 function updatePlay(){
   if(miniOn)miniTick();
-  else if(doorActive()){var dd=inp('down');if(dd&&!doorDownPrev&&P.onGround&&Math.abs(P.x-DOORX)<26)startMini();doorDownPrev=dd;}
+  else if(doorActive()){var dd=inp('down');if(dd&&!doorDownPrev&&P.onGround&&Math.abs(P.x-doorX())<26)startMini();doorDownPrev=dd;}
   moveP(camX+12,gateOn?camX+W-14:st.len-12);
   camX=Math.max(camX,Math.min(P.x-250,st.len-W,gateOn?gateX:1e9));
   /* tramos bloqueados: hay que despejar una oleada para seguir */
@@ -1940,7 +1940,7 @@ function drawLive(i){
   }
   /* gente de fondo: pocas y grises si esta destruido, mas y de colores al recuperarse */
   var fullBG=imgBG(i)&&imgBG(i).full;
-  n=fullBG?0:(dead?3:Math.round(3+rec*6));
+  n=0;
   for(k=0;k<n;k++){
     var dir=k%2?1:-1,sp=0.22+(k%3)*0.09;
     x=((((k*83+17)+frame*sp*dir-camX*0.45)%720)+720)%720-40;
@@ -1958,7 +1958,7 @@ function drawLive(i){
     ctx.fillStyle='rgba(59,58,54,.7)';ctx.fillRect(x-2+st2,y-4,2,4);ctx.fillRect(x+1-st2,y-4,2,4);}
   }
   /* tranvia que cruza */
-  if(!dead&&(stageIdx===0||stageIdx===1)){
+  if(false){
     var tp=(frame%1300)/1300;tx=-150+tp*(W+300);
     rr(tx,GY-26,86,22,4,'#e8d2a8',INK);ctx.fillStyle='#bfe0ee';for(k=0;k<4;k++)ctx.fillRect(tx+7+k*19,GY-22,13,8);
     ctx.fillStyle=INK;ctx.fillRect(tx+40,GY-34,1.5,8);ctx.fillRect(tx+34,GY-35,14,1.5);
@@ -2403,11 +2403,13 @@ function drawHUD(){
 
 /* ===== puerta a la sala de votacion trucada (mini escena de la Decada Infame) ===== */
 var DOORX=2050,miniOn=false,doorDone=false,miniSave=null,miniWave=0,miniSpawnT=0,miniDoneT=0,doorDownPrev=false;
-function doorActive(){return state==='play'&&stageIdx===0&&!phase2&&!miniOn&&!doorDone;}
+function hasDoor(){return (stageIdx===0&&!phase2)||stageIdx===1;}
+function doorX(){return stageIdx===1?2500:2050;}
+function doorActive(){return state==='play'&&hasDoor()&&!miniOn&&!doorDone;}
 function drawDoor(){
-  if(stageIdx!==0||phase2||miniOn)return;
-  var sx=DOORX-camX;if(sx<-60||sx>W+60)return;
-  var near=doorActive()&&Math.abs(P.x-DOORX)<26;
+  if(!hasDoor()||miniOn)return;
+  var sx=doorX()-camX;if(sx<-60||sx>W+60)return;
+  var near=doorActive()&&Math.abs(P.x-doorX())<26;
   ctx.fillStyle='rgba(10,12,28,.3)';ctx.beginPath();ctx.ellipse(sx,GY+1,22,3,0,0,6.3);ctx.fill();
   if(doorDone){ctx.globalAlpha=0.55;}
   rr(sx-20,GY-58,40,58,3,'#6b5846',INK);
@@ -2415,7 +2417,7 @@ function drawDoor(){
   ctx.fillStyle='#8c7b6a';ctx.fillRect(sx-15,GY-30,30,2);ctx.fillRect(sx,GY-52,2,50);
   disc(sx+10,GY-26,1.8,'#e8c86a');
   rr(sx-27,GY-80,54,16,3,'#fff6d6',INK);
-  ctx.fillStyle=INK;ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText(doorDone?'ABIERTA':'CUARTO OSCURO',sx,GY-69);
+  ctx.fillStyle=INK;ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText(doorDone?'ABIERTA':(stageIdx===1?'GALPÓN':'CUARTO OSCURO'),sx,GY-69);
   ctx.globalAlpha=1;
   if(!doorDone){
     var bob=Math.sin(frame/8)*3;
@@ -2427,16 +2429,16 @@ function drawDoor(){
 }
 function startMini(){
   miniSave={st:st,enemies:enemies,bullets:bullets,ebullets:ebullets,pickups:pickups,expl:expl,plats:plats,spawns:spawns,camX:camX,gates:gates,gateOn:gateOn,gateX:gateX,waveN:waveN,carrierT:carrierT,bossOn:bossOn,allies:allies,beams:beams};
-  st=Object.assign({},st,{len:W+1,info:[],short:'Cuarto oscuro'});
+  st=Object.assign({},st,{len:W+1,info:[]});
   enemies=[];bullets=[];ebullets=[];pickups=[];expl=[];plats=[];spawns=[];gates=[];gateOn=false;allies=[];beams=[];
   camX=0;bossOn=true;carrierT=1e9;P.x=70;P.y=GY;P.vy=0;
   miniOn=true;miniWave=9;miniSpawnT=40;miniDoneT=0;sfx('alert');
-  announce={w:{name:'Cuarto oscuro',txt:'Entraste a una mesa de votación trucada. Vencé a los punteros y a las urnas amañadas para poder salir.',col:'#8c7b6a'},t:300};
+  announce=(stageIdx===1)?{w:{name:'Campo sin derechos',txt:'Un galpón donde el peón trabaja sin descanso ni paga justa. Vencé a los patrones para salir.',col:'#8c7b6a'},t:300}:{w:{name:'Cuarto oscuro',txt:'Entraste a una mesa de votación trucada. Vencé a los punteros y a las urnas amañadas para poder salir.',col:'#8c7b6a'},t:300};
 }
 function endMini(win){
   var v=miniSave;st=v.st;enemies=v.enemies;bullets=[];ebullets=[];pickups=v.pickups;expl=[];plats=v.plats;spawns=v.spawns;gates=v.gates;gateOn=v.gateOn;gateX=v.gateX;waveN=v.waveN;carrierT=v.carrierT;bossOn=v.bossOn;allies=v.allies;beams=[];
-  camX=v.camX;P.x=DOORX+36;P.y=GY;P.vy=0;miniOn=false;miniSave=null;doorDone=true;sfx('pick');
-  if(win){P.hp=5;P.spread=900;announce={w:{name:'¡Votos recuperados!',txt:'Salís con la vida completa y disparo triple. Sin fraude, cada voto vale lo mismo.',col:'#e8c86a'},t:300};}
+  camX=v.camX;P.x=doorX()+36;P.y=GY;P.vy=0;miniOn=false;miniSave=null;doorDone=true;sfx('pick');
+  if(win){P.hp=5;P.spread=900;announce={w:{name:stageIdx===1?'¡Derechos conquistados!':'¡Votos recuperados!',txt:stageIdx===1?'Salís con la vida completa y disparo triple. El Estatuto del Peón fijó salario mínimo y descanso.':'Salís con la vida completa y disparo triple. Sin fraude, cada voto vale lo mismo.',col:'#e8c86a'},t:300};}
 }
 function miniTick(){
   var live=0,i;
@@ -2444,7 +2446,7 @@ function miniTick(){
   if(miniWave>0){
     miniSpawnT--;
     if(miniSpawnT<=0){
-      var side=miniWave%2,t=pick(['walker','walker','jumper','shooter']),e=mkEnemy(t,side?W+14:-14);
+      var side=miniWave%2,t=pick(stageIdx===1?['shooter']:['walker','walker','jumper','shooter']),e=mkEnemy(t,side?W+14:-14);
       if(t==='shooter')e.x=side?W-70:70;
       e.wave=true;enemies.push(e);miniWave--;miniSpawnT=58;
     }
@@ -2452,6 +2454,19 @@ function miniTick(){
 }
 function drawMiniBG(){
   var i,x;
+  if(stageIdx===1){
+    ctx.fillStyle='#c9a46a';ctx.fillRect(0,0,W,GY);
+    ctx.fillStyle='#a8814e';for(x=0;x<W;x+=34)ctx.fillRect(x,0,3,GY-30);
+    ctx.fillStyle='#7a5a36';ctx.fillRect(0,GY-150,W,6);ctx.fillRect(0,GY-90,W,6);
+    ctx.fillStyle='#d9b878';ctx.fillRect(0,GY-30,W,30);
+    ctx.fillStyle='#8a6a40';ctx.fillRect(0,GY,W,H-GY);
+    ctx.fillStyle='rgba(0,0,0,.14)';for(x=0;x<W;x+=40)ctx.fillRect(x,GY+6,22,2);
+    for(i=0;i<4;i++){var hx=W*(0.12+i*0.26);rr(hx-22,GY-40,44,40,4,'#e2c27a',INK);ctx.fillStyle='#b8943f';for(x=0;x<4;x++)ctx.fillRect(hx-20+x*10,GY-38,2,36);}
+    rr(W/2-84,GY-130,168,16,3,'#fff6d6',INK);ctx.fillStyle=INK;ctx.font='bold 9px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('SIN DESCANSO · SIN PAGA JUSTA',W/2,GY-119);ctx.textAlign='left';
+    var g2=ctx.createLinearGradient(0,0,0,GY);g2.addColorStop(0,'rgba(255,170,90,.28)');g2.addColorStop(1,'rgba(255,170,90,0)');ctx.fillStyle=g2;ctx.fillRect(0,0,W,GY);
+    var vg2=ctx.createRadialGradient(W/2,GY*0.5,GY*0.4,W/2,GY*0.5,W*0.7);vg2.addColorStop(0,'rgba(0,0,0,0)');vg2.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=vg2;ctx.fillRect(0,0,W,H);
+    return;
+  }
   ctx.fillStyle='#3d3a36';ctx.fillRect(0,0,W,GY);
   ctx.fillStyle='#4a463f';ctx.fillRect(0,GY-120,W,120);
   ctx.fillStyle='#2f2d2a';for(x=0;x<W;x+=46)ctx.fillRect(x,0,2,GY-120);
