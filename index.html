@@ -84,7 +84,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 37 (palanca y disparo r&aacute;pido)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 38 (enemigos del campo y Congreso)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -298,8 +298,8 @@ for(var si0=0;si0<STAGES.length;si0++)STAGES[si0].info=INFO[si0];
 /* ---------- estado ---------- */
 var TAGS=[
  {walker:'Oligarca liberal',jumper:'Jornada de 12 hs',flyer:'Sobre vacío',shooter:'Oligarca liberal'},
- {walker:'Sueldo flaco',jumper:'Moneda',flyer:'Inflación',shooter:'Ventanilla cerrada'},
- {walker:'Puerta cerrada',jumper:'Candado',flyer:'Voto anulado',shooter:'Cuarto oscuro'},
+ {walker:'Policía',jumper:'Moneda',flyer:'Inflación',shooter:'Patrón'},
+ {walker:'Policía',jumper:'Candado',flyer:'Voto anulado',shooter:'Opositor al voto'},
  {walker:'Microbio',jumper:'Virus',flyer:'Paludismo',shooter:'Sin hospital'},
  {walker:'Libro bloqueado',jumper:'Tintero seco',flyer:'Hoja tachada',shooter:'Reja'},
  {walker:'Dama de beneficencia',jumper:'Soledad',flyer:'Olvido',shooter:'Dama de beneficencia'}
@@ -987,8 +987,7 @@ function foeOn(k){var im=fimg(k);return !!(im&&im.complete&&im.naturalWidth>0);}
 function sprKind(t){
   if(stageIdx===0&&!phase2){if(t==='walker')return 'pol';if(t==='shooter')return 'oli';}
   if(stageIdx===0&&phase2&&(t==='walker'||t==='shooter'))return 'lib';
-  if(stageIdx===1&&t==='shooter')return 'oli';
-  if(miniOn&&stageIdx===2){if(t==='walker')return 'pol';if(t==='shooter')return 'oli';}
+  if(stageIdx===1||stageIdx===2){if(t==='walker')return 'pol';if(t==='shooter')return 'oli';}
   if(stageIdx===5&&(t==='walker'||t==='shooter'))return 'dam';
   return null;
 }
@@ -1022,7 +1021,7 @@ function drawCowSprite(e,sx,y,fl){
   drawFoeFrame('cow',fi,sx,y,face,fl,undefined);
 }
 function mkEnemy(t,x){
-  if(stageIdx===0&&phase2&&!miniOn&&(t==='jumper'||t==='flyer'))t=(t==='jumper')?'walker':'shooter';
+  if(((stageIdx===0&&phase2)||stageIdx===1||stageIdx===2)&&(t==='jumper'||t==='flyer'))t=(t==='jumper')?'walker':'shooter';
   var e={t:t,x:x,y:GY,w:14,h:22,hp:1,vx:0,vy:0,cd:rint(40,100),ph:Math.random()*6.28,fl:0,tag:((stageIdx===0&&!phase2)?TAGS0B:TAGS[stageIdx])[t]};
   if(t==='jumper'){e.w=18;e.h=18;e.hp=2;}
   if(t==='flyer'){e.w=20;e.h=12;e.y0=rnd(95,175);e.y=e.y0;e.vx=-1.2*dif().sp;}
