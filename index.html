@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 32 (modo prueba)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 33 (puerta m&aacute;s f&aacute;cil)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1132,7 +1132,7 @@ function moveP(minX,maxX){
 
 function updatePlay(){
   if(miniOn)miniTick();
-  else if(doorActive()){var dd=inp('down');if(dd&&!doorDownPrev&&P.onGround&&Math.abs(P.x-doorX())<26)startMini();doorDownPrev=dd;}
+  else if(doorActive()){var dd=inp('down');if(dd&&P.onGround&&Math.abs(P.x-doorX())<34)startMini();doorDownPrev=dd;}
   moveP(camX+12,gateOn?camX+W-14:st.len-12);
   camX=Math.max(camX,Math.min(P.x-250,st.len-W,gateOn?gateX:1e9));
   /* tramos bloqueados: hay que despejar una oleada para seguir */
@@ -2420,7 +2420,7 @@ function doorActive(){return state==='play'&&hasDoor()&&!miniOn&&!doorDone;}
 function drawDoor(){
   if(!hasDoor()||miniOn)return;
   var sx=doorX()-camX;if(sx<-60||sx>W+60)return;
-  var near=doorActive()&&Math.abs(P.x-doorX())<26;
+  var near=doorActive()&&Math.abs(P.x-doorX())<34;
   ctx.fillStyle='rgba(10,12,28,.3)';ctx.beginPath();ctx.ellipse(sx,GY+1,22,3,0,0,6.3);ctx.fill();
   if(doorDone){ctx.globalAlpha=0.55;}
   rr(sx-20,GY-58,40,58,3,'#6b5846',INK);
