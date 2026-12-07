@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 33 (puerta m&aacute;s f&aacute;cil)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 34 (bandera del liberalismo)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1038,7 +1038,7 @@ function nearestFoe(x,y,rng){
   return best;
 }
 function convert(e){
-  if(e.t==='boss'){e.hp-=2;e.fl=4;sfx('bosshit');if(e.hp<=0)killE(e);return;}
+  if(e.t==='boss'||e.t==='flag'){e.hp-=2;e.fl=4;sfx('bosshit');if(e.hp<=0)killE(e);return;}
   if(e.t==='carrier'){e.hp-=2;e.fl=4;if(e.hp<=0)killE(e);return;}
   if(e.conv)return;
   e.conv=420;e.fl=0;sfx('pick');
@@ -1091,8 +1091,8 @@ function hurtP(){
 function killE(e){
   if(e.spr&&foeOn(e.spr)){corpses.push({k:e.spr,x:e.x,y:e.y,face:(P&&P.x<e.x)?-1:1,t:45});}
   if(e.t==='carrier'){sfx('kill');expl.push({x:e.x,y:e.y,r:3,mr:20,c:'#f6d49a'});pickups.push({k:e.drop,x:e.x,y:e.y,life:1000,fall:true,vy:0});return;}
-  sfx(e.t==='boss'?'bossdie':'kill');
-  expl.push({x:e.x,y:e.y-e.h/2,r:3,mr:e.t==='boss'?46:18,c:'#f6d49a'});
+  sfx((e.t==='boss'||e.t==='flag')?'bossdie':'kill');
+  expl.push({x:e.x,y:e.y-e.h/2,r:3,mr:(e.t==='boss'||e.t==='flag')?46:18,c:'#f6d49a'});
   if(e.t!=='boss'&&Math.random()<0.2){pickups.push({k:Math.random()<0.5?'heal':'spread',x:e.x,y:Math.min(e.y-8,GY-10),life:600});}
 }
 function ebullet(x,y,tx,ty,sp,ang){
@@ -1206,6 +1206,17 @@ function updatePlay(){
     else if(e.t==='shooter'){
       e.cd--;
       if(e.cd<=0&&e.x>camX+10&&e.x<camX+W-10){ebullet(e.x,e.y-(e.spr?30:18),P.x,P.y-14,2.1*dif().bsp,0);e.cd=115;}
+    }
+    else if(e.t==='flag'){
+      e.ph++;var fm=(e.ph%300)<190;
+      if(fm){ /* rebota contra el piso */
+        e.vy+=0.36;e.y+=e.vy;e.x+=e.vx;
+        if(e.y>=GY){e.y=GY;e.vy=-(8.2+Math.random()*2.2);e.vx=(P.x<e.x?-1:1)*(1.6+Math.random()*1.2);sfx('hit');}
+      }else{ /* flota y tira monedas */
+        e.vy*=0.9;e.y+=((112+Math.sin(e.ph/14)*26)-e.y)*0.05;e.x+=(P.x<e.x?-0.7:0.7);
+        e.cd--;if(e.cd<=0){ebullet(e.x,e.y-16,P.x,P.y-14,2.2*dif().bsp,0);e.cd=46;}
+      }
+      if(e.x<34){e.x=34;e.vx=Math.abs(e.vx);}if(e.x>W-34){e.x=W-34;e.vx=-Math.abs(e.vx);}
     }
     else if(e.t==='boss'){
       e.ph+=0.022;e.x=e.base+Math.sin(e.ph)*70;e.cd--;
@@ -2319,12 +2330,39 @@ function drawBoss(e,sx,col){
     ctx.fillStyle=INK;ctx.fillRect(sx-20,y-72,14,5);ctx.fillRect(sx+6,y-72,14,5);ctx.fillStyle='#e07b7b';ctx.fillRect(sx-14,y-71,3,3);ctx.fillRect(sx+12,y-71,3,3);
   }
 }
+var FLAGC=null;
+function mkFlagCanvas(){
+  var c=document.createElement('canvas');c.width=64;c.height=38;var g=c.getContext('2d');
+  g.fillStyle='#1b2a6b';g.fillRect(0,0,64,38);
+  g.strokeStyle='#fff';g.lineWidth=8;g.beginPath();g.moveTo(0,0);g.lineTo(64,38);g.moveTo(64,0);g.lineTo(0,38);g.stroke();
+  g.strokeStyle='#c8102e';g.lineWidth=3;g.beginPath();g.moveTo(0,0);g.lineTo(64,38);g.moveTo(64,0);g.lineTo(0,38);g.stroke();
+  g.fillStyle='#fff';g.fillRect(26,0,12,38);g.fillRect(0,13,64,12);
+  g.fillStyle='#c8102e';g.fillRect(28,0,8,38);g.fillRect(0,15,64,8);
+  g.fillStyle='rgba(15,18,36,.88)';g.fillRect(2,13,60,12);
+  g.fillStyle='#fff6d6';g.font='bold 7.5px DM Sans, sans-serif';g.textAlign='center';g.fillText('LIBERALISMO',32,22);
+  g.strokeStyle='#0f1224';g.lineWidth=1.5;g.strokeRect(0.75,0.75,62.5,36.5);
+  return c;
+}
+function drawFlag(e,sx){
+  if(!FLAGC)FLAGC=mkFlagCanvas();
+  var cy=e.y-19;
+  ctx.fillStyle='rgba(10,12,28,.3)';var sh=Math.max(6,22-(GY-e.y)*0.12);ctx.beginPath();ctx.ellipse(sx,GY+1,sh,3,0,0,6.3);ctx.fill();
+  ctx.save();ctx.translate(sx,cy);ctx.rotate(Math.max(-0.3,Math.min(0.3,e.vx*0.06+e.vy*0.01)));
+  if(e.fl>0)ctx.globalAlpha=0.55;
+  for(var i=0;i<16;i++){var w=4,dy=Math.sin(frame/5+i*0.55)*2.6;ctx.drawImage(FLAGC,i*4,0,4,38,-32+i*4,-19+dy,4,38);}
+  ctx.globalAlpha=1;
+  if(e.fl>0){ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(-32,-19,64,38);}
+  ctx.restore();
+  rr(sx-30,e.y-52,60,7,3,'#fff',INK);ctx.fillStyle='#e07b7b';ctx.fillRect(sx-29,e.y-51,58*(Math.max(0,e.hp)/e.max),5);
+  ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(15,18,36,.9)';ctx.strokeText('Liberalismo',sx,e.y-58);ctx.fillStyle='#f6f1e4';ctx.fillText('Liberalismo',sx,e.y-58);ctx.textAlign='left';
+}
 function drawEnemy(e){
   var sx=e.x-camX;
   if(sx<-90||sx>W+90)return;
   if(e.t==='carrier'){drawCarrier(e,sx);return;}
   var col=e.fl>0?'#ffffff':st.foe;
   if(e.t!=='flyer'&&!e.spr){ctx.fillStyle='rgba(10,12,28,.34)';ctx.beginPath();ctx.ellipse(sx,GY+1,(e.t==='boss'?e.w*0.5:12),(e.t==='boss'?4:2.4),0,0,6.3);ctx.fill();}
+  if(e.t==='flag'){drawFlag(e,sx);return;}
   if(e.t==='boss'){
     drawBoss(e,sx,col);
     var bo=(stageIdx===5)?(foeOn('cow')?-12:-26):0;
@@ -2407,9 +2445,9 @@ function drawHUD(){
 }
 
 /* ===== puerta a la sala de votacion trucada (mini escena de la Decada Infame) ===== */
-var DOORX=2050,miniOn=false,doorDone=false,miniSave=null,miniWave=0,miniSpawnT=0,miniDoneT=0,doorDownPrev=false;
+var DOORX=2050,miniFlag=false,miniOn=false,doorDone=false,miniSave=null,miniWave=0,miniSpawnT=0,miniDoneT=0,doorDownPrev=false;
 var MINI={
- 0:{dx:2050,lab:'CUARTO OSCURO',kinds:['walker','walker','jumper','shooter'],ni:'Cuarto oscuro',ti:'Entraste a una mesa de votación trucada. Vencé a los punteros y a las urnas amañadas para poder salir.',no:'¡Votos recuperados!',to:'Salís con la vida completa y disparo triple. Sin fraude, cada voto vale lo mismo.'},
+ 0:{dx:2050,flag:true,lab:'CUARTO OSCURO',kinds:['walker','walker','jumper','shooter'],ni:'Cuarto oscuro',ti:'Entraste a una mesa de votación trucada. Vencé a los punteros y a las urnas amañadas para poder salir.',no:'¡Votos recuperados!',to:'Salís con la vida completa y disparo triple. Sin fraude, cada voto vale lo mismo.'},
  1:{dx:2500,lab:'GALPÓN',kinds:['shooter'],ni:'Campo sin derechos',ti:'Un galpón donde el peón trabaja sin descanso ni paga justa. Vencé a los patrones para salir.',no:'¡Derechos conquistados!',to:'Salís con la vida completa y disparo triple. El Estatuto del Peón fijó salario mínimo y descanso.'},
  2:{dx:2300,lab:'CUARTO DE VOTO',kinds:['walker','shooter','walker','shooter'],ni:'El cuarto de votación',ti:'Hasta 1947 las mujeres no podían votar. Abrite paso hasta la urna.',no:'¡Voto conquistado!',to:'Salís con la vida completa y disparo triple. La ley 13.010 (1947) les dio derechos políticos a las mujeres.'},
  5:{dx:3000,lab:'HOGAR',kinds:['walker','shooter'],ni:'El Hogar de ancianos',ti:'Antes la ayuda era caridad de la Sociedad de Beneficencia. Pasá entre las damas para abrir el Hogar.',no:'¡Hogar abierto!',to:'Salís con la vida completa y disparo triple. Los hogares de la Fundación ofrecían cama, comida y compañía.'}
@@ -2443,7 +2481,7 @@ function startMini(){
   st=Object.assign({},st,{len:W+1,info:[]});
   enemies=[];bullets=[];ebullets=[];pickups=[];expl=[];plats=[];spawns=[];gates=[];gateOn=false;allies=[];beams=[];
   camX=0;bossOn=true;carrierT=1e9;P.x=70;P.y=GY;P.vy=0;
-  miniOn=true;miniWave=9;miniSpawnT=40;miniDoneT=0;sfx('alert');
+  miniFlag=false;miniOn=true;miniWave=9;miniSpawnT=40;miniDoneT=0;sfx('alert');
   announce={w:{name:MINI[stageIdx].ni,txt:MINI[stageIdx].ti,col:'#8c7b6a'},t:300};
 }
 function endMini(win){
@@ -2461,7 +2499,13 @@ function miniTick(){
       if(t==='shooter')e.x=side?W-70:70;
       e.wave=true;enemies.push(e);miniWave--;miniSpawnT=58;
     }
-  }else if(live===0){miniDoneT++;if(miniDoneT>70)endMini(true);}
+  }else if(live===0){
+    if(MINI[stageIdx].flag&&!miniFlag){
+      miniFlag=true;var hp=Math.round(16*dif().hp);
+      enemies.push({t:'flag',x:W/2,y:110,w:54,h:34,hp:hp,max:hp,vx:2,vy:0,cd:50,ph:0,fl:0,tag:'Liberalismo'});sfx('alert');
+      announce={w:{name:'¡El liberalismo!',txt:'La bandera del libre mercado rebota por todo el cuarto. Derribala para recuperar las urnas.',col:'#c8102e'},t:260};
+    }else{miniDoneT++;if(miniDoneT>70)endMini(true);}
+  }
 }
 function drawMiniBG(){
   var i,x;
