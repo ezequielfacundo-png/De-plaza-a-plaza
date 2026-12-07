@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 28 (damas de beneficencia)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 29 (vaca de frente, abuelas)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1012,7 +1012,7 @@ function drawCorpses(){
 }
 function drawCowSprite(e,sx,y,fl){
   var face=(P&&P.x<e.x)?-1:1,fi=(e.cd<14)?10:Math.floor(frame/6)%6;
-  drawFoeFrame('cow',fi,sx,y,-face,fl,undefined);
+  drawFoeFrame('cow',fi,sx,y,face,fl,undefined);
 }
 function mkEnemy(t,x){
   var e={t:t,x:x,y:GY,w:14,h:22,hp:1,vx:0,vy:0,cd:rint(40,100),ph:Math.random()*6.28,fl:0,tag:((stageIdx===0&&!phase2)?TAGS0B:TAGS[stageIdx])[t]};
@@ -2068,7 +2068,7 @@ var FOEM={"oli": [[0, 6, 55, 91, 28.8], [57, 6, 54, 91, 28.5], [113, 6, 54, 91, 
 
 
 var PORTMAP={'Estudiante':0,'Estudiante obrero':0,'Mujer argentina':1,'Delegada del Partido Peronista Femenino':1,'Obrera de fábrica':1,'Trabajadora social':1,'Vecina del barrio':1,'Votante por primera vez':1,'Enfermera':1,'Médica sanitarista':1,
- 'Peón rural':2,'Delegado sindical':2,'Obrero metalúrgico':2,'Ferroviario':2,'Abuelo jubilado':2,'Abuela del hogar':3,'Jubilada':3,'Profesor universitario':4};
+ 'Peón rural':2,'Delegado sindical':2,'Obrero metalúrgico':2,'Ferroviario':2,'Profesor universitario':4};
 var portImg=new Image();portImg.src=IMGS.port;
 /* personajes jugables con hoja de sprites: indices de cada animacion */
 var CHR=[
