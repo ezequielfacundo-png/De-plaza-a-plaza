@@ -14,7 +14,7 @@ Juego de historia argentina para el celular y la compu, al estilo de los clásic
   |---|---|
   | Aguinaldo | Triángulos dorados que pegan el doble |
   | Vacaciones pagas | Sombrillitas lanzadas en arco que atraviesan varios obstáculos |
-  | Derecho jubilatorio | Pelucas canosas que persiguen a los obstáculos |
+  | Derecho jubilatorio | Bastones de jubilados que giran y persiguen a los obstáculos |
   | Derecho sanitario | Cruces que atraviesan obstáculos y devuelven 2 corazones |
   | Rayo peronizador | Rayo azul: los obstáculos tocados dejan de atacarte y se pasan de tu lado |
 
