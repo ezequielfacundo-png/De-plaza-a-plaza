@@ -2,8 +2,9 @@
 
 Juego de historia argentina para el celular y la compu, al estilo de los clásicos de correr y disparar (tipo Contra o Metal Slug). Va del 17 de octubre de 1945 al bombardeo de Plaza de Mayo del 16 de junio de 1955.
 
-- **5 etapas** con una conquista social cada una: derechos laborales, salarios y jubilaciones, voto femenino, salud pública, y universidad gratuita con la Constitución de 1949. Cada etapa tiene su escenario con texturas, sus enemigos, su jefe y un aliado propios.
-- **Etapa final:** 16 de junio de 1955. No se puede ganar: es un nivel para entender qué pasó. Termina con una ficha histórica, un recuadro con los aspectos discutidos del período y tres preguntas para reflexionar.
+- **5 etapas** con una conquista social cada una: derechos laborales, salarios y jubilaciones, voto femenino, salud pública, y universidad gratuita con la Constitución de 1949. Cada etapa es larga (unos 3 a 5 minutos), con su escenario con texturas, sus enemigos, dos tramos bloqueados que hay que despejar, su jefe y un aliado propios.
+- **Carteles explicativos:** 5 por etapa. Al llegar, el juego se detiene y explica el contexto histórico para quien no sabe nada del tema. Se pueden desactivar en Opciones. Antes de empezar hay una ficha sobre quién fue Perón y un glosario.
+- **Etapa final:** 16 de junio de 1955. No se puede ganar: el personaje muere sí o sí. Tiene sangre y personas caídas en estilo de píxeles, por eso antes aparece un aviso con la opción de saltearlo. Termina con una ficha histórica, un recuadro con los aspectos discutidos del período y tres preguntas para reflexionar.
 - **3 protagonistas:** Descamisado, Obrera y Peón rural.
 - **Música:** una melodía original estilo arcade en las etapas. Al derrotar a un jefe suena la **Marcha Peronista** (audio incluido en `audio/`).
 - **Opciones:** vida infinita (viene activada), dificultad, disparo automático, controles en pantalla (mostrar, ocultar, transparencia y tamaño), volumen de música y efectos.
@@ -30,7 +31,8 @@ En el celular se usan los botones táctiles (se pueden ocultar o volver transpar
 ## Estructura
 
 ```
-index.html                 el juego completo
+index.html                 el juego publicado (generado: incluye la marcha)
+src/juego.html             código del juego (editá este)
 audio/marcha.mp3           fragmento de 30 s que suena al vencer a un jefe
 audio/marcha_completa.mp3  original completo (respaldo)
 audio/LEEME.txt            cómo cambiar el fragmento
@@ -39,7 +41,7 @@ tools/embed_audio.py       regenera la versión de dist/
 docs/FUENTES.md            fuentes históricas
 ```
 
-Para regenerar la versión de un solo archivo después de cambiar el audio o el juego: `python3 tools/embed_audio.py`.
+Después de cambiar el juego (`src/juego.html`) o el audio, corré `python3 tools/embed_audio.py`: regenera `index.html` y la copia de `dist/`.
 
 ## Aclaraciones
 
