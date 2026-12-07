@@ -38,7 +38,7 @@ body.ctl-hide #ctl{display:none}
 .chip.sel{background:var(--gold)}
 .charbtn{display:flex;flex-direction:column;align-items:center;border:2px solid var(--ink);border-radius:10px;background:var(--bone);padding:4px 8px 6px;cursor:pointer;font:700 12px 'DM Sans',system-ui,sans-serif;color:var(--ink)}
 .charbtn.sel{background:var(--gold)}
-.charbtn canvas{width:56px;height:84px;aspect-ratio:auto;border:0;border-radius:0;background:transparent}
+.charbtn canvas{width:72px;height:90px;aspect-ratio:auto;border:0;border-radius:0;background:transparent}
 .prev{display:flex;gap:10px;justify-content:center;align-items:flex-end;padding:8px 0 2px}
 #ctl .grp{display:flex;gap:10px}
 .btn{width:calc(66px*var(--ctl-sc,1));height:calc(66px*var(--ctl-sc,1));opacity:var(--ctl-op,.85);border-radius:50%;border:3px solid var(--ink);background:var(--peach);color:var(--ink);font:700 12px 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 26 (galp&oacute;n del campo)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 27 (sin cortes)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -228,7 +228,7 @@ var INFO=[
    'No se trata solo de comer algo: se habla de una comida que cuide el cuerpo de quien ya no puede trabajar ni cocinar como antes.']},
   {t:'Estación 4 · Vestido',b:[
    'El cuarto derecho es el vestido: ropa decorosa y apropiada al clima.',
-   'La Fundación entregaba ropa, calzado y frazadas, entre otras ayudas. Sus críticos señalan que esa ayuda dependía de una sola figura y no de un sistema público estable; sus defensores recuerdan que llegaba a quienes nadie atendía.']},
+   'La Fundación entregaba ropa, calzado y frazadas, entre otras ayudas. Llegaba a quienes antes nadie atendía.']},
   {t:'Estación 5 · Salud física',b:[
    'El quinto derecho es el cuidado de la salud física: asistencia médica completa para las personas mayores.',
    'Se conecta con el plan de hospitales y de salud pública que ya viste: la salud empieza a pensarse como un derecho y no como un favor.']},
@@ -389,7 +389,7 @@ var NPCS=[
   {n:'Trabajadora social',o:{skin:'#c9966d',hair:'#3a2a22',top:'#ffffff',sleeves:true,pants:'#9fb8d8',skirt:'#9fb8d8',hat:'scarf',extra:'book'},d:[
    'Recorro los barrios para saber quién necesita ayuda: ropa, medicinas, un techo.',
    'Hasta 1946 la ayuda social estaba en manos de la Sociedad de Beneficencia, que dirigían señoras de familias ricas. Ese año el gobierno la intervino y después nació la Fundación.',
-   'La Fundación respondía rápido y con pocos trámites. Pero hay críticas: se dice que todo dependía de una sola figura y que las cuentas no eran claras. Las dos cosas forman parte de la historia.']},
+   'La Fundación respondía rápido y con pocos trámites, y llegaba a barrios donde antes casi nadie llegaba.']},
   {n:'Abuelo jubilado',ally:true,o:{skin:'#c9966d',hair:'#d8d8d8',top:'#9fb0a0',sleeves:true,pants:'#6f7a86',hat:'gorra',extra:'cane'},d:[
    'Trabajé cuarenta años en el puerto. Hoy tengo mi jubilación y un lugar tranquilo donde descansar.',
    'Los diez derechos de la ancianidad dicen algo simple: la vejez merece cuidado y respeto.',
@@ -713,7 +713,7 @@ var QN=[
  ],
  [
   ['¿Qué le da el Hogar a la abuela?','Una cama, comida caliente y compañía','Un puesto en una fábrica','Un pasaje para viajar'],
-  ['¿Qué crítica menciona la trabajadora social sobre la Fundación?','Que todo dependía de una sola figura y las cuentas no eran claras','Que nadie recibió ayuda','Que la ayuda era siempre demasiado lenta'],
+  ['¿En manos de quién estuvo la ayuda social hasta 1946?','De la Sociedad de Beneficencia, que dirigían señoras de familias ricas','De la Fundación Eva Perón','De los sindicatos'],
   ['¿Qué dicen los diez derechos de la ancianidad?','Que la vejez merece cuidado y respeto','Que cada uno debe arreglarse solo','Que hay que dejar de trabajar a los 40']
  ]
 ];
@@ -1416,14 +1416,14 @@ function endFinal(mode){
 /* ---------- tarjetas y menú ---------- */
 function charHtml(){
   var h='<div class="chips" style="gap:8px">';
-  for(var i=0;i<3;i++)h+='<button class="charbtn'+(opt.ch===i?' sel':'')+'" data-act="ch:'+i+'"><canvas class="pv" data-n="'+i+'" width="56" height="84"></canvas>'+PLN[i]+'</button>';
+  for(var i=0;i<3;i++)h+='<button class="charbtn'+(opt.ch===i?' sel':'')+'" data-act="ch:'+i+'"><canvas class="pv" data-n="'+i+'" width="72" height="90"></canvas>'+PLN[i]+'</button>';
   return h+'</div>';
 }
 function drawPreviews(){
   var cs=card.querySelectorAll('canvas.pv'),o=ctx;
   for(var i=0;i<cs.length;i++){
-    var c2=cs[i].getContext('2d');c2.clearRect(0,0,56,84);
-    ctx=c2;c2.save();c2.scale(2,2);var pn=parseInt(cs[i].getAttribute('data-n'),10);if(charOn(pn))drawHero(14,40,1,false,1,0,{},pn);else person(14,40,1,false,1,0,PL[pn]);c2.restore();
+    var c2=cs[i].getContext('2d');c2.clearRect(0,0,72,90);
+    ctx=c2;c2.save();c2.scale(1.8,1.8);var pn=parseInt(cs[i].getAttribute('data-n'),10);if(charOn(pn))drawHero(20,46,1,false,1,0,{},pn);else person(20,46,1,false,1,0,PL[pn]);c2.restore();
   }
   ctx=o;
 }
