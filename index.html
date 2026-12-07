@@ -43,6 +43,12 @@ body.ctl-hide #ctl{display:none}
 #ctl .grp{display:flex;gap:10px}
 .btn{width:calc(66px*var(--ctl-sc,1));height:calc(66px*var(--ctl-sc,1));opacity:var(--ctl-op,.85);border-radius:50%;border:3px solid var(--ink);background:var(--peach);color:var(--ink);font:700 12px 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
 .btn.on{background:var(--gold)}
+.stick{position:relative;width:calc(128px*var(--ctl-sc,1));height:calc(128px*var(--ctl-sc,1));border-radius:50%;border:3px solid var(--ink);background:rgba(246,241,228,.55);opacity:var(--ctl-op,.85);touch-action:none;flex:none}
+.stick .ar{position:absolute;font-size:calc(14px*var(--ctl-sc,1));color:var(--ink);opacity:.55;line-height:1}
+.stick .u{top:6%;left:50%;transform:translateX(-50%)}.stick .d{bottom:6%;left:50%;transform:translateX(-50%)}
+.stick .l{left:6%;top:50%;transform:translateY(-50%)}.stick .r{right:6%;top:50%;transform:translateY(-50%)}
+.stick .knob{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:var(--peach);border:3px solid var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.stick.on .knob{background:var(--gold)}
 .btn.fire{background:var(--rose);width:calc(76px*var(--ctl-sc,1));height:calc(76px*var(--ctl-sc,1))}
 .btn.jump{background:var(--mint)}
 .btn.aim{background:var(--lav)}
@@ -52,8 +58,9 @@ body.ctl-hide #ctl{display:none}
   #wrap{margin:0 auto;width:min(100vw, calc(100vh * var(--ar,1.7778)));width:min(100vw, calc(100dvh * var(--ar,1.7778)))}
   canvas{border-width:0;border-radius:0}
   #ctl{position:absolute;left:0;right:0;bottom:0;padding:6px 14px;pointer-events:none}
-  #ctl .btn{pointer-events:auto;width:calc(58px*var(--ctl-sc,1));height:calc(58px*var(--ctl-sc,1))}
-  #ctl .btn.fire{width:calc(68px*var(--ctl-sc,1));height:calc(68px*var(--ctl-sc,1))}
+  #ctl .btn{pointer-events:auto;width:calc(64px*var(--ctl-sc,1));height:calc(64px*var(--ctl-sc,1))}
+  #ctl .btn.fire{width:calc(84px*var(--ctl-sc,1));height:calc(84px*var(--ctl-sc,1))}
+  #ctl .stick{pointer-events:auto;width:calc(112px*var(--ctl-sc,1));height:calc(112px*var(--ctl-sc,1))}
   #gear{top:8px;right:auto;left:50%;margin-left:-17px}
 }
 footer{max-width:960px;margin:10px auto;padding:10px 14px;background:var(--ink);color:var(--bone);font-size:12px;text-align:center;border-radius:8px}
@@ -77,7 +84,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 36 (angelito con sprite)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 37 (palanca y disparo r&aacute;pido)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -86,12 +93,9 @@ noscript{display:block;padding:20px;text-align:center}
   <button id="gear" type="button" aria-label="Opciones y pausa">&#9881;</button>
   <div id="ctl">
     <div class="grp">
-      <button class="btn" id="bL" type="button">&#9664;</button>
-      <button class="btn" id="bR" type="button">&#9654;</button>
+      <div class="stick" id="stick"><span class="ar u">&#9650;</span><span class="ar d">&#9660;</span><span class="ar l">&#9664;</span><span class="ar r">&#9654;</span><div class="knob" id="knob"></div></div>
     </div>
     <div class="grp">
-      <button class="btn aim" id="bU" type="button">APUNTAR<br>&#9650;</button>
-      <button class="btn duck" id="bD" type="button">AGACHAR<br>&#9660;</button>
       <button class="btn jump" id="bJ" type="button">SALTAR</button>
       <button class="btn fire" id="bF" type="button">FUEGO</button>
     </div>
@@ -608,7 +612,7 @@ function pollPad(){
 function inp(k){
   if(k==='left')return keys.ArrowLeft||keys.KeyA||touch.left||gp.left;
   if(k==='right')return keys.ArrowRight||keys.KeyD||touch.right||gp.right;
-  if(k==='jump')return keys.Space||keys.KeyX||keys.KeyK||touch.jump||gp.jump||keys.ArrowUp||keys.KeyW||touch.up||gp.up;
+  if(k==='jump')return keys.Space||keys.KeyX||keys.KeyK||touch.jump||gp.jump||keys.ArrowUp||keys.KeyW||gp.up;
   if(k==='fire')return keys.KeyZ||keys.KeyJ||keys.KeyC||touch.fire||gp.fire;
   if(k==='up')return keys.ArrowUp||keys.KeyW||touch.up||gp.up;
   if(k==='down')return keys.ArrowDown||keys.KeyS||touch.down||gp.down;
@@ -1079,7 +1083,7 @@ function fireP(){
     }
     else bullets.push({k:'base',x:ox,y:oy,vx:c*7.5,vy:sn*7.5,life:70,dmg:1,sz:4,pierce:0});
   }
-  P.cd=(w==='base')?(P.spread>0?11:9):(w==='aguinaldo'?11:(w==='vacaciones'?17:(w==='jubilatorio'?18:11)));
+  P.cd=(w==='base')?(P.spread>0?6:5):(w==='aguinaldo'?7:(w==='vacaciones'?11:(w==='jubilatorio'?12:7)));
   sfx(w==='base'?'shoot':'shoot2');
 }
 function hurtP(){
@@ -1510,8 +1514,8 @@ function optionsHtml(){
      '<small>Si los ocultás, jugás con teclado. Transparentes se siguen pudiendo tocar.</small>'+
      '<div style="margin-top:8px">Transparencia: <span id="oOpv">'+opt.op+'</span>%<input type="range" id="oOp" min="15" max="100" step="5" value="'+opt.op+'"></div>'+
      '<div style="margin-top:6px">Tamaño: <span id="oSzv">'+opt.sz+'</span>%<input type="range" id="oSz" min="70" max="140" step="5" value="'+opt.sz+'"></div>'+
-     '<div class="prev"><button class="btn" type="button">&#9664;</button><button class="btn" type="button">&#9654;</button><button class="btn jump" type="button">SALTAR</button><button class="btn fire" type="button">FUEGO</button></div>'+
-     '<small>Así se ven los botones.</small></div>';
+     '<div class="prev"><div class="stick"><span class="ar u">&#9650;</span><span class="ar d">&#9660;</span><span class="ar l">&#9664;</span><span class="ar r">&#9654;</span><div class="knob"></div></div><button class="btn jump" type="button">SALTAR</button><button class="btn fire" type="button">FUEGO</button></div>'+
+     '<small>Así se ven los controles: palanca a la izquierda (arriba apunta, abajo agacha).</small></div>';
   h+='<button class="go" data-act="optback">Volver</button>';
   return h;
 }
@@ -2797,7 +2801,23 @@ function bind(id,k){
   el.addEventListener('contextmenu',function(e){e.preventDefault();});
 }
 fitCanvas();window.addEventListener('load',fitCanvas);
-bind('bL','left');bind('bR','right');bind('bJ','jump');bind('bF','fire');bind('bU','up');bind('bD','down');
+bind('bJ','jump');bind('bF','fire');
+(function(){
+  var st=document.getElementById('stick'),kn=document.getElementById('knob'),pid=null;
+  function upd(e){
+    var r=st.getBoundingClientRect(),R=r.width/2,cx=r.left+R,cy=r.top+R,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.sqrt(dx*dx+dy*dy),m=R*0.62;
+    if(d>m){dx=dx/d*m;dy=dy/d*m;}
+    kn.style.transform='translate('+dx+'px,'+dy+'px)';
+    var t=R*0.2;
+    touch.left=dx<-t;touch.right=dx>t;touch.up=dy<-t*1.1;touch.down=dy>t*1.1;
+  }
+  function rel(){pid=null;st.classList.remove('on');kn.style.transform='';touch.left=touch.right=touch.up=touch.down=false;}
+  st.addEventListener('pointerdown',function(e){e.preventDefault();pid=e.pointerId;try{st.setPointerCapture(pid);}catch(x){}st.classList.add('on');upd(e);});
+  st.addEventListener('pointermove',function(e){if(e.pointerId===pid){e.preventDefault();upd(e);}});
+  st.addEventListener('pointerup',function(e){if(e.pointerId===pid)rel();});
+  st.addEventListener('pointercancel',function(e){if(e.pointerId===pid)rel();});
+  st.addEventListener('contextmenu',function(e){e.preventDefault();});
+})();
 ['click','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,ensureAudio,{passive:true});});
 document.addEventListener('gesturestart',function(e){e.preventDefault();});
 
