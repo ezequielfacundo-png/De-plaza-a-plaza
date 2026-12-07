@@ -528,7 +528,7 @@ function pollPad(){
 function inp(k){
   if(k==='left')return keys.ArrowLeft||keys.KeyA||touch.left||gp.left;
   if(k==='right')return keys.ArrowRight||keys.KeyD||touch.right||gp.right;
-  if(k==='jump')return keys.Space||keys.KeyX||keys.KeyK||touch.jump||gp.jump;
+  if(k==='jump')return keys.Space||keys.KeyX||keys.KeyK||touch.jump||gp.jump||gp.up;
   if(k==='fire')return keys.KeyZ||keys.KeyJ||keys.KeyC||touch.fire||gp.fire;
   if(k==='up')return keys.ArrowUp||keys.KeyW||touch.up||gp.up;
   return false;
