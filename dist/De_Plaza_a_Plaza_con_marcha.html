@@ -46,6 +46,7 @@ body.ctl-hide #ctl{display:none}
 .btn.fire{background:var(--rose);width:calc(76px*var(--ctl-sc,1));height:calc(76px*var(--ctl-sc,1))}
 .btn.jump{background:var(--mint)}
 .btn.aim{background:var(--lav)}
+.btn.duck{background:var(--sky)}
 @media (orientation:landscape) and (max-height:520px){
   header,footer{display:none}
   #wrap{margin:0 auto;width:min(100vw, calc(100vh * 16 / 9));width:min(100vw, calc(100dvh * 16 / 9))}
@@ -76,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 7 (n&iacute;tida)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 8 (agacharse)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -90,6 +91,7 @@ noscript{display:block;padding:20px;text-align:center}
     </div>
     <div class="grp">
       <button class="btn aim" id="bU" type="button">APUNTAR<br>&#9650;</button>
+      <button class="btn duck" id="bD" type="button">AGACHAR<br>&#9660;</button>
       <button class="btn jump" id="bJ" type="button">SALTAR</button>
       <button class="btn fire" id="bF" type="button">FUEGO</button>
     </div>
@@ -342,7 +344,7 @@ var signSeen=[],parts=[],splats=[],tracers=[],shake=0,deathT=0,CARPET=3300;
 var state='title';
 var P,enemies,bullets,ebullets,pickups,expl,plats,spawns,civs,bombs,planes,trolley;
 var camX=0,frame=0,st=null,stageIdx=0,bannerT=0,clearT=0,finalT=0,bossOn=false,hitCivs=0;
-var keys={},touch={left:false,right:false,jump:false,fire:false,up:false};
+var keys={},touch={left:false,right:false,jump:false,fire:false,up:false,down:false};
 var prevState='title';
 var gear=document.getElementById('gear'),gearOn=false;
 var WEAPONS={
@@ -502,13 +504,13 @@ document.addEventListener('visibilitychange',function(){
 });
 
 
-function newPlayer(x){return {x:x,y:GY,vx:0,vy:0,face:1,hp:5,inv:0,cd:0,spread:0,wp:'base',wt:0,onGround:true,jh:false,aimx:1,aimy:0,moving:false};}
+function newPlayer(x){return {x:x,y:GY,vx:0,vy:0,face:1,hp:5,inv:0,cd:0,spread:0,wp:'base',wt:0,onGround:true,jh:false,aimx:1,aimy:0,moving:false,duck:false};}
 
 /* joystick / control de consola (Gamepad API): stick o cruceta, A/B saltar, X/Y/gatillos disparar, Start pausa */
-var gp={left:false,right:false,jump:false,fire:false,up:false,start:false},gpWas=false,gpUpWas=false,gpDnWas=false,gpJWas=false;
+var gp={left:false,right:false,jump:false,fire:false,up:false,down:false,start:false},gpWas=false,gpUpWas=false,gpDnWas=false,gpJWas=false;
 function pollPad(){
   var pads=null;try{pads=navigator.getGamepads?navigator.getGamepads():null;}catch(e){}
-  gp.left=gp.right=gp.jump=gp.fire=gp.up=false;var st0=false,dn0=false;
+  gp.left=gp.right=gp.jump=gp.fire=gp.up=gp.down=false;var st0=false,dn0=false;
   if(pads){for(var i=0;i<pads.length;i++){var g=pads[i];if(!g||!g.connected)continue;
     var ax=g.axes[0]||0,ay=g.axes[1]||0,bt=function(n){return g.buttons[n]&&g.buttons[n].pressed;};
     var ax2=g.axes[2]||0,ay2=g.axes[3]||0,hat=g.axes.length>9?g.axes[9]:3.3;
@@ -534,6 +536,7 @@ function pollPad(){
     else if(state==='paused')closeOptions();
     else if(state==='sign'||state==='talk')trySkipSign();
   }
+  gp.down=dn0;
   if(state==='sign'||state==='talk'){
     if(gp.up&&!gpUpWas)qMove(-1);
     if(dn0&&!gpDnWas)qMove(1);
@@ -548,6 +551,7 @@ function inp(k){
   if(k==='jump')return keys.Space||keys.KeyX||keys.KeyK||touch.jump||gp.jump||keys.ArrowUp||keys.KeyW||touch.up||gp.up;
   if(k==='fire')return keys.KeyZ||keys.KeyJ||keys.KeyC||touch.fire||gp.fire;
   if(k==='up')return keys.ArrowUp||keys.KeyW||touch.up||gp.up;
+  if(k==='down')return keys.ArrowDown||keys.KeyS||touch.down||gp.down;
   return false;
 }
 
@@ -849,9 +853,9 @@ function convert(e){
 }
 function fireP(){
   var dx=P.face,dy=0;
-  if(inp('up')){ if(inp('left')||inp('right')){dx=P.face*0.7;dy=-0.7;} else {dx=0;dy=-1;} }
+  if(inp('up')&&!P.duck){ if(inp('left')||inp('right')){dx=P.face*0.7;dy=-0.7;} else {dx=0;dy=-1;} }
   P.aimx=dx;P.aimy=dy;
-  var ox=P.x+dx*10,oy=P.y-18+dy*10,base=Math.atan2(dy,dx);
+  var ox=P.x+dx*10,oy=P.y-(P.duck?9:18)+dy*10,base=Math.atan2(dy,dx);
   var angs=P.spread>0?[base-0.22,base,base+0.22]:[base],i,w=P.wp||'base';
   if(w==='rayo'){
     var len=520,x1=ox+Math.cos(base)*len,y1=oy+Math.sin(base)*len;
@@ -867,8 +871,8 @@ function fireP(){
     else if(w==='jubilatorio')bullets.push({k:'peluca',x:ox,y:oy,vx:c*3.4,vy:sn*3.4,life:160,dmg:2,sz:10,pierce:0,home:true});
     else if(w==='vacaciones'){
       var up=(dy<-0.5)?1.5:1;
-      bullets.push({k:'sombrilla',x:ox,y:oy,vx:P.face*(dy<-0.5?0.8:3.4),vy:-5.2*up,g:0.2,life:120,dmg:1,sz:11,pierce:4,hit:[]});
-      if(i===angs.length-1)bullets.push({k:'sombrilla',x:ox,y:oy,vx:P.face*(dy<-0.5?1.4:5.2),vy:-4.2*up,g:0.2,life:120,dmg:1,sz:11,pierce:4,hit:[]});
+      bullets.push({k:'sombrilla',x:ox,y:oy,vx:P.face*(dy<-0.5?0.8:6.2),vy:(dy<-0.5?-5.2*up:-0.4),g:(dy<-0.5?0.2:0.009),life:130,dmg:1,sz:13,pierce:5,hit:[]});
+      if(i===angs.length-1)bullets.push({k:'sombrilla',x:ox,y:oy,vx:P.face*(dy<-0.5?1.4:4.4),vy:(dy<-0.5?-4.2*up:-1.5),g:(dy<-0.5?0.2:0.035),life:130,dmg:1,sz:13,pierce:5,hit:[]});
     }
     else bullets.push({k:'base',x:ox,y:oy,vx:c*7.5,vy:sn*7.5,life:70,dmg:1,sz:4,pierce:0});
   }
@@ -893,11 +897,13 @@ function ebullet(x,y,tx,ty,sp,ang){
   var a=Math.atan2(ty-y,tx-x)+(ang||0);
   ebullets.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp});
 }
-function pbox(){return {x:P.x-7,y:P.y-26,w:14,h:26};}
+function pbox(){var h=P.duck?14:26;return {x:P.x-7,y:P.y-h,w:14,h:h};}
 function ebox(e){return {x:e.x-e.w/2,y:e.y-e.h,w:e.w,h:e.h};}
 
 function moveP(minX,maxX){
   var l=inp('left'),r=inp('right');
+  P.duck=!!(P.onGround&&inp('down')&&!inp('jump')&&!inp('up'));
+  if(P.duck){if(l)P.face=-1;if(r)P.face=1;l=r=false;}
   P.vx=0;P.moving=false;
   if(l){P.vx=-2.3;P.face=-1;P.moving=true;}
   if(r){P.vx=2.3;P.face=1;P.moving=true;}
@@ -1247,7 +1253,7 @@ function showTitle(){
   var h='<span class="tag">Historia Argentina Reciente · 1945-1955</span><h2>De Plaza a Plaza</h2>'+
   '<p>Empieza con una Plaza de Mayo llena de trabajadores el 17 de octubre de 1945 y termina con otra Plaza de Mayo, bombardeada, el 16 de junio de 1955. En el medio, diez años que cambiaron la Argentina.</p>'+
   '<p>En las cinco primeras etapas avanzás, saltás y disparás contra <b>obstáculos sociales</b> (no contra personas): despidos, salarios bajos, exclusión, enfermedad y barreras de clase. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
-  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal.<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte, A/B para saltar, X/Y o gatillos para disparar, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (pelucas que persiguen), derecho sanitario (cruces) y rayo peronizador (los obstáculos dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
+  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal.<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X/Y o gatillos para disparar, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (pelucas que persiguen), derecho sanitario (cruces) y rayo peronizador (los obstáculos dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
   '<div style="margin-top:6px"><b>Elegí tu personaje</b></div>'+charHtml()+
   '<div class="note"><b>Instalarlo como app (gratis):</b> en Android con Chrome, tocá el menú ⋮ y «Instalar app» (o el botón «Instalar en el celu» si aparece). En iPhone, abrilo en Safari, tocá Compartir y «Agregar a inicio». Una vez instalado funciona sin internet.</div>'+
   '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
@@ -1646,9 +1652,14 @@ function person(x,y,face,moving,ax,ay,o){
   if(o.extra==='book'){ctx.fillStyle='#e8a7a0';ctx.fillRect(x+4,y-17,7,9);ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.strokeRect(x+4.5,y-16.5,6,8);}
 }
 function drawFigure(x,y,face,moving,aimx,aimy){person(x,y,face,moving,aimx,aimy,PL[opt.ch]||PL[0]);}
+function drawDucked(x,y){
+  if(P.duck){ctx.save();ctx.translate(x,y);ctx.scale(1,.58);ctx.translate(-x,-y);}
+  drawFigure(x,y,P.face,P.moving&&P.onGround,P.duck?P.face:P.aimx,P.duck?0:P.aimy);
+  if(P.duck)ctx.restore();
+}
 function drawPlayer(){
   if(P.inv>0&&Math.floor(frame/4)%2===0)return;
-  drawFigure(P.x-camX,P.y,P.face,P.moving&&P.onGround,P.aimx,P.aimy);
+  drawDucked(P.x-camX,P.y);
 }
 function wicon(k,x,y,r,rot){
   ctx.save();ctx.translate(x,y);if(rot)ctx.rotate(rot);ctx.lineWidth=1.3;ctx.strokeStyle=INK;
@@ -1917,7 +1928,7 @@ function render(){
     var sk=(shake>0&&state==='final')?shake:0;
     if(sk>0){ctx.save();ctx.translate(rnd(-sk,sk)/3,rnd(-sk,sk)/3);}
     drawFinalScene();drawSplats();drawCivs();drawPlanes();drawTracers();
-    if(P){if(P.dead)drawDeadPlayer();else if(!(P.inv>0&&Math.floor(frame/4)%2===0))drawFigure(P.x,P.y,P.face,P.moving&&P.onGround,P.aimx,P.aimy);}
+    if(P){if(P.dead)drawDeadPlayer();else if(!(P.inv>0&&Math.floor(frame/4)%2===0))drawDucked(P.x,P.y);}
     var sv=camX;camX=0;drawShots();camX=sv;
     drawParts();
     drawLight();
@@ -1990,7 +2001,7 @@ function bind(id,k){
   el.addEventListener('contextmenu',function(e){e.preventDefault();});
 }
 fitCanvas();window.addEventListener('load',fitCanvas);
-bind('bL','left');bind('bR','right');bind('bJ','jump');bind('bF','fire');bind('bU','up');
+bind('bL','left');bind('bR','right');bind('bJ','jump');bind('bF','fire');bind('bU','up');bind('bD','down');
 ['click','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,ensureAudio,{passive:true});});
 document.addEventListener('gesturestart',function(e){e.preventDefault();});
 
