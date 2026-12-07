@@ -76,7 +76,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 6 (estilo Kingdom)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 7 (n&iacute;tida)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -664,9 +664,9 @@ function drawQuiz(z){
     else if(z.sel===i&&!o.bad&&!z.done){fill='#f6e8b8';}
     rr(r.x,r.y,r.w,r.h,7,fill,stk);
     ctx.fillStyle=o.bad?'#a3212b':(z.done&&o.ok?'#3a7d3a':'#8a7a4a');ctx.font='bold 12px DM Sans, sans-serif';
-    ctx.fillText(mk||'ABC'.charAt(i),r.x+9,r.y+13);
+    ctx.fillText(mk||'ABC'.charAt(i),r.x+9,r.y+r.h/2+4);
     ctx.fillStyle=o.bad?'#8a4a4a':INK;ctx.font='12px DM Sans, sans-serif';
-    for(j=0;j<r.ls.length;j++)ctx.fillText(r.ls[j],r.x+26,r.y+13+j*14);
+    for(j=0;j<r.ls.length;j++)ctx.fillText(r.ls[j],r.x+26,r.y+(r.h-r.ls.length*14)/2+11+j*14);
   }
 }
 function quizHit(z,lx,ly){
@@ -1573,7 +1573,7 @@ function drawReflect(){
     var sy=GY-2-dy;if(sy<0)break;
     var ox=Math.round(Math.sin(frame/18+dy*.5)*(1+dy/22));
     ctx.globalAlpha=.42*(1-dy/n*.85);
-    ctx.drawImage(cv,0,sy,W,2,ox,y0+dy,W,2);
+    ctx.drawImage(cv,0,sy*SC,W*SC,2*SC,ox,y0+dy,W,2);
   }
   ctx.globalAlpha=1;
   ctx.fillStyle=rgba(Y.water,.22);ctx.fillRect(0,y0,W,n);
@@ -1898,7 +1898,16 @@ function drawPlanes(){
   ctx.fillStyle=INK;
   for(var j=0;j<bombs.length;j++){var b=bombs[j];ctx.beginPath();ctx.ellipse(b.x,b.y,3,5,0,0,6.3);ctx.fill();}
 }
+var SC=1;
+/* nitidez: el lienzo se dibuja a la resolucion real de la pantalla (entero 1x a 4x), asi el texto no se ve borroso */
+function fitCanvas(){
+  var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,n=Math.max(1,Math.min(4,Math.round(r.width*d/W)));
+  if(n!==SC||cv.width!==W*n){SC=n;cv.width=W*n;cv.height=H*n;}
+}
+window.addEventListener('resize',fitCanvas);window.addEventListener('orientationchange',fitCanvas);
 function render(){
+  if(frame%90===0)fitCanvas();
+  ctx.setTransform(SC,0,0,SC,0,0);ctx.imageSmoothingEnabled=false;
   ctx.clearRect(0,0,W,H);
   var rs=(state==='paused'||state==='sign'||state==='talk')?prevState:state;
   var wantGear=(state==='play'||state==='final');
@@ -1980,6 +1989,7 @@ function bind(id,k){
   el.addEventListener('pointercancel',off);el.addEventListener('pointerleave',off);
   el.addEventListener('contextmenu',function(e){e.preventDefault();});
 }
+fitCanvas();window.addEventListener('load',fitCanvas);
 bind('bL','left');bind('bR','right');bind('bJ','jump');bind('bF','fire');bind('bU','up');
 ['click','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,ensureAudio,{passive:true});});
 document.addEventListener('gesturestart',function(e){e.preventDefault();});
