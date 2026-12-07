@@ -511,6 +511,16 @@ function pollPad(){
   gp.left=gp.right=gp.jump=gp.fire=gp.up=false;var st0=false;
   if(pads){for(var i=0;i<pads.length;i++){var g=pads[i];if(!g||!g.connected)continue;
     var ax=g.axes[0]||0,ay=g.axes[1]||0,bt=function(n){return g.buttons[n]&&g.buttons[n].pressed;};
+    var ax2=g.axes[2]||0,ay2=g.axes[3]||0,hat=g.axes.length>9?g.axes[9]:3.3;
+    if(g.mapping!=='standard'){
+      if(Math.abs(ax)<0.4&&Math.abs(ay)<0.5){ax=ax2;ay=ay2;}
+      if(hat<1.5&&hat>-1.05){
+        if(hat<-0.9||hat>0.9||Math.abs(hat+0.714)<0.1)ay=-1;
+        if(Math.abs(hat+0.714)<0.1||Math.abs(hat+0.428)<0.1||Math.abs(hat+0.143)<0.1)ax=1;
+        if(Math.abs(hat-0.714)<0.1||Math.abs(hat-0.428)<0.1||Math.abs(hat-0.143)<0.1||hat>0.9)ax=-1;
+        if(hat>0.9)ay=-1;
+      }
+    }
     if(ax<-0.4||bt(14))gp.left=true;
     if(ax>0.4||bt(15))gp.right=true;
     if(ay<-0.5||bt(12))gp.up=true;
@@ -528,7 +538,7 @@ function pollPad(){
 function inp(k){
   if(k==='left')return keys.ArrowLeft||keys.KeyA||touch.left||gp.left;
   if(k==='right')return keys.ArrowRight||keys.KeyD||touch.right||gp.right;
-  if(k==='jump')return keys.Space||keys.KeyX||keys.KeyK||touch.jump||gp.jump||gp.up;
+  if(k==='jump')return keys.Space||keys.KeyX||keys.KeyK||touch.jump||gp.jump||keys.ArrowUp||keys.KeyW||touch.up||gp.up;
   if(k==='fire')return keys.KeyZ||keys.KeyJ||keys.KeyC||touch.fire||gp.fire;
   if(k==='up')return keys.ArrowUp||keys.KeyW||touch.up||gp.up;
   return false;
