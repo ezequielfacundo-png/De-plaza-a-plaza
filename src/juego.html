@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 12 (Fundaci&oacute;n)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 13 (D&eacute;cada Infame)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -126,10 +126,16 @@ var INK='#3b3a36';
 /* ===== carteles explicativos por etapa (se insertan en STAGES[i].info) ===== */
 var INFO=[
  [
-  {t:'Antes de 1943',b:[
-   'Entre 1930 y 1943 la Argentina vivió lo que se conoce como la «Década Infame»: un golpe de Estado en 1930, elecciones con fraude y una fuerte crisis económica. Al mismo tiempo crecían las fábricas y los frigoríficos, y miles de personas del campo y del interior se mudaron a Buenos Aires y a otras ciudades para trabajar.',
-   'Muchos de esos trabajadores, sobre todo en el campo y en las industrias nuevas, tenían pocos derechos o directamente ninguno: no había descanso asegurado, ni protección frente al despido, ni jubilación para casi nadie. Ese es el escenario del que arranca el juego.']},
-  {t:'1943: un golpe y una oficina',b:[
+  {t:'Década Infame (1930-1943)',b:[
+   'El 6 de septiembre de 1930 un golpe militar encabezado por el general José Félix Uriburu derrocó al presidente Hipólito Yrigoyen. Fue el primer golpe de Estado exitoso del siglo XX en la Argentina.',
+   'Los años siguientes se conocen como la «Década Infame» por el fraude electoral y la corrupción. A eso se sumó la crisis económica mundial: crecieron la desocupación y la pobreza.']},
+  {t:'Fraude patriótico',b:[
+   'Los gobiernos conservadores se mantuvieron con elecciones fraudulentas: voto cantado, urnas adulteradas, libretas de enrolamiento robadas y votos de personas muertas. Algunos de sus defensores llamaban a eso «fraude patriótico».',
+   'La Unión Cívica Radical, el partido más votado antes del golpe, fue impedida de competir en 1931 y se abstuvo durante varios años. Votar dejó de ser una forma real de decidir quién gobernaba.']},
+  {t:'Negociados',b:[
+   'Se llamaba «negociados» a los acuerdos que beneficiaban a pocos con dinero y contratos públicos. El pacto Roca-Runciman (1933) con Gran Bretaña, por la venta de carne, fue muy cuestionado.',
+   'El senador Lisandro de la Torre investigó el comercio de carnes y lo denunció. En 1935, en pleno Senado, fue asesinado su colega Enzo Bordabehere. Mientras tanto, muchos trabajadores tenían pocos derechos o ninguno.']},
+  {t:'1943: Perón en Trabajo y Previsión',b:[
    'En junio de 1943 un golpe militar derrocó al presidente Ramón Castillo. Entre los jefes del nuevo gobierno estaba el coronel Juan Domingo Perón, que pidió quedarse con un cargo que parecía menor: el Departamento Nacional del Trabajo, que pronto se convirtió en la Secretaría de Trabajo y Previsión.',
    'Desde ahí se reunió con dirigentes sindicales, empezó a hacer cumplir leyes laborales que casi no se aplicaban y dictó otras nuevas. Así se ganó el apoyo de muchos trabajadores y la desconfianza de empresarios, de la oposición política y de parte de las Fuerzas Armadas.']},
   {t:'Estatuto del Peón (1944)',b:[
@@ -245,10 +251,10 @@ var INFO=[
 ];
 
 var STAGES=[
- {n:1,year:'1943-1946',name:'Derechos laborales',sky:'#d6ebf5',far:'#e3eed9',bld:'#cfd9c4',gnd:'#eadbb8',foe:'#e3a1a1',
-  len:4500,boss:'La jornada sin límite',bossHp:26,foes:['Despido','Sin aguinaldo','Sin vacaciones'],
+ {n:1,year:'1930-1946',name:'De la Década Infame a los derechos laborales',short:'Década Infame y derechos',sky:'#d6ebf5',far:'#e3eed9',bld:'#cfd9c4',gnd:'#eadbb8',foe:'#e3a1a1',
+  len:5400,boss:'La jornada sin límite',bossHp:26,foes:['Despido','Sin aguinaldo','Sin vacaciones'],
   mix:['walker','walker','walker','jumper','flyer'],
-  card:{tag:'Conquista 1 de 6 · 1943-1946',title:'Estatuto del Peón, aguinaldo y vacaciones pagas',
+  card:{tag:'Conquista 1 de 6 · 1930-1946',title:'Estatuto del Peón, aguinaldo y vacaciones pagas',
    body:['Desde la Secretaría de Trabajo y Previsión (1943), Juan Domingo Perón impulsó el Estatuto del Peón rural (1944), el aguinaldo (1945) y la ampliación de las vacaciones pagas. Se crearon tribunales de trabajo para reclamar derechos y los sindicatos ganaron peso político.'],
    dato:'El 17 de octubre de 1945 miles de trabajadores se movilizaron hasta la Plaza de Mayo para pedir por Perón. Ese día suele marcarse como el origen del peronismo como movimiento político.'}},
  {n:2,year:'1946-1950',name:'Salario, jubilación y Estado',sky:'#f6e6d4',far:'#efe3c9',bld:'#e0d2b5',gnd:'#e6d6b4',foe:'#d9a5c0',
@@ -333,7 +339,7 @@ var NPCS=[
    'No es un favor ni una caridad: es un derecho por haber trabajado. Tomá, hijo, que te doy una mano para seguir.']}
  ],
  [
-  {n:'Sufragista de siempre',o:{skin:'#c08a62',hair:'#3a2a22',top:'#ffffff',sleeves:true,pants:'#cdb8e0',skirt:'#cdb8e0',hat:'bun',extra:'sash'},d:[
+  {n:'Mujer argentina',o:{skin:'#c08a62',hair:'#3a2a22',top:'#ffffff',sleeves:true,pants:'#cdb8e0',skirt:'#cdb8e0',hat:'bun',extra:'sash'},d:[
    'Hace más de treinta años que pedimos poder votar. Juntamos firmas, hicimos actos, presentamos proyectos. Y el Congreso no los trataba.',
    'Cuando en 1947 se aprobó por fin la ley 13.010, sentí que cada compañera que había luchado antes estaba con nosotras.',
    'Algunas pensamos que a esa lucha larga no se la reconoció lo suficiente. Fue una conquista con muchas protagonistas, no de una sola persona.']},
@@ -614,7 +620,7 @@ function inp(k){
 function startStage(i){
   beams=[];carrierT=300;announce=null;
   hideOv();ensureAudio();stopMarcha();musicStop();musicStart();
-  stageIdx=i;st=STAGES[i];state='play';
+  stageIdx=i;st=STAGES[i];state='play';phase2=(i!==0);phaseT=0;
   P=newPlayer(60);enemies=[];bullets=[];ebullets=[];pickups=[];expl=[];plats=[];spawns=[];
   camX=0;bossOn=false;clearT=0;bannerT=170;
   for(var x=420;x<st.len-520;x+=rint(380,560)){plats.push({x:x,y:GY-rint(58,80),w:rint(90,130)});}
@@ -629,7 +635,9 @@ function signX(i){return 380+i*Math.floor((st.len-1150)/Math.max(1,st.info.lengt
 /* cada pregunta: [enunciado, opcion correcta, opcion incorrecta, opcion incorrecta] */
 var QS=[
  [
-  ['¿Cómo vivían muchos trabajadores argentinos antes de 1943?','Con pocos derechos o ninguno: sin descanso asegurado, sin protección frente al despido y casi sin jubilación','Con jubilación y vacaciones pagas garantizadas para todos','Con un Ministerio de Trabajo que hacía cumplir todas las leyes'],
+  ['¿Cómo se llamó la década que empezó con el golpe de 1930?','Década Infame','Década Ganada','Década de Oro'],
+  ['¿En qué consistía el «fraude patriótico»?','En elecciones con voto cantado, urnas adulteradas y votos falsos','En elecciones limpias con voto secreto','En la prohibición de votar a todos'],
+  ['¿Qué eran los «negociados» de la Década Infame?','Acuerdos y contratos que beneficiaban a pocos con dinero público o ventajas','Acuerdos entre sindicatos y trabajadores','Ferias de comercio al aire libre'],
   ['¿Desde qué cargo se acercó Perón a los sindicatos en 1943?','Desde el Departamento Nacional del Trabajo, que pasó a ser la Secretaría de Trabajo y Previsión','Desde la Presidencia de la Nación','Desde el Ministerio de Economía'],
   ['¿Qué hizo el Estatuto del Peón (1944)?','Fijó salarios mínimos y derechos básicos para quienes trabajaban en el campo','Cerró las estancias y repartió las tierras','Creó la jubilación para todos los trabajadores'],
   ['¿Qué es el aguinaldo?','Un sueldo extra que se cobra una vez por año, en diciembre','Un premio que el patrón da solo si quiere','Un impuesto que pagan las empresas'],
@@ -688,14 +696,14 @@ var QN=[
   ['Para la jubilada, ¿qué es la jubilación?','Un derecho por haber trabajado, no una caridad','Un favor de los hijos','Un premio solo para ricos']
  ],
  [
-  ['Según la sufragista, ¿cómo fue la conquista del voto femenino?','Una lucha larga con muchas protagonistas','Obra de una sola persona','Un regalo sin ninguna lucha previa'],
+  ['¿Cómo fue la conquista del voto femenino?','Una lucha larga con muchas protagonistas','Obra de una sola persona','Un regalo sin ninguna lucha previa'],
   ['¿Por qué tuvo que tramitar su documento?','Porque muchas mujeres no tenían ninguno','Porque lo había perdido','Porque cambió de nombre'],
   ['¿Qué hacía la delegada del Partido Peronista Femenino?','Armaba unidades básicas para que las mujeres se juntaran y conocieran sus derechos','Cerraba los comités de barrio','Vendía entradas para actos']
  ],
  [
   ['¿Qué campañas menciona la enfermera?','Vacunación y lucha contra el paludismo y la tuberculosis','Solo campañas de turismo','Campañas para cerrar hospitales'],
   ['¿Qué debate menciona la vecina sobre la ayuda de la Fundación?','Que se usaba para hacer política y las cuentas no eran claras','Que nadie la recibió','Que costaba demasiado dinero a cada familia'],
-  ['Según el doctor Carrillo, ¿qué es la salud?','Un derecho del pueblo, no un lujo','Un negocio','Un favor del patrón']
+  ['¿Qué es la salud?','Un derecho del pueblo, no un lujo','Un negocio','Un favor del patrón']
  ],
  [
   ['¿Qué estudia de noche el estudiante obrero?','Ingeniería en la Universidad Obrera','Medicina en el hospital','Ninguna carrera'],
@@ -705,7 +713,7 @@ var QN=[
  [
   ['¿Qué le da el Hogar a la abuela?','Una cama, comida caliente y compañía','Un puesto en una fábrica','Un pasaje para viajar'],
   ['¿Qué crítica menciona la trabajadora social sobre la Fundación?','Que todo dependía de una sola figura y las cuentas no eran claras','Que nadie recibió ayuda','Que la ayuda era siempre demasiado lenta'],
-  ['Según el abuelo, ¿qué dicen los diez derechos de la ancianidad?','Que la vejez merece cuidado y respeto','Que cada uno debe arreglarse solo','Que hay que dejar de trabajar a los 40']
+  ['¿Qué dicen los diez derechos de la ancianidad?','Que la vejez merece cuidado y respeto','Que cada uno debe arreglarse solo','Que hay que dejar de trabajar a los 40']
  ]
 ];
 for(var qi=0;qi<NPCS.length;qi++)for(var qk=0;qk<3;qk++)NPCS[qi][qk].q=QN[qi][qk];
@@ -879,7 +887,10 @@ function openSign(i){
   prevState='play';state='sign';
   signCur={i:i,t:0,msg:0,lines:null,full:false,ready:false,tr:0,qz:mkQuiz(QS[stageIdx][i])};
 }
-function closeSign(){signCur=null;state='play';}
+function closeSign(){
+  if(stageIdx===0&&signCur&&signCur.i===3&&!phase2){phase2=true;phaseT=160;sfx('alert');}
+  signCur=null;state='play';
+}
 function trySkipSign(){
   if(state==='talk'){trySkipTalk();return;}
   if(state!=='sign'||!signCur)return;
@@ -960,7 +971,7 @@ cv.addEventListener('pointerdown',function(e){
   if(lx>=b.x&&lx<=b.x+b.w&&ly>=b.y&&ly<=b.y+b.h){e.preventDefault();if(zs.done)closeSign();else quizSkipMsg(zs);}
 });
 function mkEnemy(t,x){
-  var e={t:t,x:x,y:GY,w:14,h:22,hp:1,vx:0,vy:0,cd:rint(40,100),ph:Math.random()*6.28,fl:0,tag:TAGS[stageIdx][t]};
+  var e={t:t,x:x,y:GY,w:14,h:22,hp:1,vx:0,vy:0,cd:rint(40,100),ph:Math.random()*6.28,fl:0,tag:((stageIdx===0&&!phase2)?TAGS0B:TAGS[stageIdx])[t]};
   if(t==='jumper'){e.w=18;e.h=18;e.hp=2;}
   if(t==='flyer'){e.w=20;e.h=12;e.y0=rnd(95,175);e.y=e.y0;e.vx=-1.2*dif().sp;}
   if(t==='shooter'){e.w=18;e.h=28;e.hp=3;}
@@ -1506,6 +1517,9 @@ function stg(){return st||STAGES[0];}
 
 /* ---------- TEXTURAS: pixel art generado por código ---------- */
 var TEXC={},TW=480;
+var phase2=false,phaseT=0;
+function vi(){return (stageIdx===0&&!phase2)?7:stageIdx;}
+var TAGS0B={walker:'Voto cantado',jumper:'Urna trucada',flyer:'Soborno',shooter:'Negociado'};
 function cnv(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 function each(x,w,fn){fn(x);if(x+w>TW)fn(x-TW);}
 function R(g,x,y,w,h,c){g.fillStyle=c;each(x,w,function(xx){g.fillRect(xx,y,w,h);});}
@@ -1529,6 +1543,13 @@ function buildGround(i){
     for(y=0;y<60;y+=12){for(x=(y/12)%2?-8:0;x<48;x+=16){
       g.fillStyle=((x+y)%32?'#ead8ae':'#dcc698');g.fillRect(x+1,y+1,14,10);
       g.fillStyle='rgba(120,95,60,.35)';g.fillRect(x,y,16,1);g.fillRect(x,y,1,12);}}
+  }else if(i===7){ /* adoquin roto */
+    g.fillStyle='#bfb3a0';g.fillRect(0,0,48,60);
+    for(y=0;y<60;y+=12){for(x=(y/12)%2?-8:0;x<48;x+=16){
+      g.fillStyle=((x+y)%32?'#cabda8':'#b8ab97');g.fillRect(x+1,y+1,14,10);
+      g.fillStyle='rgba(70,60,50,.4)';g.fillRect(x,y,16,1);g.fillRect(x,y,1,12);}}
+    g.fillStyle='rgba(60,50,42,.55)';g.fillRect(6,1,10,1);g.fillRect(16,2,6,1);g.fillRect(30,0,8,1);g.fillRect(36,1,5,2);
+    g.fillStyle='#a69a88';g.fillRect(20,0,5,2);g.fillRect(41,0,4,2);
   }else if(i===1){ /* vías */
     g.fillStyle='#d8cdb6';g.fillRect(0,0,48,60);
     for(k=0;k<40;k++){g.fillStyle='rgba(110,100,85,.35)';g.fillRect((k*13)%48,10+(k*7)%48,2,2);}
@@ -1584,6 +1605,11 @@ function themeTex(i){
     }else if(i===5){
       for(x=0;x<TW;x+=48){R(g,x+4,GY-40,38,40,'#f2e4dc');tri(g,x+2,GY-40,x+23,GY-62,x+44,GY-40,'#e2c6be');R(g,x+18,GY-26,10,26,'#d8bdb2');R(g,x+8,GY-32,7,7,'#fbf1e6');R(g,x+31,GY-32,7,7,'#fbf1e6');}
       circ(g,70,GY-70,18,'#d9e6d0');circ(g,330,GY-76,22,'#d9e6d0');circ(g,420,GY-66,16,'#cfe0c8');
+    }else if(i===7){
+      var hh7=[70,44,92,52,80,38,66];
+      for(x=0,k=0;x<TW;x+=56,k++){h=hh7[k%7];R(g,x+4,GY-h,44,h,'#bdb8b2');tri(g,x+4,GY-h,x+14,GY-h-14,x+24,GY-h,'#c9c4be');R(g,x+30,GY-h-6,14,6,'#b3aea8');R(g,x+12,GY-h+12,9,11,'#d4cfc8');R(g,x+30,GY-h+26,9,11,'#d4cfc8');}
+      R(g,150,GY-130,12,130,'#aaa6a0');circ(g,156,GY-138,9,'#d8d4cf');circ(g,166,GY-154,12,'#dedad5');circ(g,160,GY-174,14,'#e4e0db');
+      R(g,380,GY-110,10,110,'#aaa6a0');circ(g,385,GY-118,8,'#d8d4cf');circ(g,394,GY-134,11,'#dedad5');
     }else{
       var hh=[46,70,56,90,60,76,50,84];
       for(k=0;k<8;k++){h=hh[k];R(g,k*60+2,GY-h,52,h,'#c8ced3');for(var wy2=GY-h+8;wy2<GY-10;wy2+=14){R(g,k*60+10,wy2,6,6,'#dfe3e6');R(g,k*60+30,wy2,6,6,'#dfe3e6');}}
@@ -1646,6 +1672,19 @@ function themeTex(i){
       for(c=0;c<3;c++)winD(g,282+c*34,GY-38,16,18,'#e6f1f6');
       circ(g,426,GY-60,24,'#cfe2c6');R(g,423,GY-40,6,40,'#bfa28c');circ(g,444,GY-48,14,'#c6dbbc');
       RO(g,404,GY-14,44,6,'#c9a27a');R(g,408,GY-8,4,8,'#a98260');R(g,440,GY-8,4,8,'#a98260');
+    }else if(i===7){
+      brickFill(g,12,GY-104,190,104,'#c8b8a8','#b3a291');
+      R(g,12,GY-104,60,10,'#b4aaa0');R(g,96,GY-104,40,18,'#b4aaa0');R(g,160,GY-104,42,6,'#b4aaa0');
+      for(r=0;r<3;r++)for(c=0;c<4;c++)winD(g,26+c*42,GY-92+r*30,20,16,'#9ea3a6');
+      R(g,16,GY-40,26,8,'#6b625a');
+      RO(g,38,GY-96,52,34,'#efe3c4');g.fillStyle='#a8493f';g.font='bold 11px Georgia, serif';g.textAlign='center';g.fillText('FRAUDE',64,GY-74);g.textAlign='left';
+      RO(g,110,GY-60,64,24,'#e8dcc0');g.fillStyle='#8a4a3c';g.font='bold 9px Georgia, serif';g.textAlign='center';g.fillText('NEGOCIADO',142,GY-44);g.textAlign='left';
+      brickFill(g,236,GY-78,150,78,'#cdbdae','#b8a796');R(g,236,GY-78,34,12,'#b4aaa0');R(g,330,GY-78,56,22,'#b4aaa0');
+      for(c=0;c<3;c++)winD(g,252+c*44,GY-62,22,18,'#9ea3a6');
+      RO(g,262,GY-46,80,26,'#efe3c4');g.fillStyle='#a8493f';g.font='bold 9px Georgia, serif';g.textAlign='center';g.fillText('VOTO CANTADO',302,GY-29);g.textAlign='left';
+      R(g,414,GY-56,5,56,'#6b625a');R(g,414,GY-56,24,4,'#6b625a');R(g,432,GY-56,4,12,'#6b625a');
+      RO(g,396,GY-16,30,16,'#a89888');RO(g,436,GY-10,24,10,'#b8a898');RO(g,420,GY-24,20,10,'#9d8d7d');
+      RO(g,452,GY-28,24,28,'#d6c9aa');R(g,456,GY-24,16,3,'#6b625a');g.fillStyle='#6b625a';g.font='bold 6px Georgia, serif';g.fillText('URNA',457,GY-12);
     }
   });
   hazeLayer(far,STY[i].hor,.55,false);hazeLayer(mid,STY[i].hor,.1,true);
@@ -1668,7 +1707,8 @@ var STY=[
  {top:'#b6e0dc',hor:'#f6f2d2',sun:[300,92,18,'#fffbe0'],h1:'#b8d8c1',h2:'#a2c8ae',water:'#9ed2c9',glow:'#f4ffd0',trees:1},
  {top:'#efdca6',hor:'#fcebc6',sun:[548,104,20,'#fffbe6'],h1:'#d9c9a0',h2:'#c6b78d',water:'#bccfb9',glow:'#fff0b0',trees:0},
  {top:'#f1b9b2',hor:'#fde9d2',sun:[330,128,24,'#fff3d8'],h1:'#e3c5c5',h2:'#d3b1b8',water:'#b9c9da',glow:'#ffd9c8',trees:1},
- {top:'#c3c8d0',hor:'#e9dcd2',sun:[0,0,0,'#fff'],h1:'#b9bec6',h2:'#a8adb6',water:'#aeb7c2',glow:'#ffffff',trees:0}
+ {top:'#c3c8d0',hor:'#e9dcd2',sun:[0,0,0,'#fff'],h1:'#b9bec6',h2:'#a8adb6',water:'#aeb7c2',glow:'#ffffff',trees:0},
+ {top:'#b4aaa0',hor:'#e4d2b6',sun:[0,0,0,'#fff'],h1:'#a39d98',h2:'#938e8a',water:'#a1a3a2',glow:'#d9ccb0',trees:0}
 ];
 function hx(c){return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)];}
 function mixc(a,b,t){var A=hx(a),B=hx(b);return 'rgb('+Math.round(A[0]+(B[0]-A[0])*t)+','+Math.round(A[1]+(B[1]-A[1])*t)+','+Math.round(A[2]+(B[2]-A[2])*t)+')';}
@@ -1727,7 +1767,7 @@ function drawMotes(Y){
   ctx.restore();
 }
 function drawBG(){
-  var i=st?stageIdx:0,s=STAGES[i],T=tex(i),Y=STY[i],x,gw;
+  var i=st?vi():0,T=tex(i),Y=STY[i],x,gw;
   ctx.drawImage(T.sky,0,0);
   drawClouds(false);
   blit(T.hillA,0.06,0);blit(T.hillB,0.12,0);
@@ -1745,7 +1785,7 @@ function drawBG(){
 }
 /* reflejo en el agua: copia espejada de lo que esta sobre el suelo, con ondas */
 function drawReflect(){
-  var i=st?stageIdx:0,Y=STY[i],y0=GY+12,n=H-y0,dy;
+  var i=st?vi():0,Y=STY[i],y0=GY+12,n=H-y0,dy;
   for(dy=0;dy<n;dy+=2){
     var sy=GY-2-dy;if(sy<0)break;
     var ox=Math.round(Math.sin(frame/18+dy*.5)*(1+dy/22));
@@ -1763,6 +1803,16 @@ function drawLight(){
   if(!VIG)VIG=buildVig();
   ctx.drawImage(VIG,0,0);
   ctx.fillStyle='rgba(255,214,160,.06)';ctx.fillRect(0,0,W,H);
+}
+function drawPhaseFx(){
+  if(phaseT<=0)return;
+  var a=Math.min(1,phaseT/40);
+  ctx.fillStyle='rgba(255,252,240,'+(Math.max(0,(phaseT-120)/40)*0.85)+')';ctx.fillRect(0,0,W,H);
+  ctx.globalAlpha=a;
+  rr(W/2-210,60,420,46,10,'#fff8e6',INK);ctx.fillStyle=INK;ctx.textAlign='center';
+  ctx.font='bold 11px DM Sans, sans-serif';ctx.fillText('1943 · Perón en la Secretaría de Trabajo y Previsión',W/2,80);
+  ctx.font='bold 14px Playfair Display, Georgia, serif';ctx.fillText('Cambia el escenario: empiezan los derechos',W/2,98);
+  ctx.textAlign='left';ctx.globalAlpha=1;phaseT--;
 }
 function drawSigns(){
   if(!st||!st.info)return;
@@ -2177,7 +2227,7 @@ function render(){
   }
   drawBG();drawSigns();drawPlats();drawAllies();
   for(var i=0;i<enemies.length;i++)drawEnemy(enemies[i]);
-  drawPlayer();drawShots();drawReflect();drawLight();drawHUD();
+  drawPlayer();drawShots();drawReflect();drawLight();drawHUD();drawPhaseFx();
   if(gateOn&&state!=='over'){rr(W/2-190,44,380,26,8,'#fff3c4',INK);ctx.fillStyle=INK;ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('¡Tramo bloqueado! Vencé a los obstáculos para seguir',W/2,61);ctx.textAlign='left';}
   drawAnnounce();
   drawBanner('Etapa '+st.n+' · '+st.year,[st.name,'Buscá a tu aliado y vencé al jefe final']);
