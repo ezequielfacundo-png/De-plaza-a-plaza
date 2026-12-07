@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 9 (rayo continuo)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 10</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1232,7 +1232,7 @@ function showStageCard(){
   for(var i=0;i<c.body.length;i++)h+='<p>'+c.body[i]+'</p>';
   h+='<div class="dato">'+c.dato+'</div>';
   var al0=null;for(var aq=0;aq<allies.length;aq++)if(NPCS[allies[aq].i][allies[aq].k].ally)al0=allies[aq];
-  if(al0)h+='<div class="peach">'+(al0.done?'Encontraste a tu aliado: <b>'+ALLIES[stageIdx].name+'</b> (personaje ilustrativo, no una persona real).':'No encontraste a tu aliado de esta etapa: <b>'+ALLIES[stageIdx].name+'</b>. Buscalo la próxima vez.')+'</div>';
+  if(al0)h+='<div class="peach">'+(al0.done?'Encontraste a tu aliado: <b>'+ALLIES[stageIdx].n+'</b> (personaje ilustrativo, no una persona real).':'No encontraste a tu aliado de esta etapa: <b>'+ALLIES[stageIdx].n+'</b>. Buscalo la próxima vez.')+'</div>';
   if(last)h+='<p><b>Pero la Argentina de 1955 estaba cada vez más dividida.</b> El último nivel transcurre el 16 de junio.</p><button class="go" data-act="final">Ir al 16 de junio de 1955</button>';
   else h+='<button class="go" data-act="next">Siguiente etapa</button>';
   showOv(h);
