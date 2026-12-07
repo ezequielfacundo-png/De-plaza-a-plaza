@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 14 (fondo vivo)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 15 (todas las etapas)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1808,7 +1808,7 @@ function drawLight(){
 /* ===== fondo vivo: pajaros, humo, gente de fondo, tranvia, banderines; el escenario se recupera al avanzar ===== */
 var LCOL=['#e8a7a0','#a7c7e8','#e8d59a','#b7d9b0','#d0b5e0','#f0c8a0'];
 function drawLive(i){
-  var dead=(i===7),rec=(stageIdx===0)?(phase2?Math.max(0,Math.min(1,(camX-phaseX)/1400)):0):1,k,x,y,t,tx,n;
+  var dead=(i===7),rec=(stageIdx===0)?(phase2?Math.max(0,Math.min(1,(camX-phaseX)/1400)):0):Math.max(0,Math.min(1,camX/Math.max(1,st.len-800))),k,x,y,t,tx,n;
   /* pajaros */
   ctx.lineWidth=1.4;ctx.strokeStyle=dead?'#5a554e':'#6d7886';
   for(k=0;k<5;k++){
@@ -1825,7 +1825,7 @@ function drawLive(i){
     ctx.globalAlpha=1;
   }
   /* banderines que aparecen cuando el escenario se recupera */
-  if(rec>0.15&&(stageIdx===0||stageIdx===2)){
+  if(rec>0.15&&(stageIdx===0||stageIdx===2||stageIdx===4||stageIdx===5)){
     var bo=-((camX*0.45)%120);ctx.globalAlpha=Math.min(1,(rec-0.15)*1.6);
     ctx.strokeStyle='#8a7a68';ctx.lineWidth=1;ctx.beginPath();
     for(x=bo-120;x<W+120;x+=120){ctx.moveTo(x,GY-118);ctx.quadraticCurveTo(x+60,GY-100,x+120,GY-118);}
@@ -1840,7 +1840,7 @@ function drawLive(i){
     x=((((k*83+17)+frame*sp*dir-camX*0.45)%720)+720)%720-40;
     if(x>W+12)continue;
     y=GY-2;var st2=Math.sin(frame*sp*0.9+k)*2;
-    ctx.fillStyle=dead?'#8b8680':LCOL[k%6];ctx.fillRect(x-3,y-12,6,8);
+    ctx.fillStyle=dead?'#8b8680':((stageIdx===4&&k%3)?'#ffffff':LCOL[k%6]);ctx.fillRect(x-3,y-12,6,8);
     ctx.fillStyle=dead?'#7a756f':'#e8c8a8';ctx.beginPath();ctx.arc(x,y-15,2.8,0,6.3);ctx.fill();
     ctx.fillStyle='rgba(59,58,54,.7)';ctx.fillRect(x-2+st2,y-4,2,4);ctx.fillRect(x+1-st2,y-4,2,4);
   }
@@ -1850,6 +1850,42 @@ function drawLive(i){
     rr(tx,GY-26,86,22,4,'#e8d2a8',INK);ctx.fillStyle='#bfe0ee';for(k=0;k<4;k++)ctx.fillRect(tx+7+k*19,GY-22,13,8);
     ctx.fillStyle=INK;ctx.fillRect(tx+40,GY-34,1.5,8);ctx.fillRect(tx+34,GY-35,14,1.5);
     ctx.beginPath();ctx.arc(tx+16,GY-3,3,0,6.3);ctx.arc(tx+70,GY-3,3,0,6.3);ctx.fill();
+  }
+  /* cambios propios de cada etapa a medida que se avanza */
+  if(!dead){
+    /* del amanecer frio a la luz calida: el escenario se ilumina */
+    ctx.fillStyle=mixc('#a9b8d8','#ffd0a0',rec);ctx.globalAlpha=0.11;ctx.fillRect(0,0,W,GY);ctx.globalAlpha=1;
+    if(stageIdx===1&&rec>0.2){ /* chimeneas de fabricas que humean: crece la industria */
+      var o1=-((camX*0.3)%360);ctx.globalAlpha=Math.min(1,rec*1.4);
+      for(tx=o1-360;tx<W;tx+=360){ctx.fillStyle='#d3b8a0';ctx.fillRect(tx+230,GY-126,12,100);ctx.fillStyle='#b99d86';ctx.fillRect(tx+228,GY-128,16,5);
+        for(k=0;k<4;k++){t=((frame*0.5+k*30)%120)/120;ctx.globalAlpha=0.5*(1-t)*Math.min(1,rec*1.4);ctx.fillStyle='#e6e2dc';ctx.beginPath();ctx.arc(tx+236+t*26,GY-132-t*60,5+t*11,0,6.3);ctx.fill();}}
+      ctx.globalAlpha=1;
+    }
+    if(stageIdx===2&&rec>0.3){ /* pancartas del voto femenino */
+      ctx.globalAlpha=Math.min(1,(rec-0.3)*2);
+      for(k=0;k<4;k++){x=(((k*173+60-camX*0.45)%700)+700)%700-40;if(x>W+20)continue;
+        ctx.fillStyle=INK;ctx.fillRect(x,GY-30,1.5,28);rr(x-13,GY-42,28,13,2,'#d0b5e0',INK);ctx.fillStyle=INK;ctx.font='bold 7px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('VOTO',x+1,GY-33);ctx.textAlign='left';}
+      ctx.globalAlpha=1;
+    }
+    if(stageIdx===3&&rec>0.15){ /* ambulancia que cruza: crece la salud publica */
+      var ap=((frame+500)%1500)/1500;tx=W+60-ap*(W+260);
+      rr(tx,GY-24,56,20,4,'#ffffff',INK);ctx.fillStyle='#d9e8f0';ctx.fillRect(tx+4,GY-20,14,8);
+      ctx.fillStyle='#d86a6a';ctx.fillRect(tx+34,GY-19,10,3);ctx.fillRect(tx+37.5,GY-22.5,3,10);
+      ctx.fillStyle=(frame%20<10)?'#e87070':'#7ab0e8';ctx.fillRect(tx+24,GY-27,6,3);
+      ctx.fillStyle=INK;ctx.beginPath();ctx.arc(tx+12,GY-3,3,0,6.3);ctx.arc(tx+44,GY-3,3,0,6.3);ctx.fill();
+    }
+    if(stageIdx===4&&rec>0.1){ /* aviones de papel de los chicos */
+      for(k=0;k<3;k++){x=(((k*260+frame*(0.9+k*0.2)-camX*0.15)%(W+120))+W+120)%(W+120)-60;y=70+k*30+Math.sin(frame/25+k*2)*10;
+        ctx.fillStyle='#ffffff';ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-8,y+2);ctx.lineTo(x+9,y-3);ctx.lineTo(x-2,y+6);ctx.closePath();ctx.fill();ctx.stroke();}
+    }
+    if(stageIdx===5){ /* flores en el jardin del hogar y palomas */
+      var w0=Math.floor(camX/23)*23;
+      for(x=w0;x<camX+W+23;x+=23){var hh=((x*2654435761)>>>0)%100/100;if(hh>=rec*0.9)continue;var fx=x-camX;
+        ctx.fillStyle='#7fae6c';ctx.fillRect(fx,GY-5,1,5);ctx.fillStyle=hh<0.3?'#f3a5b4':(hh<0.6?'#f6e07a':'#ffffff');ctx.beginPath();ctx.arc(fx+0.5,GY-6,2.2,0,6.3);ctx.fill();}
+      if(rec>0.3)for(k=0;k<3;k++){x=(((k*230+frame*(0.5+k*0.1)-camX*0.12)%(W+100))+W+100)%(W+100)-50;y=60+k*22+Math.sin(frame/22+k)*5;var wv=Math.sin(frame/6+k)*3;
+        ctx.fillStyle='#ffffff';ctx.strokeStyle='rgba(59,58,54,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,y,5,2.6,0,0,6.3);ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.moveTo(x-2,y);ctx.lineTo(x-6,y-5-wv);ctx.lineTo(x+1,y-1);ctx.fill();ctx.stroke();}
+    }
   }
   /* polvo gris que se despeja a medida que se leen los carteles */
   if(dead){var sn=0;for(k=0;k<3;k++)if(signSeen[k])sn++;ctx.fillStyle='rgba(120,110,100,'+(0.17*(1-sn/3))+')';ctx.fillRect(0,0,W,GY);}
