@@ -7,6 +7,17 @@ Juego de historia argentina para el celular y la compu, al estilo de los clásic
 - **Etapa final:** 16 de junio de 1955. No se puede ganar: el personaje muere sí o sí. Tiene sangre y personas caídas en estilo de píxeles, por eso antes aparece un aviso con la opción de saltearlo. Termina con una ficha histórica, un recuadro con los aspectos discutidos del período y tres preguntas para reflexionar.
 - **Personajes que hablan:** 3 por etapa, vestidos según la época (peón rural, obrera, ferroviaria, enfermera, estudiante, etc.). Al acercarte te cuentan cómo era la vida antes y qué cambió, incluyendo críticas y debates. En la etapa del voto femenino la aliada es una delegada rubia con peinado de los años cuarenta. Son personajes ilustrativos, no personas reales. Hay que leer todo para poder seguir.
 - **Instalable:** funciona como app (PWA) en Android, iPhone y compu, y sin internet una vez instalada. Los archivos `manifest.webmanifest`, `sw.js` e `icons/` lo hacen posible.
+- **Potenciadores:** cápsulas voladoras que, al romperlas, sueltan un arma temporal (unos 16 segundos) con un concepto histórico detrás:
+
+  | Potenciador | Arma |
+  |---|---|
+  | Aguinaldo | Triángulos dorados que pegan el doble |
+  | Vacaciones pagas | Sombrillitas lanzadas en arco que atraviesan varios obstáculos |
+  | Derecho jubilatorio | Pelucas canosas que persiguen a los obstáculos |
+  | Derecho sanitario | Cruces que atraviesan obstáculos y devuelven 2 corazones |
+  | Rayo peronizador | Rayo azul: los obstáculos tocados dejan de atacarte y se pasan de tu lado |
+
+  Para sumar uno nuevo, agregá una entrada en `WEAPONS` y un caso en `fireP()` dentro de `src/juego.html`.
 - **3 protagonistas:** Descamisado, Obrera y Peón rural.
 - **Música:** una melodía original estilo arcade en las etapas. Al derrotar a un jefe suena la **Marcha Peronista** (audio incluido en `audio/`).
 - **Opciones:** vida infinita (viene activada), dificultad, disparo automático, controles en pantalla (mostrar, ocultar, transparencia y tamaño), volumen de música y efectos.
