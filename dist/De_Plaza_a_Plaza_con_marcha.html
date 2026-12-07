@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 18 (pantalla completa)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 19 (Plaza pixel art)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2243,28 +2243,49 @@ function drawBanner(t1,t2){
   ctx.font='12px DM Sans, sans-serif';ctx.fillText(t2[1],W/2,H/2+18);
   ctx.textAlign='left';ctx.globalAlpha=1;
 }
+/* ===== Plaza de Mayo en pixel art (320x180, se escala x2 sin suavizado) ===== */
+var PLAZAPX=null;
+function buildPlazaPx(){
+  var c=cnv(320,180),g=c.getContext('2d'),GYp=150,k,x,y;
+  var rose=['#f4cdc6','#e6aaa6','#c98588','#8f5560'],wall=['#f6efe2','#e2d6c0','#bfae95','#7d6f63'],stone=['#efe6d6','#d9cbb2','#b3a389','#6e6256'],
+      gr=['#dccfb4','#c9b998','#a99878','#7a6c58'],leaf=['#a7cf8f','#7fb374','#5a9262','#3d6b4c'],glass='#b9d4e6';
+  function R(a,b,w,h,col){g.fillStyle=col;g.fillRect(a|0,b|0,w|0,h|0);}
+  function box(a,b,w,h,pal){R(a,b,w,h,pal[0]);R(a+w-8,b,8,h,pal[1]);R(a+w-3,b,3,h,pal[2]);R(a,b,w,2,pal[0]);R(a,b+h-4,w,4,pal[2]);}
+  /* Catedral */
+  (function(){var a=4,b=92,w=72,h=58;box(a,b,w,h,stone);R(a,b-8,w,8,stone[1]);R(a+6,b-16,w-12,8,stone[0]);R(a+6,b-16,w-12,2,stone[2]);R(a+26,b-22,20,6,stone[0]);
+    for(var i=0;i<5;i++){var cx=a+6+i*12;R(cx,b+6,5,h-10,stone[0]);R(cx+3,b+6,2,h-10,stone[2]);R(cx-1,b+6,7,2,stone[1]);R(cx-1,b+h-8,7,3,stone[1]);}
+    R(a+28,b+22,16,32,stone[3]);R(a+30,b+24,12,30,'#8aa0b2');})();
+  /* Cabildo */
+  (function(){var a=82,b=96,w=64,h=54;box(a,b,w,h,wall);
+    R(a+22,b-26,22,26,wall[0]);R(a+38,b-26,6,26,wall[1]);R(a+22,b-26,22,2,wall[2]);R(a+26,b-38,14,12,wall[0]);R(a+35,b-38,5,12,wall[1]);R(a+28,b-46,10,8,wall[1]);R(a+32,b-52,2,6,stone[3]);
+    R(a+28,b-20,10,10,stone[3]);R(a+29,b-19,8,8,'#d7e6ee');
+    for(var i=0;i<3;i++){var ax=a+6+i*19;R(ax,b+8,12,14,wall[3]);R(ax+1,b+9,10,12,wall[2]);R(ax+2,b+10,8,11,'#cfdbe3');R(ax,b+8,12,2,wall[1]);R(ax,b+32,12,22,wall[3]);R(ax+1,b+33,10,21,wall[2]);R(ax+3,b+30,6,3,wall[2]);}
+    for(i=0;i<4;i++)R(a+2+i*19,b+30,3,24,wall[0]);})();
+  /* Casa Rosada */
+  (function(){var a=180,b=84,w=118,h=66;box(a,b,w,h,rose);R(a,b-6,w,6,rose[1]);R(a,b-6,w,1,rose[0]);R(a+44,b-18,30,18,rose[0]);R(a+44,b-18,30,2,rose[1]);R(a+70,b-18,4,18,rose[1]);
+    for(var r=0;r<2;r++)for(var i=0;i<8;i++){if(i>=3&&i<=4)continue;var wx=a+8+i*13,wy=b+8+r*26;R(wx,wy,8,14,rose[3]);R(wx+1,wy+1,6,12,glass);R(wx,wy-2,8,2,rose[0]);R(wx+3,wy+1,1,12,rose[3]);}
+    R(a+46,b+22,26,44,rose[2]);R(a+48,b+24,22,42,rose[3]);R(a+52,b+28,14,38,glass);
+    R(a+57,b-30,1,12,'#555');R(a+58,b-30,9,5,'#9fcdea');R(a+58,b-27,9,2,'#fff');
+    for(i=0;i<6;i++)R(a+2+i*20,b+h-8,2,8,rose[0]);})();
+  /* piso de baldosas */
+  R(0,GYp,320,30,gr[0]);
+  for(y=GYp;y<180;y+=10)for(x=((y-GYp)/10%2)*10;x<320;x+=20){R(x,y,19,9,gr[(x+y)%3?0:1]);R(x,y+8,19,1,gr[2]);R(x+18,y,1,9,gr[2]);}
+  R(0,GYp-2,320,2,gr[2]);R(0,GYp-1,320,1,gr[3]);
+  /* Piramide de Mayo */
+  (function(){var a=150,b=GYp;R(a-12,b-6,24,6,stone[1]);R(a-10,b-12,20,6,stone[0]);R(a-10,b-12,20,1,stone[2]);R(a-5,b-48,10,36,stone[0]);R(a+2,b-48,3,36,stone[1]);
+    for(var i=0;i<5;i++)R(a-4+i,b-54+i,8-i*2,2,stone[0]);R(a-1,b-60,3,8,stone[2]);R(a-2,b-64,5,5,stone[1]);R(a-1,b-66,3,2,stone[0]);R(a+10,b-2,14,2,'rgba(70,60,80,.28)');})();
+  /* faroles y hojas */
+  for(k=0;k<3;k++){var fx=34+k*118;R(fx,GYp-30,2,30,'#3b3a36');R(fx-3,GYp-34,8,5,'#3b3a36');R(fx-2,GYp-33,6,3,'#fff3c4');}
+  for(k=0;k<34;k++)R((k*53)%320,GYp+6+((k*17)%22),2,1,k%3?leaf[1]:'#e8b878');
+  return c;
+}
 function drawFinalScene(){
   var T=tex(6),x,r,c;
   ctx.fillStyle='#cfd6dc';ctx.fillRect(0,0,W,H);
   drawClouds(true);
   ctx.drawImage(T.far,0,0);
-  /* Cabildo */
-  ctx.fillStyle='#efe9dc';ctx.fillRect(176,GY-58,116,58);ctx.strokeStyle='rgba(59,58,54,.5)';ctx.lineWidth=1;ctx.strokeRect(176.5,GY-57.5,115,57);
-  for(c=0;c<6;c++){ctx.fillStyle='#cfc5b0';ctx.fillRect(184+c*18,GY-22,10,22);ctx.beginPath();ctx.arc(189+c*18,GY-22,5,Math.PI,0);ctx.fill();ctx.fillRect(186+c*18,GY-50,6,14);}
-  ctx.fillStyle='#efe9dc';ctx.fillRect(218,GY-84,32,28);ctx.strokeRect(218.5,GY-83.5,31,27);
-  ctx.fillStyle='#fffdf4';ctx.beginPath();ctx.arc(234,GY-72,6,0,6.3);ctx.fill();ctx.stroke();
-  ctx.fillStyle='#d9d3c2';ctx.beginPath();ctx.moveTo(214,GY-84);ctx.lineTo(234,GY-100);ctx.lineTo(254,GY-84);ctx.closePath();ctx.fill();ctx.stroke();
-  /* Casa Rosada */
-  rr(360,GY-90,232,90,4,'#efc9cc',INK);
-  ctx.fillStyle='rgba(180,120,125,.25)';for(r=0;r<90;r+=8)ctx.fillRect(361,GY-90+r,230,1);
-  for(r=0;r<2;r++)for(c=0;c<9;c++){x=372+c*24;ctx.fillStyle='#fdf3f3';ctx.fillRect(x,GY-76+r*32,12,18);ctx.beginPath();ctx.arc(x+6,GY-76+r*32,6,Math.PI,0);ctx.fill();}
-  rr(452,GY-48,48,48,3,'#e4b4b8',INK);ctx.fillStyle='#fdf3f3';ctx.fillRect(466,GY-38,20,38);ctx.fillStyle='#e4b4b8';ctx.fillRect(448,GY-52,56,5);
-  ctx.fillStyle=INK;ctx.fillRect(475,GY-112,2,22);ctx.fillStyle='#bfe0f2';ctx.fillRect(477,GY-112,14,5);ctx.fillStyle='#fff';ctx.fillRect(477,GY-107,14,5);ctx.fillStyle='#bfe0f2';ctx.fillRect(477,GY-102,14,5);
-  /* Pirámide de Mayo */
-  ctx.fillStyle='#f5f2ea';ctx.beginPath();ctx.moveTo(300,GY-50);ctx.lineTo(307,GY);ctx.lineTo(293,GY);ctx.closePath();ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.stroke();
-  /* piso */
-  var gw=T.ground.width;for(x=0;x<W;x+=gw)ctx.drawImage(T.ground,x,GY);
-  ctx.fillStyle=INK;ctx.fillRect(0,GY,W,2);
+  if(!PLAZAPX)PLAZAPX=buildPlazaPx();
+  ctx.drawImage(PLAZAPX,0,0,640,360);
   /* trolebús */
   var tx=trolley.x;
   rr(tx,GY-34,trolley.w,28,5,trolley.hit?'#c9ccc6':'#c7e0cf',INK);
