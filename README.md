@@ -7,6 +7,7 @@ Juego de historia argentina para el celular y la compu, al estilo de los clásic
 - **Etapa final:** 16 de junio de 1955. No se puede ganar: el personaje muere sí o sí. Tiene sangre y personas caídas en estilo de píxeles, por eso antes aparece un aviso con la opción de saltearlo. Termina con una ficha histórica, un recuadro con los aspectos discutidos del período y tres preguntas para reflexionar.
 - **Personajes que hablan:** 3 por etapa, vestidos según la época (peón rural, obrera, ferroviaria, enfermera, estudiante, etc.). Al acercarte te cuentan cómo era la vida antes y qué cambió, incluyendo críticas y debates. En la etapa del voto femenino la aliada es una delegada rubia con peinado de los años cuarenta. Son personajes ilustrativos, no personas reales. Hay que leer todo para poder seguir.
 - **Instalable:** funciona como app (PWA) en Android, iPhone y compu, y sin internet una vez instalada. Los archivos `manifest.webmanifest`, `sw.js` e `icons/` lo hacen posible.
+- **Autoevaluación:** los carteles y las charlas no tienen reloj. El texto queda a la vista y, para seguir, hay que contestar una pregunta de opción múltiple (si te equivocás, releés y probás de nuevo). Las preguntas están en `QS` y `QN` dentro de `src/juego.html`. Funciona con toque, teclado (flechas, 1/2/3, Enter) y joystick.
 - **Potenciadores:** cápsulas voladoras que, al romperlas, sueltan un arma temporal (unos 16 segundos) con un concepto histórico detrás:
 
   | Potenciador | Arma |

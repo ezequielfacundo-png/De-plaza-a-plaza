@@ -505,10 +505,10 @@ document.addEventListener('visibilitychange',function(){
 function newPlayer(x){return {x:x,y:GY,vx:0,vy:0,face:1,hp:5,inv:0,cd:0,spread:0,wp:'base',wt:0,onGround:true,jh:false,aimx:1,aimy:0,moving:false};}
 
 /* joystick / control de consola (Gamepad API): stick o cruceta, A/B saltar, X/Y/gatillos disparar, Start pausa */
-var gp={left:false,right:false,jump:false,fire:false,up:false,start:false},gpWas=false;
+var gp={left:false,right:false,jump:false,fire:false,up:false,start:false},gpWas=false,gpUpWas=false,gpDnWas=false,gpJWas=false;
 function pollPad(){
   var pads=null;try{pads=navigator.getGamepads?navigator.getGamepads():null;}catch(e){}
-  gp.left=gp.right=gp.jump=gp.fire=gp.up=false;var st0=false;
+  gp.left=gp.right=gp.jump=gp.fire=gp.up=false;var st0=false,dn0=false;
   if(pads){for(var i=0;i<pads.length;i++){var g=pads[i];if(!g||!g.connected)continue;
     var ax=g.axes[0]||0,ay=g.axes[1]||0,bt=function(n){return g.buttons[n]&&g.buttons[n].pressed;};
     var ax2=g.axes[2]||0,ay2=g.axes[3]||0,hat=g.axes.length>9?g.axes[9]:3.3;
@@ -524,6 +524,7 @@ function pollPad(){
     if(ax<-0.4||bt(14))gp.left=true;
     if(ax>0.4||bt(15))gp.right=true;
     if(ay<-0.5||bt(12))gp.up=true;
+    if(ay>0.5||bt(13))dn0=true;
     if(bt(0)||bt(1))gp.jump=true;
     if(bt(2)||bt(3)||bt(4)||bt(5)||bt(6)||bt(7))gp.fire=true;
     if(bt(9))st0=true;
@@ -533,6 +534,12 @@ function pollPad(){
     else if(state==='paused')closeOptions();
     else if(state==='sign'||state==='talk')trySkipSign();
   }
+  if(state==='sign'||state==='talk'){
+    if(gp.up&&!gpUpWas)qMove(-1);
+    if(dn0&&!gpDnWas)qMove(1);
+    if(gp.jump&&!gpJWas)trySkipSign();
+  }
+  gpUpWas=gp.up;gpDnWas=dn0;gpJWas=gp.jump;
   gpWas=st0;
 }
 function inp(k){
@@ -559,75 +566,214 @@ function startStage(i){
   for(var nk=0;nk<3;nk++)allies.push({x:Math.round(st.len*fx[nk])+rint(-70,70),done:false,t:0,i:i,k:nk});
 }
 function signX(i){return 380+i*Math.floor((st.len-1150)/Math.max(1,st.info.length-1));}
+/* ===== autoevaluacion de los carteles y charlas (sin reloj: se avanza al contestar) ===== */
+/* cada pregunta: [enunciado, opcion correcta, opcion incorrecta, opcion incorrecta] */
+var QS=[
+ [
+  ['¿Cómo vivían muchos trabajadores argentinos antes de 1943?','Con pocos derechos o ninguno: sin descanso asegurado, sin protección frente al despido y casi sin jubilación','Con jubilación y vacaciones pagas garantizadas para todos','Con un Ministerio de Trabajo que hacía cumplir todas las leyes'],
+  ['¿Desde qué cargo se acercó Perón a los sindicatos en 1943?','Desde el Departamento Nacional del Trabajo, que pasó a ser la Secretaría de Trabajo y Previsión','Desde la Presidencia de la Nación','Desde el Ministerio de Economía'],
+  ['¿Qué hizo el Estatuto del Peón (1944)?','Fijó salarios mínimos y derechos básicos para quienes trabajaban en el campo','Cerró las estancias y repartió las tierras','Creó la jubilación para todos los trabajadores'],
+  ['¿Qué es el aguinaldo?','Un sueldo extra que se cobra una vez por año, en diciembre','Un premio que el patrón da solo si quiere','Un impuesto que pagan las empresas'],
+  ['¿Qué pasó el 17 de octubre de 1945?','Miles de trabajadores llegaron a Plaza de Mayo a pedir la liberación de Perón','Perón asumió la presidencia de la Nación','El Congreso aprobó el voto femenino']
+ ],
+ [
+  ['Si el sueldo sube 10% y los precios suben 20%, ¿qué pasa con el salario real?','Baja, porque con ese sueldo se puede comprar menos','Sube, porque el número del recibo es mayor','Queda igual']
+  ,['¿Qué es un convenio colectivo de trabajo?','Un acuerdo entre un sindicato y las empresas sobre salarios y condiciones','Una ley que prohíbe los sindicatos','Un contrato entre una persona y su vecino'],
+  ['¿Qué pasó con la cobertura jubilatoria entre 1945 y 1950?','Pasó de 1,4 a 2,5 millones de personas','Se eliminó por completo','Quedó solo para empleados públicos'],
+  ['¿Qué significa «nacionalizar»?','Pasar al Estado algo que estaba en manos privadas','Vender una empresa del Estado a capitales extranjeros','Cerrar una empresa'],
+  ['¿Qué era el IAPI?','Un organismo del Estado que compraba las cosechas y las vendía al exterior','Un sindicato de trabajadores rurales','Un banco de capitales extranjeros']
+ ],
+ [
+  ['¿Qué no podían hacer las mujeres en elecciones nacionales hasta 1947?','Votar ni ser elegidas','Opinar en los diarios','Trabajar fuera de casa'],
+  ['¿Qué estableció la ley 13.010 (1947)?','La igualdad de derechos políticos entre varones y mujeres','La jubilación para las amas de casa','La creación del Partido Peronista Femenino'],
+  ['¿Cuándo votaron las mujeres por primera vez en elecciones nacionales?','El 11 de noviembre de 1951','El 17 de octubre de 1945','El 16 de junio de 1955'],
+  ['¿Qué se fundó en 1949?','El Partido Peronista Femenino','La Fundación Eva Perón','La Universidad Obrera Nacional'],
+  ['¿Cuándo murió Eva Perón?','El 26 de julio de 1952, a los 33 años','En 1945, antes de casarse','En 1955, durante el bombardeo']
+ ],
+ [
+  ['¿De qué dependía la atención médica a comienzos de los años cuarenta?','De hospitales de beneficencia, mutuales y de cuánto dinero tuviera cada persona','De un sistema nacional de salud gratuito','De un seguro obligatorio pagado por el Estado'],
+  ['¿Qué sostenía Ramón Carrillo?','Que la salud es un derecho del pueblo y se combate también mejorando vivienda, comida y trabajo','Que la salud depende solo de cuánto pague cada persona','Que alcanza con curar a quien se enferma'],
+  ['¿Qué se hizo en esos años en materia de salud?','Se construyeron hospitales y hubo campañas contra el paludismo y la tuberculosis','Se cerraron hospitales y se prohibieron las campañas','Solo se atendió a quienes pagaban'],
+  ['¿Qué entregaba la Fundación Eva Perón?','Ayuda social directa: ropa, juguetes, máquinas de coser y alimentos','Solo préstamos bancarios','Entradas para espectáculos'],
+  ['¿Cuál era la idea de fondo de estas políticas de salud?','Que atenderse en un hospital no dependa de la caridad ni del dinero','Que la salud sea un negocio como cualquier otro','Que cada familia se las arregle sola']
+ ],
+ [
+  ['¿Qué había logrado la Reforma Universitaria de 1918?','Democratizar el gobierno de las universidades, pero no abrió el acceso a todos','Eliminar los aranceles de todas las universidades','Crear la Universidad Obrera'],
+  ['¿Qué pasó en 1949 con las universidades nacionales?','Se suspendió el cobro de aranceles','Se duplicaron los aranceles','Se cerraron las facultades de ingeniería'],
+  ['¿Para qué se pensó la Universidad Obrera Nacional?','Para que trabajadores y técnicos estudiaran ingeniería sin dejar su empleo','Para formar solamente militares','Para estudiar solo Medicina'],
+  ['¿Qué incorporó la Constitución de 1949?','Derechos del trabajador, de la familia, de la ancianidad y de la educación','La prohibición de los sindicatos','La eliminación del voto femenino'],
+  ['¿Cómo era el clima político entre 1950 y 1955?','Cada vez más tenso y polarizado','De calma total, sin conflictos','Sin prensa ni partidos políticos de ningún tipo']
+ ]
+];
+var QN=[
+ [
+  ['¿Qué cambió con el Estatuto del Peón?','Se fijaron condiciones mínimas y el peón tuvo derechos por escrito','Desaparecieron todas las estancias','Los patrones pasaron a decidir todo'],
+  ['¿Qué permiten los tribunales de trabajo?','Llevar un reclamo ante un juez','Despedir sin explicación','Cobrar solamente en diciembre'],
+  ['Para el delegado, ¿qué son el aguinaldo, las vacaciones pagas y los tribunales?','Derechos, no favores','Favores del patrón','Premios que se dan una vez']
+ ],
+ [
+  ['¿Qué es el salario real?','Lo que realmente se puede comprar con el sueldo','El número que figura en el recibo','El sueldo del dueño de la fábrica'],
+  ['¿Qué pasó con los ferrocarriles en 1948?','El Estado compró los que eran de empresas inglesas','Se vendieron a Inglaterra','Se cerraron todos'],
+  ['Para la jubilada, ¿qué es la jubilación?','Un derecho por haber trabajado, no una caridad','Un favor de los hijos','Un premio solo para ricos']
+ ],
+ [
+  ['Según la sufragista, ¿cómo fue la conquista del voto femenino?','Una lucha larga con muchas protagonistas','Obra de una sola persona','Un regalo sin ninguna lucha previa'],
+  ['¿Por qué tuvo que tramitar su documento?','Porque muchas mujeres no tenían ninguno','Porque lo había perdido','Porque cambió de nombre'],
+  ['¿Qué hacía la delegada del Partido Peronista Femenino?','Armaba unidades básicas para que las mujeres se juntaran y conocieran sus derechos','Cerraba los comités de barrio','Vendía entradas para actos']
+ ],
+ [
+  ['¿Qué campañas menciona la enfermera?','Vacunación y lucha contra el paludismo y la tuberculosis','Solo campañas de turismo','Campañas para cerrar hospitales'],
+  ['¿Qué debate menciona la vecina sobre la ayuda de la Fundación?','Que se usaba para hacer política y las cuentas no eran claras','Que nadie la recibió','Que costaba demasiado dinero a cada familia'],
+  ['Según el doctor Carrillo, ¿qué es la salud?','Un derecho del pueblo, no un lujo','Un negocio','Un favor del patrón']
+ ],
+ [
+  ['¿Qué estudia de noche el estudiante obrero?','Ingeniería en la Universidad Obrera','Medicina en el hospital','Ninguna carrera'],
+  ['¿Qué dos cosas pasaron según el profesor?','Más jóvenes pudieron estudiar y se limitó la autonomía universitaria','Se cerraron las universidades y subieron los aranceles','Hubo total autonomía y se cobraron aranceles'],
+  ['¿Qué incorporó la reforma constitucional de 1949?','Derechos del trabajador, de la familia, de la educación y de la ancianidad','La prohibición de estudiar','El fin de los sindicatos']
+ ]
+];
+for(var qi=0;qi<NPCS.length;qi++)for(var qk=0;qk<3;qk++)NPCS[qi][qk].q=QN[qi][qk];
+function mkQuiz(a){
+  var o=[{t:a[1],ok:true},{t:a[2],ok:false},{t:a[3],ok:false}],i,j,t;
+  for(i=2;i>0;i--){j=Math.floor(Math.random()*(i+1));t=o[i];o[i]=o[j];o[j]=t;}
+  return {q:a[0],o:o,done:false,sel:-1,msg:0,mt:'',lay:null};
+}
+function wrapTxt(txt,font,w){
+  ctx.font=font;var ws=txt.split(' '),cur='',out=[];
+  for(var j=0;j<ws.length;j++){var t=cur?cur+' '+ws[j]:ws[j];if(ctx.measureText(t).width>w&&cur){out.push(cur);cur=ws[j];}else cur=t;}
+  out.push(cur);return out;
+}
+/* calcula posiciones: devuelve el y final */
+function quizLayout(z,x,y0,w){
+  z.lay={ql:wrapTxt(z.q,'bold 12.5px DM Sans, sans-serif',w),x:x,y0:y0,w:w,r:[]};
+  var y=y0+z.lay.ql.length*15+3,i;
+  for(i=0;i<3;i++){
+    var ls=wrapTxt(z.o[i].t,'12px DM Sans, sans-serif',w-34),h=ls.length*14+8;
+    z.lay.r.push({x:x,y:y,w:w,h:h,ls:ls});y+=h+4;
+  }
+  z.lay.end=y;return y;
+}
+function drawQuiz(z){
+  var L=z.lay,i,j;
+  ctx.textAlign='left';ctx.font='bold 12.5px DM Sans, sans-serif';ctx.fillStyle='#7a5a14';
+  for(j=0;j<L.ql.length;j++)ctx.fillText((j===0?'✎ ':'   ')+L.ql[j],L.x,L.y0+11+j*15);
+  for(i=0;i<3;i++){
+    var r=L.r[i],o=z.o[i],fill='#fffdf5',stk=INK,mk='';
+    if(o.bad){fill='#f6d4d4';stk='#a3212b';mk='✗';}
+    if(z.done&&o.ok){fill='#d6efd6';stk='#3a7d3a';mk='✓';}
+    else if(z.sel===i&&!o.bad&&!z.done){fill='#f6e8b8';}
+    rr(r.x,r.y,r.w,r.h,7,fill,stk);
+    ctx.fillStyle=o.bad?'#a3212b':(z.done&&o.ok?'#3a7d3a':'#8a7a4a');ctx.font='bold 12px DM Sans, sans-serif';
+    ctx.fillText(mk||'ABC'.charAt(i),r.x+9,r.y+13);
+    ctx.fillStyle=o.bad?'#8a4a4a':INK;ctx.font='12px DM Sans, sans-serif';
+    for(j=0;j<r.ls.length;j++)ctx.fillText(r.ls[j],r.x+26,r.y+13+j*14);
+  }
+}
+function quizHit(z,lx,ly){
+  if(!z||!z.lay)return -1;
+  for(var i=0;i<3;i++){var r=z.lay.r[i];if(lx>=r.x&&lx<=r.x+r.w&&ly>=r.y&&ly<=r.y+r.h)return i;}
+  return -1;
+}
+function quizChoose(z,i){
+  if(!z||z.done||i<0||i>2||z.o[i].bad)return;
+  if(z.o[i].ok){z.done=true;z.msg=0;sfx('pick');}
+  else{z.o[i].bad=true;z.mt='bad';z.msg=220;sfx('alert');}
+  z.sel=i;
+}
+function quizSkipMsg(z){z.mt='skip';z.msg=220;sfx('alert');}
+function fitText(txt,font0,maxw){
+  var sz=font0;ctx.font='bold '+sz+'px DM Sans, sans-serif';
+  while(ctx.measureText(txt).width>maxw&&sz>7){sz-=0.5;ctx.font='bold '+sz+'px DM Sans, sans-serif';}
+}
+var MSG_SKIP='No lo podés adelantar: estás en la escuela, es un juego histórico, leelo.';
+var MSG_BAD='Esa no es: releé el cartel (está arriba) y probá de nuevo.';
+function quizMsg(z){return z.mt==='skip'?MSG_SKIP:MSG_BAD;}
+function qActive(){
+  if(state==='sign'&&signCur)return signCur.qz;
+  if(state==='talk'&&talkCur&&talkCur.qz&&talkCur.line>=talkCur.c.d.length-1)return talkCur.qz;
+  return null;
+}
+function qMove(d){
+  var z=qActive();if(!z||z.done)return;
+  var n=0,s=z.sel;
+  do{s=s<0?(d>0?0:2):(s+d+3)%3;n++;}while(z.o[s].bad&&n<4);
+  z.sel=s;sfx('pick');
+}
+function qPick(i){var z=qActive();if(z)quizChoose(z,i);}
+
 var talkCur=null;
 function openTalk(al){
   if(!opt.sg)return;
   var c=NPCS[al.i][al.k];
   prevState='play';state='talk';
-  talkCur={c:c,line:0,t:0,need:0,msg:0,lines:null,face:P.x<al.x?-1:1};
-  talkNeed();
+  talkCur={c:c,line:0,t:0,qz:c.q?mkQuiz(c.q):null,lines:null,face:P.x<al.x?-1:1};
 }
-function talkNeed(){var w=talkCur.c.d[talkCur.line].split(' ').length;talkCur.need=Math.max(150,Math.round(w*11));talkCur.t=0;talkCur.lines=null;}
 function closeTalk(){talkCur=null;state='play';}
 function trySkipTalk(){
   if(state!=='talk'||!talkCur)return;
-  if(talkCur.t<talkCur.need){talkCur.msg=200;sfx('alert');return;}
-  if(talkCur.line>=talkCur.c.d.length-1)closeTalk();
-  else{talkCur.line++;talkNeed();sfx('pick');}
+  var last=talkCur.line>=talkCur.c.d.length-1,z=talkCur.qz;
+  if(!last){talkCur.line++;talkCur.lines=null;sfx('pick');return;}
+  if(!z||z.done){closeTalk();return;}
+  if(z.sel<0)quizSkipMsg(z);else quizChoose(z,z.sel);
 }
-function talkBtn(){return {x:404,y:150,w:208,h:26};}
+var TK={x:404,w:208,h:26};
+function talkBtn(){
+  var z=talkCur&&talkCur.qz&&talkCur.line>=talkCur.c.d.length-1?talkCur.qz:null;
+  return {x:TK.x,y:z&&z.lay?(z.lay.end+34):150,w:TK.w,h:TK.h};
+}
 function drawTalkPanel(){
   if(!talkCur)return;
-  var c=talkCur.c,t=talkCur.t,need=talkCur.need;
-  rr(12,8,616,176,14,'#fbf6e8',INK);
-  /* retrato */
+  var c=talkCur.c,last=talkCur.line>=c.d.length-1,z=last?talkCur.qz:null,i,j;
+  if(!talkCur.lines)talkCur.lines=wrapTxt(c.d[talkCur.line],'14px DM Sans, sans-serif',472);
+  var ty=62+talkCur.lines.length*18;
+  if(z&&!z.lay)quizLayout(z,130,ty+2,480);
+  var bot=z?z.lay.end+34+TK.h+10:184;
+  if(bot<184)bot=184;
+  rr(12,8,616,bot-8,14,'#fbf6e8',INK);
   rr(24,20,92,150,10,'#e6eef2',INK);
   ctx.save();ctx.beginPath();ctx.rect(25,21,90,148);ctx.clip();
   ctx.translate(70,160);ctx.scale(3.4,3.4);person(0,0,1,false,null,null,c.o);ctx.restore();
-  /* nombre */
   ctx.font='bold 11px DM Sans, sans-serif';var lab=c.n+' · personaje ilustrativo';
   rr(128,20,Math.min(490,ctx.measureText(lab).width+20),20,10,'#c9a24a',null);
   ctx.fillStyle='#fff';ctx.fillText(lab,138,34);
-  /* texto */
-  if(!talkCur.lines){
-    ctx.font='14px DM Sans, sans-serif';var w=c.d[talkCur.line].split(' '),cur='',out=[];
-    for(var j=0;j<w.length;j++){var tt=cur?cur+' '+w[j]:w[j];if(ctx.measureText(tt).width>472&&cur){out.push(cur);cur=w[j];}else cur=tt;}
-    out.push(cur);talkCur.lines=out;
-  }
   ctx.font='14px DM Sans, sans-serif';ctx.fillStyle=INK;
-  for(var i=0;i<talkCur.lines.length;i++)ctx.fillText(talkCur.lines[i],130,62+i*18);
-  /* mensaje + boton */
-  var done=t>=need,b=talkBtn(),last=talkCur.line>=c.d.length-1,left=Math.ceil((need-t)/60);
-  ctx.fillStyle='#8a7a4a';ctx.font='bold 10px DM Sans, sans-serif';ctx.fillText((talkCur.line+1)+' / '+c.d.length,130,168);
-  if(talkCur.msg>0){
-    rr(130,118,470,26,7,'#f6d4d4','#a3212b');ctx.fillStyle='#7a1620';ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';
-    ctx.fillText('No lo podés adelantar: estás en la escuela, es un juego histórico, leelo.',365,135);ctx.textAlign='left';
+  for(i=0;i<talkCur.lines.length;i++)ctx.fillText(talkCur.lines[i],130,62+i*18);
+  var b=talkBtn();
+  ctx.fillStyle='#8a7a4a';ctx.font='bold 10px DM Sans, sans-serif';
+  ctx.fillText((talkCur.line+1)+' / '+c.d.length,24,178>bot-6?bot-8:178);
+  if(z){
+    drawQuiz(z);
+    if(z.msg>0||z.done){
+      var mx=130,my=z.lay.end+4,mw=470;
+      rr(mx,my,mw,22,7,z.done?'#d6efd6':'#f6d4d4',z.done?'#3a7d3a':'#a3212b');
+      ctx.fillStyle=z.done?'#2c5e2c':'#7a1620';
+      var tx=z.done?'¡Correcto! Ahora podés seguir.':quizMsg(z);
+      fitText(tx,12,mw-14);ctx.textAlign='center';ctx.fillText(tx,mx+mw/2,my+15);ctx.textAlign='left';
+    }
   }
-  rr(b.x,b.y,b.w,b.h,9,done?'#e8c36a':'#d8d3c4',INK);
-  if(!done){ctx.fillStyle='rgba(201,162,74,.55)';ctx.fillRect(b.x+2,b.y+b.h-5,(b.w-4)*Math.min(1,t/need),3);}
+  var ok=!z||z.done;
+  rr(b.x,b.y,b.w,b.h,9,ok?'#e8c36a':'#d8d3c4',INK);
   ctx.fillStyle=INK;ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';
-  ctx.fillText(done?(last?'Seguir jugando':'Siguiente ▶'):'Leé… '+left+' s',b.x+b.w/2,b.y+17);ctx.textAlign='left';
+  ctx.fillText(ok?(last?'Seguir jugando':'Siguiente ▶'):'Respondé para seguir',b.x+b.w/2,b.y+17);ctx.textAlign='left';
 }
 var signCur=null;
 function openSign(i){
   signSeen[i]=true;
   if(!opt.sg)return;
-  var q=st.info[i],words=0;
-  for(var k=0;k<q.b.length;k++)words+=q.b[k].split(' ').length;
   prevState='play';state='sign';
-  signCur={i:i,t:0,need:Math.max(360,Math.round(words*12)),msg:0,lines:null};
+  signCur={i:i,t:0,msg:0,lines:null,qz:mkQuiz(QS[stageIdx][i])};
 }
 function closeSign(){signCur=null;state='play';}
-/* pasar el cartel: solo se puede cuando pasó el tiempo de lectura */
 function trySkipSign(){
   if(state==='talk'){trySkipTalk();return;}
   if(state!=='sign'||!signCur)return;
-  if(signCur.t>=signCur.need)closeSign();
-  else{signCur.msg=200;sfx('alert');}
+  var z=signCur.qz;
+  if(z.done){closeSign();return;}
+  if(z.sel<0)quizSkipMsg(z);else quizChoose(z,z.sel);
 }
 function signLines(){
   var q=st.info[signCur.i],out=[];
-  ctx.font='13px DM Sans, sans-serif';
+  ctx.font='12px DM Sans, sans-serif';
   for(var k=0;k<q.b.length;k++){
     var w=q.b[k].split(' '),cur='';
     for(var j=0;j<w.length;j++){var t=cur?cur+' '+w[j]:w[j];if(ctx.measureText(t).width>536&&cur){out.push(cur);cur=w[j];}else cur=t;}
@@ -635,41 +781,44 @@ function signLines(){
   }
   out.pop();return out;
 }
-function signBtn(){return {x:W/2-110,y:300,w:220,h:30};}
+function signBtn(){return {x:402,y:23,w:200,h:24};}
 function drawSignPanel(){
   if(!signCur)return;
-  var q=st.info[signCur.i];
+  var q=st.info[signCur.i],z=signCur.qz,i;
   ctx.fillStyle='rgba(40,36,28,.45)';ctx.fillRect(0,0,W,H);
-  rr(24,14,592,332,14,'#fbf6e8',INK);
-  ctx.fillStyle='#c9a24a';rr(40,26,170,18,9,'#c9a24a',null);
-  ctx.fillStyle='#fff';ctx.font='bold 10px DM Sans, sans-serif';ctx.fillText('Cartel '+(signCur.i+1)+' de '+st.info.length+' · Etapa '+st.n,50,39);
-  ctx.fillStyle=INK;ctx.font='bold 21px Playfair Display, Georgia, serif';ctx.fillText(q.t,40,70);
+  rr(24,10,592,342,14,'#fbf6e8',INK);
+  rr(40,24,170,20,10,'#c9a24a',null);
+  ctx.fillStyle='#fff';ctx.font='bold 10px DM Sans, sans-serif';ctx.fillText('Cartel '+(signCur.i+1)+' de '+st.info.length+' · Etapa '+st.n,50,38);
+  ctx.fillStyle=INK;ctx.font='bold 20px Playfair Display, Georgia, serif';ctx.fillText(q.t,40,68);
   if(!signCur.lines)signCur.lines=signLines();
-  ctx.font='13px DM Sans, sans-serif';ctx.fillStyle=INK;
-  for(var i=0;i<signCur.lines.length;i++)ctx.fillText(signCur.lines[i],40,94+i*16.5);
-  /* barra de lectura y boton */
-  var done=signCur.t>=signCur.need,b=signBtn();
-  var left=Math.ceil((signCur.need-signCur.t)/60);
-  rr(b.x,b.y,b.w,b.h,10,done?'#e8c36a':'#d8d3c4',INK);
-  if(!done){ctx.fillStyle='rgba(201,162,74,.55)';ctx.fillRect(b.x+2,b.y+b.h-6,(b.w-4)*Math.min(1,signCur.t/signCur.need),4);}
-  ctx.fillStyle=INK;ctx.font='bold 13px DM Sans, sans-serif';ctx.textAlign='center';
-  ctx.fillText(done?'Seguir jugando':'Leé el cartel… '+left+' s',W/2,b.y+19);
-  if(signCur.msg>0){
-    rr(60,258,520,34,8,'#f6d4d4','#a3212b');
-    ctx.fillStyle='#7a1620';ctx.font='bold 13px DM Sans, sans-serif';
-    ctx.fillText('No lo podés adelantar: estás en la escuela, es un juego histórico, leelo.',W/2,279);
+  ctx.font='12px DM Sans, sans-serif';ctx.fillStyle=INK;
+  var y=86,ln=signCur.lines;
+  for(i=0;i<ln.length;i++){if(ln[i]===''){y+=5;continue;}ctx.fillText(ln[i],40,y);y+=14.5;}
+  if(!z.lay)quizLayout(z,40,y+4,536);
+  drawQuiz(z);
+  var b=signBtn(),ok=z.done;
+  if(z.msg>0&&!ok){
+    rr(214,b.y,388,b.h,8,'#f6d4d4','#a3212b');ctx.fillStyle='#7a1620';
+    var tx=quizMsg(z);fitText(tx,11,372);ctx.textAlign='center';ctx.fillText(tx,214+194,b.y+16);
+  }else{
+    rr(b.x,b.y,b.w,b.h,9,ok?'#e8c36a':'#d8d3c4',INK);
+    ctx.fillStyle=INK;ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';
+    ctx.fillText(ok?'¡Correcto! Seguir ▶':'Elegí una respuesta',b.x+b.w/2,b.y+16);
   }
   ctx.textAlign='left';
 }
 cv.addEventListener('pointerdown',function(e){
+  var r=cv.getBoundingClientRect(),lx=(e.clientX-r.left)/r.width*W,ly=(e.clientY-r.top)/r.height*H,b,h;
   if(state==='talk'&&talkCur){
-    var r2=cv.getBoundingClientRect(),tx=(e.clientX-r2.left)/r2.width*W,ty=(e.clientY-r2.top)/r2.height*H,tb=talkBtn();
-    if(tx>=tb.x&&tx<=tb.x+tb.w&&ty>=tb.y&&ty<=tb.y+tb.h){e.preventDefault();trySkipTalk();}
+    var z=qActive();h=quizHit(z,lx,ly);b=talkBtn();
+    if(z&&h>=0&&!z.done){e.preventDefault();quizChoose(z,h);return;}
+    if(lx>=b.x&&lx<=b.x+b.w&&ly>=b.y&&ly<=b.y+b.h){e.preventDefault();if(z&&!z.done)quizSkipMsg(z);else trySkipTalk();}
     return;
   }
   if(state!=='sign'||!signCur)return;
-  var r=cv.getBoundingClientRect(),lx=(e.clientX-r.left)/r.width*W,ly=(e.clientY-r.top)/r.height*H,b=signBtn();
-  if(lx>=b.x&&lx<=b.x+b.w&&ly>=b.y&&ly<=b.y+b.h){e.preventDefault();trySkipSign();}
+  var zs=signCur.qz;h=quizHit(zs,lx,ly);b=signBtn();
+  if(h>=0&&!zs.done){e.preventDefault();quizChoose(zs,h);return;}
+  if(lx>=b.x&&lx<=b.x+b.w&&ly>=b.y&&ly<=b.y+b.h){e.preventDefault();if(zs.done)closeSign();else quizSkipMsg(zs);}
 });
 function mkEnemy(t,x){
   var e={t:t,x:x,y:GY,w:14,h:22,hp:1,vx:0,vy:0,cd:rint(40,100),ph:Math.random()*6.28,fl:0,tag:TAGS[stageIdx][t]};
@@ -1697,8 +1846,8 @@ function step(){
   if(bannerT>0)bannerT--;
   if(state==='play')updatePlay();
   else if(state==='final')updateFinal();
-  else if(state==='sign'&&signCur){signCur.t++;if(signCur.msg>0)signCur.msg--;}
-  else if(state==='talk'&&talkCur){talkCur.t++;if(talkCur.msg>0)talkCur.msg--;}
+  else if(state==='sign'&&signCur){if(signCur.qz.msg>0)signCur.qz.msg--;}
+  else if(state==='talk'&&talkCur){if(talkCur.qz&&talkCur.qz.msg>0)talkCur.qz.msg--;}
 }
 var last=0,acc=0;
 function loop(t){
@@ -1716,6 +1865,13 @@ window.addEventListener('keydown',function(e){
     else if(state==='paused')closeOptions();
   }
   if((state==='sign'||state==='talk')&&(e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat){trySkipSign();}
+  if((state==='sign'||state==='talk')&&qActive()&&!e.repeat){
+    if(e.code==='ArrowUp'||e.code==='KeyW')qMove(-1);
+    else if(e.code==='ArrowDown'||e.code==='KeyS')qMove(1);
+    else if(e.code==='Digit1'||e.code==='Numpad1')qPick(0);
+    else if(e.code==='Digit2'||e.code==='Numpad2')qPick(1);
+    else if(e.code==='Digit3'||e.code==='Numpad3')qPick(2);
+  }
   keys[e.code]=true;
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.code)>=0&&ov.style.display==='none')e.preventDefault();
 });
