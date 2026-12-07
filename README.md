@@ -5,6 +5,8 @@ Juego de historia argentina para el celular y la compu, al estilo de los clásic
 - **5 etapas** con una conquista social cada una: derechos laborales, salarios y jubilaciones, voto femenino, salud pública, y universidad gratuita con la Constitución de 1949. Cada etapa es larga (unos 3 a 5 minutos), con su escenario con texturas, sus enemigos, dos tramos bloqueados que hay que despejar, su jefe y un aliado propios.
 - **Carteles explicativos:** 5 por etapa. Al llegar, el juego se detiene y explica el contexto histórico para quien no sabe nada del tema. Se pueden desactivar en Opciones. Antes de empezar hay una ficha sobre quién fue Perón y un glosario.
 - **Etapa final:** 16 de junio de 1955. No se puede ganar: el personaje muere sí o sí. Tiene sangre y personas caídas en estilo de píxeles, por eso antes aparece un aviso con la opción de saltearlo. Termina con una ficha histórica, un recuadro con los aspectos discutidos del período y tres preguntas para reflexionar.
+- **Personajes que hablan:** 3 por etapa, vestidos según la época (peón rural, obrera, ferroviaria, enfermera, estudiante, etc.). Al acercarte te cuentan cómo era la vida antes y qué cambió, incluyendo críticas y debates. En la etapa del voto femenino la aliada es una delegada rubia con peinado de los años cuarenta. Son personajes ilustrativos, no personas reales. Hay que leer todo para poder seguir.
+- **Instalable:** funciona como app (PWA) en Android, iPhone y compu, y sin internet una vez instalada. Los archivos `manifest.webmanifest`, `sw.js` e `icons/` lo hacen posible.
 - **3 protagonistas:** Descamisado, Obrera y Peón rural.
 - **Música:** una melodía original estilo arcade en las etapas. Al derrotar a un jefe suena la **Marcha Peronista** (audio incluido en `audio/`).
 - **Opciones:** vida infinita (viene activada), dificultad, disparo automático, controles en pantalla (mostrar, ocultar, transparencia y tamaño), volumen de música y efectos.
@@ -31,6 +33,7 @@ En el celular se usan los botones táctiles (se pueden ocultar o volver transpar
 ## Estructura
 
 ```
+manifest.webmanifest, sw.js, icons/   lo que permite instalarlo como app
 index.html                 el juego publicado (generado: incluye la marcha)
 src/juego.html             código del juego (editá este)
 audio/marcha.mp3           fragmento de 30 s que suena al vencer a un jefe

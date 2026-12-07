@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>De Plaza a Plaza · 1945-1955 · Juego de Historia Argentina</title>
+<meta name="theme-color" content="#f3e7c6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="De Plaza a Plaza">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -251,13 +259,83 @@ var PL=[
  {skin:'#a8714a',hair:'#131313',top:'#fffaf0',sleeves:true,bib:'#8fb0d8',pants:'#8fb0d8',hat:'scarf',extra:'braid'},
  {skin:'#a8714a',hair:'#131313',top:'#ecd9b8',sleeves:true,pants:'#a39580',boots:true,hat:'straw',extra:'neck'}
 ];
-var ALLIES=[
- {name:'Delegado sindical',line:'Aguinaldo, vacaciones pagas, tribunales de trabajo: ¡son derechos, no favores!',o:{skin:'#c08a62',hair:'#2a2a2a',top:'#e8c9a0',sleeves:true,pants:'#7a8aa3',hat:'gorra'}},
- {name:'Jubilada',line:'Ahora tengo una jubilación. Antes dependía de mi familia para vivir.',o:{skin:'#d9a97e',hair:'#d8d8d8',top:'#d9b7d1',sleeves:true,pants:'#8c7b8c',hat:'bun',extra:'cane'}},
- {name:'Sufragista',line:'Hace décadas que lo pedimos: ahora las mujeres vamos a votar.',o:{skin:'#c08a62',hair:'#3a2a22',top:'#ffffff',sleeves:true,pants:'#cdb8e0',hat:'bun',extra:'sash'}},
- {name:'Médica sanitarista',line:'Hospitales, vacunas y campañas: la salud deja de ser solo para quien puede pagar.',o:{skin:'#c9966d',hair:'#2a2a2a',top:'#ffffff',pants:'#bcd9ea',hat:'nurse',extra:'coat'}},
- {name:'Estudiante',line:'Sin aranceles, el hijo o la hija de un obrero también puede llegar a la universidad.',o:{skin:'#b9825a',hair:'#1f1f1f',top:'#f3e7b7',sleeves:true,pants:'#8fa6c4',extra:'book'}}
+/* ===== personajes que hablan (3 por etapa; el tercero es el aliado que cura) ===== */
+var NPCS=[
+ [
+  {n:'Peón rural',o:{skin:'#a8714a',hair:'#131313',top:'#ecd9b8',sleeves:true,pants:'#a39580',boots:true,hat:'straw',extra:'neck'},d:[
+   'Antes del Estatuto yo trabajaba de sol a sol en la estancia, y el patrón decidía todo: cuánto pagarme, dónde dormir, hasta si me quedaba o me echaba.',
+   'No había un salario mínimo ni nada escrito. Si me enfermaba o me despedían, nadie respondía por mí.',
+   'Con el Estatuto del Peón, de 1944, se fijaron condiciones mínimas para el trabajo rural. A muchos patrones no les gustó nada.',
+   'Ahora tengo algo que antes no tenía: un papel que dice que tengo derechos.']},
+  {n:'Obrera de fábrica',o:{skin:'#c08a62',hair:'#2a1f1a',top:'#fffaf0',sleeves:true,pants:'#8fb0d8',skirt:'#8fb0d8',hat:'scarf',extra:'braid'},d:[
+   'Yo trabajo en una fábrica de textiles. Antes, si el dueño decía «mañana no vengas», no venías, y sin indemnización.',
+   'Desde que hay tribunales de trabajo, un reclamo se puede llevar ante un juez. Ya no dependés de que el patrón te haga un favor.',
+   'Y en diciembre llegó el aguinaldo: un sueldo extra para las fiestas. En mi casa nunca habíamos tenido algo así.']},
+  {n:'Delegado sindical',ally:true,o:{skin:'#c08a62',hair:'#2a2a2a',top:'#e8c9a0',sleeves:true,pants:'#7a8aa3',hat:'gorra'},d:[
+   'Soy delegado de mi gremio. Los sindicatos ya existían, pero desde la Secretaría de Trabajo el Estado empezó a escucharlos y a sentarse a negociar.',
+   'Eso nos dio fuerza. Pero ojo: no todos están conformes. Hay quienes dicen que los sindicatos quedan demasiado cerca del gobierno.',
+   'El 17 de octubre muchos de nosotros fuimos a la Plaza. Cada uno tenía sus razones; las mías eran que me traten como a una persona con derechos.',
+   'Tomá, llevate fuerzas para lo que viene: aguinaldo, vacaciones pagas y tribunales de trabajo son derechos, no favores.']}
+ ],
+ [
+  {n:'Obrero metalúrgico',o:{skin:'#b9825a',hair:'#1f1f1f',top:'#9fb8d8',sleeves:true,pants:'#6f86a8',hat:'gorra',boots:true},d:[
+   'Antes apenas llegaba a fin de mes. Ahora el sueldo rinde más: puedo comprarles zapatillas a los chicos y poner algo de carne en la mesa.',
+   'Eso es el salario real: no importa solo cuánto cobrás sino lo que podés comprar con eso. Entre 1946 y 1949 nos rindió más.',
+   'Pero hacia 1949 empezó a subir todo y el gobierno nos pidió ajustarnos el cinturón. La mejora no fue pareja ni eterna.']},
+  {n:'Ferroviario',o:{skin:'#c08a62',hair:'#2a2a2a',top:'#5d6b86',sleeves:true,pants:'#4a5570',hat:'gorra',boots:true},d:[
+   'Yo trabajo en el ferrocarril. Hasta hace poco los trenes eran de empresas inglesas; en 1948 el Estado los compró.',
+   'Para unos fue recuperar algo propio. Para otros, un gasto enorme y empresas del Estado mal manejadas. Todavía se discute.',
+   'La idea de fondo era que servicios importantes, como los trenes o los teléfonos, no dependan solo de capitales extranjeros.']},
+  {n:'Jubilada',ally:true,o:{skin:'#d9a97e',hair:'#d8d8d8',top:'#d9b7d1',sleeves:true,pants:'#8c7b8c',hat:'bun',extra:'cane'},d:[
+   'Trabajé toda la vida y, cuando ya no pude más, dependía de mis hijos para vivir. Ahora tengo una jubilación propia.',
+   'Antes la jubilación era para pocos. Con las nuevas cajas entraron trabajadores del comercio, de la industria y de otras actividades.',
+   'No es un favor ni una caridad: es un derecho por haber trabajado. Tomá, hijo, que te doy una mano para seguir.']}
+ ],
+ [
+  {n:'Sufragista de siempre',o:{skin:'#c08a62',hair:'#3a2a22',top:'#ffffff',sleeves:true,pants:'#cdb8e0',skirt:'#cdb8e0',hat:'bun',extra:'sash'},d:[
+   'Hace más de treinta años que pedimos poder votar. Juntamos firmas, hicimos actos, presentamos proyectos. Y el Congreso no los trataba.',
+   'Cuando en 1947 se aprobó por fin la ley 13.010, sentí que cada compañera que había luchado antes estaba con nosotras.',
+   'Algunas pensamos que a esa lucha larga no se la reconoció lo suficiente. Fue una conquista con muchas protagonistas, no de una sola persona.']},
+  {n:'Votante por primera vez',o:{skin:'#d9a97e',hair:'#4a3228',top:'#f3e7b7',sleeves:true,pants:'#b9a0d4',skirt:'#b9a0d4',hat:'scarf',extra:'book'},d:[
+   'El 11 de noviembre de 1951 voté por primera vez. Me puse mi mejor vestido, como para ir a una fiesta.',
+   'Tuve que tramitar mi documento, porque muchas mujeres no teníamos ninguno. Ahí me di cuenta de que ya era ciudadana.',
+   'Fui con mi mamá y con mi hermana. Mi mamá lloró adentro del cuarto oscuro.']},
+  {n:'Delegada del Partido Peronista Femenino',ally:true,o:{skin:'#efd2b4',hair:'#e8c872',top:'#d99aa8',sleeves:true,pants:'#d99aa8',skirt:'#d99aa8',hat:'evita'},d:[
+   'Recorro barrios y pueblos armando unidades básicas, para que las mujeres se junten, hablen y se enteren de sus derechos.',
+   'Muchas nunca habían participado en política. Para ellas votar es algo enorme: la primera vez que su palabra cuenta.',
+   'Hay quienes dicen que nuestro partido dependía demasiado de la conducción y tenía poca autonomía. Es un debate importante.',
+   'Yo veo mujeres que antes no estaban y ahora están. Tomá, que te doy fuerza para seguir adelante.']}
+ ],
+ [
+  {n:'Enfermera',o:{skin:'#c9966d',hair:'#2a2a2a',top:'#ffffff',sleeves:true,pants:'#ffffff',skirt:'#ffffff',hat:'nurse'},d:[
+   'Antes, si no tenías plata, esperabas horas en un hospital de caridad o directamente no te atendías.',
+   'Con el plan de hospitales se abrieron muchísimos más. Los vi con mis propios ojos, en pueblos donde no había nada.',
+   'Y las campañas: vacunación, lucha contra el paludismo, contra la tuberculosis. Íbamos casa por casa.']},
+  {n:'Vecina del barrio',o:{skin:'#d9a97e',hair:'#5a3a2a',top:'#d8b6a0',sleeves:true,pants:'#9a8a7a',skirt:'#9a8a7a',hat:'scarf',extra:'neck'},d:[
+   'Cuando mi marido se enfermó, la Fundación nos ayudó con medicamentos. Fue un alivio enorme.',
+   'A mis hijos les llegaron juguetes para Navidad. Para nosotros era algo que nunca habíamos tenido.',
+   'Hay gente que dice que esa ayuda se usaba para hacer política y que las cuentas no eran claras. Yo solo sé que a mí me ayudó.']},
+  {n:'Médica sanitarista',ally:true,o:{skin:'#c9966d',hair:'#2a2a2a',top:'#ffffff',pants:'#bcd9ea',hat:'nurse',extra:'coat'},d:[
+   'Soy médica. El doctor Carrillo decía que la salud es un derecho del pueblo y no un lujo.',
+   'También decía que no alcanza con curar: hay que mejorar la vivienda, el agua y la comida, porque muchas enfermedades vienen de la pobreza.',
+   'Qué parte le toca al Estado en la salud es una discusión que sigue hoy. Tomá, que te doy ánimo para seguir.']}
+ ],
+ [
+  {n:'Estudiante obrero',o:{skin:'#a8714a',hair:'#131313',top:'#cfd8e6',sleeves:true,pants:'#59687f',boots:true,extra:'book'},d:[
+   'Trabajo en un taller y de noche estudio ingeniería en la Universidad Obrera.',
+   'Hace unos años esto era impensado para alguien como yo. Los títulos eran para otros.',
+   'Con un título puedo aspirar a un trabajo mejor. Y quiero que mis hijos estudien también.']},
+  {n:'Profesor universitario',o:{skin:'#d9a97e',hair:'#bdbdbd',top:'#d8d2c0',sleeves:true,pants:'#5a5a5e',boots:true},d:[
+   'Soy docente universitario. La universidad gratuita me parece muy bien: más jóvenes pueden estudiar.',
+   'Pero me preocupa que se haya limitado la autonomía de la universidad y que echaran a colegas por pensar distinto. Las dos cosas pasaron.',
+   'Los dos lados importan. Por eso conviene leer tanto a quienes estuvieron de acuerdo con este gobierno como a quienes lo cuestionaron.']},
+  {n:'Estudiante',ally:true,o:{skin:'#b9825a',hair:'#1f1f1f',top:'#f3e7b7',sleeves:true,pants:'#8fa6c4',extra:'book'},d:[
+   'Mi papá es obrero y jamás pensó que yo pisaría una universidad. Sin aranceles, se puede.',
+   'En 1949 se reformó la Constitución: incorporó derechos del trabajador, de la familia, de la educación y de la ancianidad.',
+   'Hay discusión sobre cómo se aprobó y sobre la reelección, y no todos están de acuerdo. Tomá, que te doy una mano.']}
+ ]
 ];
+var ALLIES=NPCS.map(function(c){return c[2];});
 var allies=[];
 var gates=[],gateOn=false,gateX=0,waveN=0,waveT=0,gateT=0;
 var signSeen=[],parts=[],splats=[],tracers=[],shake=0,deathT=0,CARPET=3300;
@@ -431,7 +509,7 @@ function pollPad(){
   if(st0&&!gpWas){
     if(state==='play'||state==='final')openOptions();
     else if(state==='paused')closeOptions();
-    else if(state==='sign')trySkipSign();
+    else if(state==='sign'||state==='talk')trySkipSign();
   }
   gpWas=st0;
 }
@@ -453,9 +531,60 @@ function startStage(i){
   for(var x=420;x<st.len-520;x+=rint(380,560)){plats.push({x:x,y:GY-rint(58,80),w:rint(90,130)});}
   for(var sx=520;sx<st.len-330;sx+=rint(105,170)){spawns.push({x:sx,t:pick(st.mix),done:false});if(Math.random()<0.28)spawns.push({x:sx+rint(40,70),t:pick(st.mix),done:false});}
   signSeen=[];gates=[{x:Math.round(st.len*0.33),done:false,cur:false},{x:Math.round(st.len*0.66),done:false,cur:false}];gateOn=false;gateX=0;waveN=0;
-  allies=[{x:Math.round(st.len*0.55)+rint(-120,120),done:false,t:0,i:i}];
+  allies=[];
+  var fx=[0.2,0.42,0.68];
+  for(var nk=0;nk<3;nk++)allies.push({x:Math.round(st.len*fx[nk])+rint(-70,70),done:false,t:0,i:i,k:nk});
 }
 function signX(i){return 380+i*Math.floor((st.len-1150)/Math.max(1,st.info.length-1));}
+var talkCur=null;
+function openTalk(al){
+  if(!opt.sg)return;
+  var c=NPCS[al.i][al.k];
+  prevState='play';state='talk';
+  talkCur={c:c,line:0,t:0,need:0,msg:0,lines:null,face:P.x<al.x?-1:1};
+  talkNeed();
+}
+function talkNeed(){var w=talkCur.c.d[talkCur.line].split(' ').length;talkCur.need=Math.max(150,Math.round(w*11));talkCur.t=0;talkCur.lines=null;}
+function closeTalk(){talkCur=null;state='play';}
+function trySkipTalk(){
+  if(state!=='talk'||!talkCur)return;
+  if(talkCur.t<talkCur.need){talkCur.msg=200;sfx('alert');return;}
+  if(talkCur.line>=talkCur.c.d.length-1)closeTalk();
+  else{talkCur.line++;talkNeed();sfx('pick');}
+}
+function talkBtn(){return {x:404,y:150,w:208,h:26};}
+function drawTalkPanel(){
+  if(!talkCur)return;
+  var c=talkCur.c,t=talkCur.t,need=talkCur.need;
+  rr(12,8,616,176,14,'#fbf6e8',INK);
+  /* retrato */
+  rr(24,20,92,150,10,'#e6eef2',INK);
+  ctx.save();ctx.beginPath();ctx.rect(25,21,90,148);ctx.clip();
+  ctx.translate(70,160);ctx.scale(3.4,3.4);person(0,0,1,false,null,null,c.o);ctx.restore();
+  /* nombre */
+  ctx.font='bold 11px DM Sans, sans-serif';var lab=c.n+' · personaje ilustrativo';
+  rr(128,20,Math.min(490,ctx.measureText(lab).width+20),20,10,'#c9a24a',null);
+  ctx.fillStyle='#fff';ctx.fillText(lab,138,34);
+  /* texto */
+  if(!talkCur.lines){
+    ctx.font='14px DM Sans, sans-serif';var w=c.d[talkCur.line].split(' '),cur='',out=[];
+    for(var j=0;j<w.length;j++){var tt=cur?cur+' '+w[j]:w[j];if(ctx.measureText(tt).width>472&&cur){out.push(cur);cur=w[j];}else cur=tt;}
+    out.push(cur);talkCur.lines=out;
+  }
+  ctx.font='14px DM Sans, sans-serif';ctx.fillStyle=INK;
+  for(var i=0;i<talkCur.lines.length;i++)ctx.fillText(talkCur.lines[i],130,62+i*18);
+  /* mensaje + boton */
+  var done=t>=need,b=talkBtn(),last=talkCur.line>=c.d.length-1,left=Math.ceil((need-t)/60);
+  ctx.fillStyle='#8a7a4a';ctx.font='bold 10px DM Sans, sans-serif';ctx.fillText((talkCur.line+1)+' / '+c.d.length,130,168);
+  if(talkCur.msg>0){
+    rr(130,118,470,26,7,'#f6d4d4','#a3212b');ctx.fillStyle='#7a1620';ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';
+    ctx.fillText('No lo podés adelantar: estás en la escuela, es un juego histórico, leelo.',365,135);ctx.textAlign='left';
+  }
+  rr(b.x,b.y,b.w,b.h,9,done?'#e8c36a':'#d8d3c4',INK);
+  if(!done){ctx.fillStyle='rgba(201,162,74,.55)';ctx.fillRect(b.x+2,b.y+b.h-5,(b.w-4)*Math.min(1,t/need),3);}
+  ctx.fillStyle=INK;ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';
+  ctx.fillText(done?(last?'Seguir jugando':'Siguiente ▶'):'Leé… '+left+' s',b.x+b.w/2,b.y+17);ctx.textAlign='left';
+}
 var signCur=null;
 function openSign(i){
   signSeen[i]=true;
@@ -468,6 +597,7 @@ function openSign(i){
 function closeSign(){signCur=null;state='play';}
 /* pasar el cartel: solo se puede cuando pasó el tiempo de lectura */
 function trySkipSign(){
+  if(state==='talk'){trySkipTalk();return;}
   if(state!=='sign'||!signCur)return;
   if(signCur.t>=signCur.need)closeSign();
   else{signCur.msg=200;sfx('alert');}
@@ -509,6 +639,11 @@ function drawSignPanel(){
   ctx.textAlign='left';
 }
 cv.addEventListener('pointerdown',function(e){
+  if(state==='talk'&&talkCur){
+    var r2=cv.getBoundingClientRect(),tx=(e.clientX-r2.left)/r2.width*W,ty=(e.clientY-r2.top)/r2.height*H,tb=talkBtn();
+    if(tx>=tb.x&&tx<=tb.x+tb.w&&ty>=tb.y&&ty<=tb.y+tb.h){e.preventDefault();trySkipTalk();}
+    return;
+  }
   if(state!=='sign'||!signCur)return;
   var r=cv.getBoundingClientRect(),lx=(e.clientX-r.left)/r.width*W,ly=(e.clientY-r.top)/r.height*H,b=signBtn();
   if(lx>=b.x&&lx<=b.x+b.w&&ly>=b.y&&ly<=b.y+b.h){e.preventDefault();trySkipSign();}
@@ -656,7 +791,11 @@ function updatePlay(){
   /* aliado */
   for(i=0;i<allies.length;i++){var al=allies[i];
     if(al.t>0)al.t--;
-    if(!al.done&&Math.abs(P.x-al.x)<26){al.done=true;al.t=460;P.hp=5;P.spread=900;sfx('pick');}
+    if(!al.done&&state==='play'&&Math.abs(P.x-al.x)<34){
+      al.done=true;sfx('pick');
+      if(NPCS[al.i][al.k].ally){P.hp=5;P.spread=900;}
+      openTalk(al);break;
+    }
   }
   /* carteles */
   for(i=0;i<st.info.length;i++){
@@ -842,7 +981,7 @@ function showStageCard(){
   var h='<span class="tag">'+c.tag+'</span><h2>'+c.title+'</h2>';
   for(var i=0;i<c.body.length;i++)h+='<p>'+c.body[i]+'</p>';
   h+='<div class="dato">'+c.dato+'</div>';
-  var al0=allies[0];
+  var al0=null;for(var aq=0;aq<allies.length;aq++)if(NPCS[allies[aq].i][allies[aq].k].ally)al0=allies[aq];
   if(al0)h+='<div class="peach">'+(al0.done?'Encontraste a tu aliado: <b>'+ALLIES[stageIdx].name+'</b> (personaje ilustrativo, no una persona real).':'No encontraste a tu aliado de esta etapa: <b>'+ALLIES[stageIdx].name+'</b>. Buscalo la próxima vez.')+'</div>';
   if(last)h+='<p><b>Pero la Argentina de 1955 estaba cada vez más dividida.</b> El último nivel transcurre el 16 de junio.</p><button class="go" data-act="final">Ir al 16 de junio de 1955</button>';
   else h+='<button class="go" data-act="next">Siguiente etapa</button>';
@@ -855,7 +994,7 @@ function showPrimer(){
   '<p>Se llama <b>peronismo</b> al movimiento político y social que se formó alrededor de Perón y de Eva Perón, con un fuerte apoyo de los trabajadores organizados en sindicatos. Sus banderas eran la <b>justicia social</b>, la <b>independencia económica</b> y la <b>soberanía política</b>.</p>'+
   '<p>Mucha gente lo defendió porque mejoró su vida y le reconoció derechos. Otros lo criticaron por considerarlo autoritario: hubo limitaciones a la prensa y a la oposición, y una fuerte propaganda oficial. Los historiadores todavía discuten cómo evaluar esos años. Este juego se centra en las conquistas sociales, y al final te muestra lo que dejó afuera.</p>'+
   '<div class="dato"><b>Palabras que vas a ver</b><br><b>Descamisados:</b> así llamaron con desprecio a los trabajadores que fueron a la Plaza el 17 de octubre de 1945; el movimiento adoptó la palabra con orgullo.<br><b>Cabecitas negras:</b> modo despectivo de nombrar a quienes migraron del interior a Buenos Aires. Tu personaje lo es.<br><b>CGT:</b> Confederación General del Trabajo, la central de los sindicatos.<br><b>Casa Rosada:</b> sede del gobierno nacional, frente a la Plaza de Mayo.</div>'+
-  '<p>Durante cada etapa vas a encontrar <b>carteles</b> con una explicación: el juego se detiene para que los leas y seguís cuando quieras.</p>'+
+  '<p>Durante cada etapa vas a encontrar <b>carteles</b> y <b>personajes</b> (marcados con ▼) que te cuentan cómo era la vida en esa época. El juego se detiene mientras leés, y tenés que leer todo para poder seguir. Los personajes son ilustrativos, no personas reales.</p>'+
   '<button class="go" data-act="stage:0">Empezar etapa 1</button> <button class="go alt" data-act="again">Volver</button>';
   showOv(h);
 }
@@ -874,7 +1013,8 @@ function showTitle(){
   '<p>En las cinco primeras etapas avanzás, saltás y disparás contra <b>obstáculos sociales</b> (no contra personas): despidos, salarios bajos, exclusión, enfermedad y barreras de clase. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
   '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal.<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte, A/B para saltar, X/Y o gatillos para disparar, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba.<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
   '<div style="margin-top:6px"><b>Elegí tu personaje</b></div>'+charHtml()+
-  '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button>'+
+  '<div class="note"><b>Instalarlo como app (gratis):</b> en Android con Chrome, tocá el menú ⋮ y «Instalar app» (o el botón «Instalar en el celu» si aparece). En iPhone, abrilo en Safari, tocá Compartir y «Agregar a inicio». Una vez instalado funciona sin internet.</div>'+
+  '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
   '<div class="chips"><span style="font-size:12px;align-self:center">Ir directo a:</span>'+
   '<button class="chip" data-act="stage:1">Etapa 2</button><button class="chip" data-act="stage:2">Etapa 3</button><button class="chip" data-act="stage:3">Etapa 4</button><button class="chip" data-act="stage:4">Etapa 5</button><button class="chip" data-act="final">16/6/1955</button></div>';
   showOv(h);
@@ -884,7 +1024,7 @@ function optionsHtml(){
   var h='<span class="tag">Opciones</span><h2>Ajustes del juego</h2>';
   h+='<div class="opt"><b>Personaje</b>'+charHtml()+'</div>';
   h+='<div class="opt"><label><input type="checkbox" id="oInf"'+(opt.inf?' checked':'')+'> Vida infinita</label><small>Podés recibir golpes sin perder. Ideal para recorrer las etapas y leer las fichas. Sacala para jugar en serio.</small></div>';
-  h+='<div class="opt"><label><input type="checkbox" id="oSg"'+(opt.sg?' checked':'')+'> Carteles explicativos</label><small>Al llegar a un cartel el juego se detiene y aparece una explicación histórica. Sacalo si solo querés jugar.</small></div>';
+  h+='<div class="opt"><label><input type="checkbox" id="oSg"'+(opt.sg?' checked':'')+'> Carteles y diálogos</label><small>Al llegar a un cartel o a un personaje el juego se detiene y aparece una explicación histórica. Sacalo si solo querés jugar.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oAuto"'+(opt.auto?' checked':'')+'> Disparo automático</label><small>Dispara solo, sin mantener apretado el botón. Útil en el celular.</small></div>';
   h+='<div class="opt"><b>Sonido</b>'+
      '<label style="margin-top:6px"><input type="checkbox" id="oMus"'+(opt.mus?' checked':'')+'> Música</label>'+
@@ -955,6 +1095,7 @@ ov.addEventListener('click',function(e){
   else if(a==='finalgo')startFinal();
   else if(a==='finalskip')endFinal('skip');
   else if(a==='primer')showPrimer();
+  else if(a==='install'){if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.then(function(){deferredInstall=null;showTitle();});}}
   else if(a==='again')showTitle();
   else if(a==='opts')openOptions();
   else if(a.indexOf('ch:')===0){opt.ch=parseInt(a.split(':')[1],10);saveOpt();var bs=card.querySelectorAll('.charbtn');for(var bi=0;bi<bs.length;bi++){bs[bi].classList.toggle('sel',bs[bi].getAttribute('data-act')===a);}}
@@ -1148,6 +1289,7 @@ function drawPlats(){
 function person(x,y,face,moving,ax,ay,o){
   var sw=moving?Math.sin(frame/3)*3:0,SK=o.skin,HAIR=o.hair,hx=x-face*0.8;
   ctx.fillStyle=o.pants;ctx.fillRect(x-5,y-10,4,10+(sw>0?0:-1));ctx.fillRect(x+1,y-10,4,10+(sw<0?0:-1));
+  if(o.skirt){ctx.fillStyle=o.skirt;ctx.beginPath();ctx.moveTo(x-5,y-12);ctx.lineTo(x+5,y-12);ctx.lineTo(x+8,y-4);ctx.lineTo(x-8,y-4);ctx.closePath();ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.stroke();ctx.fillStyle=o.skin;ctx.fillRect(x-4,y-4,3,4);ctx.fillRect(x+1,y-4,3,4);ctx.fillStyle=INK;ctx.fillRect(x-5,y-1,4,1.5);ctx.fillRect(x+1,y-1,4,1.5);}
   if(o.boots){ctx.fillStyle='#6b5846';ctx.fillRect(x-5,y-3,4,3);ctx.fillRect(x+1,y-3,4,3);}
   if(o.sleeves){ctx.fillStyle=o.top;ctx.fillRect(x-8,y-21,3,8);ctx.fillRect(x+5,y-21,3,8);ctx.fillStyle=SK;ctx.fillRect(x-8,y-13,3,3);ctx.fillRect(x+5,y-13,3,3);}
   else{ctx.fillStyle=SK;ctx.fillRect(x-8,y-21,3,9);ctx.fillRect(x+5,y-21,3,9);}
@@ -1163,6 +1305,7 @@ function person(x,y,face,moving,ax,ay,o){
   if(o.hat==='scarf'){ctx.fillStyle='#bfe0f2';ctx.beginPath();ctx.arc(hx,y-28,5.9,Math.PI,0);ctx.closePath();ctx.fill();ctx.fillRect(hx-face*6,y-29,3,4);}
   if(o.hat==='straw'){ctx.fillStyle='#e8d59a';ctx.beginPath();ctx.ellipse(x,y-31,9.5,2.6,0,0,6.3);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.arc(x,y-31,5,Math.PI,0);ctx.fill();ctx.stroke();}
   if(o.hat==='gorra'){ctx.fillStyle='#9fb8d8';ctx.beginPath();ctx.arc(hx,y-28,5.9,Math.PI,0);ctx.closePath();ctx.fill();ctx.fillRect(x+face*3,y-29,face*5,2);}
+  if(o.hat==='evita'){ctx.fillStyle=HAIR;ctx.beginPath();ctx.arc(x-face*0.5,y-28,6.3,Math.PI*0.9,Math.PI*2.1);ctx.fill();ctx.beginPath();ctx.ellipse(x+face*3.5,y-32,4,2.6,face*0.3,0,6.3);ctx.fill();ctx.beginPath();ctx.arc(x-face*4.5,y-31,3.6,0,6.3);ctx.fill();ctx.fillRect(x-face*7,y-27,3,6);ctx.fillStyle='#b83a4a';ctx.fillRect(x+face*3,y-24.5,2.2,1.1);ctx.fillStyle='#e7c46a';ctx.fillRect(x-face*1,y-24,1.4,1.4);}
   if(o.hat==='bun'){ctx.fillStyle=HAIR;ctx.beginPath();ctx.arc(hx-face*3,y-32,3,0,6.3);ctx.fill();}
   if(o.hat==='nurse'){ctx.fillStyle='#fff';ctx.fillRect(x-4,y-34,8,5);ctx.fillStyle='#e89a9a';ctx.fillRect(x-1,y-33,2,3);ctx.fillRect(x-2,y-32,4,1);}
   if(ax!==null&&ax!==undefined){
@@ -1183,21 +1326,14 @@ function wrapText(t,maxW){
   lines.push(cur);return lines;
 }
 function drawAllies(){
-  for(var i=0;i<allies.length;i++){var a=allies[i],A=ALLIES[a.i],sx=a.x-camX;
+  for(var i=0;i<allies.length;i++){var a=allies[i],A=NPCS[a.i][a.k],sx=a.x-camX;
     if(sx<-60||sx>W+60)continue;
     var wave=a.done?Math.sin(frame/6)*2:0;
     person(sx,GY,P&&P.x<a.x?-1:1,false,null,null,A.o);
     if(a.done){ctx.strokeStyle=A.o.skin;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx+6,y0(GY)-19);ctx.lineTo(sx+9+wave,GY-30);ctx.stroke();}
     ctx.font='bold 9px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;
-    if(!a.done){ctx.fillText('▼',sx,GY-48+Math.sin(frame/8)*2);ctx.fillText(A.name,sx,GY-56);}
+    if(!a.done){ctx.fillText('▼',sx,GY-48+Math.sin(frame/8)*2);ctx.fillText(A.n+(A.ally?' ★':''),sx,GY-56);}
     ctx.textAlign='left';
-    if(a.done&&a.t>0){
-      var lines=wrapText(A.line,200),bw=216,bh=14+lines.length*14,bx=Math.max(6,Math.min(W-bw-6,sx-bw/2)),by=GY-60-bh;
-      rr(bx,by,bw,bh,8,'#fff8e6',INK);
-      ctx.font='bold 9px DM Sans, sans-serif';ctx.fillStyle='#8a7a4a';ctx.fillText(A.name+' · personaje ilustrativo',bx+8,by+12);
-      ctx.font='11px DM Sans, sans-serif';ctx.fillStyle=INK;
-      for(var l=0;l<lines.length;l++)ctx.fillText(lines[l],bx+8,by+26+l*13);
-    }
   }
 }
 function y0(v){return v;}
@@ -1387,7 +1523,7 @@ function drawPlanes(){
 }
 function render(){
   ctx.clearRect(0,0,W,H);
-  var rs=(state==='paused'||state==='sign')?prevState:state;
+  var rs=(state==='paused'||state==='sign'||state==='talk')?prevState:state;
   var wantGear=(state==='play'||state==='final');
   if(wantGear!==gearOn){gearOn=wantGear;gear.style.display=gearOn?'block':'none';}
   if(state==='title'){camX=0;st=null;drawBG();drawFigure(120,GY,1,false,1,0);return;}
@@ -1417,6 +1553,7 @@ function render(){
   drawBanner('Etapa '+st.n+' · '+st.year,[st.name,'Buscá a tu aliado y vencé al jefe final']);
   if(clearT>0){ctx.font='bold 26px Playfair Display, Georgia, serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText('¡Conquista desbloqueada!',W/2,H/2);ctx.textAlign='left';}
   if(state==='sign')drawSignPanel();
+  if(state==='talk')drawTalkPanel();
 }
 
 /* ---------- bucle ---------- */
@@ -1426,6 +1563,7 @@ function step(){
   if(state==='play')updatePlay();
   else if(state==='final')updateFinal();
   else if(state==='sign'&&signCur){signCur.t++;if(signCur.msg>0)signCur.msg--;}
+  else if(state==='talk'&&talkCur){talkCur.t++;if(talkCur.msg>0)talkCur.msg--;}
 }
 var last=0,acc=0;
 function loop(t){
@@ -1442,7 +1580,7 @@ window.addEventListener('keydown',function(e){
     if(state==='play'||state==='final')openOptions();
     else if(state==='paused')closeOptions();
   }
-  if(state==='sign'&&(e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat){trySkipSign();}
+  if((state==='sign'||state==='talk')&&(e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat){trySkipSign();}
   keys[e.code]=true;
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.code)>=0&&ov.style.display==='none')e.preventDefault();
 });
@@ -1461,6 +1599,11 @@ bind('bL','left');bind('bR','right');bind('bJ','jump');bind('bF','fire');bind('b
 document.addEventListener('gesturestart',function(e){e.preventDefault();});
 
 P=newPlayer(60);plats=[];enemies=[];bullets=[];ebullets=[];pickups=[];expl=[];
+/* instalable (PWA): service worker + boton de instalar */
+var deferredInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;if(state==='title')showTitle();});
+window.addEventListener('appinstalled',function(){deferredInstall=null;if(state==='title')showTitle();});
+try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}}catch(e){}
 applyOpt();
 showTitle();
 requestAnimationFrame(loop);
