@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 8 (agacharse)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 9 (rayo continuo)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -352,7 +352,7 @@ var WEAPONS={
  vacaciones:{name:'Vacaciones pagas',txt:'Descanso pago: lanzás sombrillitas en arco que atraviesan varios obstáculos.',col:'#f2a7a0'},
  jubilatorio:{name:'Derecho jubilatorio',txt:'Cuidar a los mayores: pelucas canosas que persiguen a los obstáculos.',col:'#c9ccd1'},
  sanitario:{name:'Derecho sanitario',txt:'Salud para todos: cruces que atraviesan obstáculos y te devuelven 2 corazones.',col:'#e57d7d'},
- rayo:{name:'Rayo peronizador',txt:'Un rayo azul: los obstáculos que toca dejan de atacarte y se pasan de tu lado.',col:'#6fb6e8'}
+ rayo:{name:'Rayo peronizador',txt:'Mantené el disparo: un rayo azul continuo. Los obstáculos que toca dejan de atacarte y se pasan de tu lado.',col:'#6fb6e8'}
 };
 var WKEYS=['aguinaldo','vacaciones','jubilatorio','sanitario','rayo'];
 var WTHEME=[['aguinaldo','vacaciones'],['aguinaldo','jubilatorio'],['rayo','vacaciones'],['sanitario','jubilatorio'],['aguinaldo','rayo']];
@@ -858,11 +858,18 @@ function fireP(){
   var ox=P.x+dx*10,oy=P.y-(P.duck?9:18)+dy*10,base=Math.atan2(dy,dx);
   var angs=P.spread>0?[base-0.22,base,base+0.22]:[base],i,w=P.wp||'base';
   if(w==='rayo'){
-    var len=520,x1=ox+Math.cos(base)*len,y1=oy+Math.sin(base)*len;
-    beams.push({x0:ox,y0:oy,x1:x1,y1:y1,t:9});
+    /* rayo continuo: mientras mantenes el disparo hay un haz azul que atraviesa todo */
+    var len=660,x1=ox+Math.cos(base)*len,y1=oy+Math.sin(base)*len,tick=(P.rt||0)<=0,ticked=false;
+    beams.push({x0:ox,y0:oy,x1:x1,y1:y1,t:4,a:base});
     for(var si=0;si<=len;si+=8){var px=ox+Math.cos(base)*si,py=oy+Math.sin(base)*si;
-      for(var ei=0;ei<enemies.length;ei++){var e=enemies[ei];if(e.hp>0&&hit({x:px-3,y:py-3,w:6,h:6},ebox(e)))convert(e);}}
-    P.cd=24;sfx('rayo');return;
+      for(var ei=0;ei<enemies.length;ei++){var e=enemies[ei];
+        if(e.hp>0&&hit({x:px-5,y:py-5,w:10,h:10},ebox(e))){
+          if(e.t==='boss'||e.t==='carrier'){if(tick){convert(e);ticked=true;}}
+          else convert(e);
+        }}}
+    if(ticked)P.rt=10;
+    if(frame%9===0)sfx('rayo');
+    P.cd=2;return;
   }
   for(i=0;i<angs.length;i++){
     var a=angs[i],c=Math.cos(a),sn=Math.sin(a);
@@ -920,6 +927,7 @@ function moveP(minX,maxX){
   }
   if(P.y>=GY){P.y=GY;P.vy=0;P.onGround=true;}
   if(P.cd>0)P.cd--;
+  if(P.rt>0)P.rt--;
   if(P.inv>0)P.inv--;
   if(P.spread>0)P.spread--;
   if(P.wt>0){P.wt--;if(P.wt===0)P.wp='base';}
@@ -1253,7 +1261,7 @@ function showTitle(){
   var h='<span class="tag">Historia Argentina Reciente · 1945-1955</span><h2>De Plaza a Plaza</h2>'+
   '<p>Empieza con una Plaza de Mayo llena de trabajadores el 17 de octubre de 1945 y termina con otra Plaza de Mayo, bombardeada, el 16 de junio de 1955. En el medio, diez años que cambiaron la Argentina.</p>'+
   '<p>En las cinco primeras etapas avanzás, saltás y disparás contra <b>obstáculos sociales</b> (no contra personas): despidos, salarios bajos, exclusión, enfermedad y barreras de clase. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
-  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal.<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X/Y o gatillos para disparar, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (pelucas que persiguen), derecho sanitario (cruces) y rayo peronizador (los obstáculos dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
+  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal.<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X/Y o gatillos para disparar, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (pelucas que persiguen), derecho sanitario (cruces) y rayo peronizador (un haz azul continuo: los obstáculos que toca dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
   '<div style="margin-top:6px"><b>Elegí tu personaje</b></div>'+charHtml()+
   '<div class="note"><b>Instalarlo como app (gratis):</b> en Android con Chrome, tocá el menú ⋮ y «Instalar app» (o el botón «Instalar en el celu» si aparece). En iPhone, abrilo en Safari, tocá Compartir y «Agregar a inicio». Una vez instalado funciona sin internet.</div>'+
   '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
@@ -1795,10 +1803,18 @@ function drawShots(){
     else if(b.k==='sombrilla')wicon('vacaciones',bx,b.y,6,Math.atan2(b.vy,Math.abs(b.vx))*0.6*(b.vx<0?-1:1));
     else{ctx.fillStyle='#e7b43c';ctx.beginPath();ctx.arc(bx,b.y,3,0,6.3);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.stroke();}
   }
-  for(i=0;i<beams.length;i++){var bm=beams[i],al=bm.t/9;
-    ctx.strokeStyle='rgba(111,182,232,'+(0.35*al)+')';ctx.lineWidth=14*al+2;ctx.beginPath();ctx.moveTo(bm.x0-camX,bm.y0);ctx.lineTo(bm.x1-camX,bm.y1);ctx.stroke();
-    ctx.strokeStyle='rgba(190,228,250,'+al+')';ctx.lineWidth=5*al+1;ctx.beginPath();ctx.moveTo(bm.x0-camX,bm.y0);ctx.lineTo(bm.x1-camX,bm.y1);ctx.stroke();
-    ctx.strokeStyle='rgba(255,255,255,'+al+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(bm.x0-camX,bm.y0);ctx.lineTo(bm.x1-camX,bm.y1);ctx.stroke();
+  for(i=0;i<beams.length;i++){var bm=beams[i],al=Math.min(1,bm.t/3),pu=1+0.14*Math.sin(frame*1.7),bxx=bm.x0-camX,exx=bm.x1-camX,k2;
+    ctx.save();ctx.lineCap='round';
+    ctx.strokeStyle='rgba(38,92,206,'+(0.22*al)+')';ctx.lineWidth=30*pu;ctx.beginPath();ctx.moveTo(bxx,bm.y0);ctx.lineTo(exx,bm.y1);ctx.stroke();
+    ctx.strokeStyle='rgba(70,140,235,'+(0.38*al)+')';ctx.lineWidth=18*pu;ctx.beginPath();ctx.moveTo(bxx,bm.y0);ctx.lineTo(exx,bm.y1);ctx.stroke();
+    ctx.strokeStyle='rgba(150,208,252,'+(0.85*al)+')';ctx.lineWidth=9*pu;ctx.beginPath();ctx.moveTo(bxx,bm.y0);ctx.lineTo(exx,bm.y1);ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,'+al+')';ctx.lineWidth=3.4;ctx.beginPath();ctx.moveTo(bxx,bm.y0);ctx.lineTo(exx,bm.y1);ctx.stroke();
+    /* chispas a lo largo del haz y destello en la boca */
+    for(k2=0;k2<10;k2++){var tt=Math.random()*560,ox2=Math.cos(bm.a)*tt,oy2=Math.sin(bm.a)*tt,jx=rnd(-9,9),jy=rnd(-9,9);
+      ctx.fillStyle=k2%2?'rgba(255,255,255,.9)':'rgba(150,208,252,.9)';ctx.fillRect(bxx+ox2+jx,bm.y0+oy2+jy,2,2);}
+    ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.arc(bxx,bm.y0,7*pu,0,6.3);ctx.fill();
+    ctx.fillStyle='rgba(70,140,235,.45)';ctx.beginPath();ctx.arc(bxx,bm.y0,13*pu,0,6.3);ctx.fill();
+    ctx.restore();
   }
   ctx.fillStyle='#d98c8c';
   for(i=0;i<ebullets.length;i++){var q=ebullets[i];ctx.beginPath();ctx.arc(q.x-camX,q.y,3.5,0,6.3);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.stroke();}
