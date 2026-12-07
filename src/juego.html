@@ -77,7 +77,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 24 (tres personajes con llave)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 25 (cuarto oscuro)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -621,6 +621,7 @@ function startStage(i){
   beams=[];carrierT=300;announce=null;
   hideOv();ensureAudio();stopMarcha();musicStop();musicStart();
   stageIdx=i;st=STAGES[i];state='play';phase2=(i!==0);phaseT=0;phaseX=0;zoomZ=1;
+  miniOn=false;doorDone=false;miniSave=null;doorDownPrev=false;
   P=newPlayer(60);enemies=[];bullets=[];ebullets=[];pickups=[];expl=[];plats=[];spawns=[];
   camX=0;bossOn=false;clearT=0;bannerT=170;
   for(var x=420;x<st.len-520;x+=rint(380,560)){plats.push({x:x,y:GY-rint(58,80),w:rint(90,130)});}
@@ -1128,6 +1129,8 @@ function moveP(minX,maxX){
 }
 
 function updatePlay(){
+  if(miniOn)miniTick();
+  else if(doorActive()){var dd=inp('down');if(dd&&!doorDownPrev&&P.onGround&&Math.abs(P.x-DOORX)<26)startMini();doorDownPrev=dd;}
   moveP(camX+12,gateOn?camX+W-14:st.len-12);
   camX=Math.max(camX,Math.min(P.x-250,st.len-W,gateOn?gateX:1e9));
   /* tramos bloqueados: hay que despejar una oleada para seguir */
@@ -2397,6 +2400,82 @@ function drawHUD(){
     ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.strokeRect(10,30,100,5);
   }
 }
+
+/* ===== puerta a la sala de votacion trucada (mini escena de la Decada Infame) ===== */
+var DOORX=2050,miniOn=false,doorDone=false,miniSave=null,miniWave=0,miniSpawnT=0,miniDoneT=0,doorDownPrev=false;
+function doorActive(){return state==='play'&&stageIdx===0&&!phase2&&!miniOn&&!doorDone;}
+function drawDoor(){
+  if(stageIdx!==0||phase2||miniOn)return;
+  var sx=DOORX-camX;if(sx<-60||sx>W+60)return;
+  var near=doorActive()&&Math.abs(P.x-DOORX)<26;
+  ctx.fillStyle='rgba(10,12,28,.3)';ctx.beginPath();ctx.ellipse(sx,GY+1,22,3,0,0,6.3);ctx.fill();
+  if(doorDone){ctx.globalAlpha=0.55;}
+  rr(sx-20,GY-58,40,58,3,'#6b5846',INK);
+  rr(sx-15,GY-52,30,50,2,doorDone?'#6a655e':'#2b2a28',INK);
+  ctx.fillStyle='#8c7b6a';ctx.fillRect(sx-15,GY-30,30,2);ctx.fillRect(sx,GY-52,2,50);
+  disc(sx+10,GY-26,1.8,'#e8c86a');
+  rr(sx-27,GY-80,54,16,3,'#fff6d6',INK);
+  ctx.fillStyle=INK;ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText(doorDone?'ABIERTA':'CUARTO OSCURO',sx,GY-69);
+  ctx.globalAlpha=1;
+  if(!doorDone){
+    var bob=Math.sin(frame/8)*3;
+    ctx.fillStyle=near?'#e8c86a':'rgba(246,241,228,.9)';ctx.strokeStyle=INK;ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(sx-7,GY-100+bob);ctx.lineTo(sx+7,GY-100+bob);ctx.lineTo(sx,GY-90+bob);ctx.closePath();ctx.fill();ctx.stroke();
+    if(near){ctx.font='bold 10px DM Sans, sans-serif';ctx.fillStyle='#f6f1e4';ctx.strokeStyle='rgba(15,18,36,.8)';ctx.lineWidth=3;ctx.strokeText('Agachate para entrar',sx,GY-106);ctx.fillText('Agachate para entrar',sx,GY-106);}
+  }
+  ctx.textAlign='left';
+}
+function startMini(){
+  miniSave={st:st,enemies:enemies,bullets:bullets,ebullets:ebullets,pickups:pickups,expl:expl,plats:plats,spawns:spawns,camX:camX,gates:gates,gateOn:gateOn,gateX:gateX,waveN:waveN,carrierT:carrierT,bossOn:bossOn,allies:allies,beams:beams};
+  st=Object.assign({},st,{len:W+1,info:[],short:'Cuarto oscuro'});
+  enemies=[];bullets=[];ebullets=[];pickups=[];expl=[];plats=[];spawns=[];gates=[];gateOn=false;allies=[];beams=[];
+  camX=0;bossOn=true;carrierT=1e9;P.x=70;P.y=GY;P.vy=0;
+  miniOn=true;miniWave=9;miniSpawnT=40;miniDoneT=0;sfx('alert');
+  announce={w:{name:'Cuarto oscuro',txt:'Entraste a una mesa de votación trucada. Vencé a los punteros y a las urnas amañadas para poder salir.',col:'#8c7b6a'},t:300};
+}
+function endMini(win){
+  var v=miniSave;st=v.st;enemies=v.enemies;bullets=[];ebullets=[];pickups=v.pickups;expl=[];plats=v.plats;spawns=v.spawns;gates=v.gates;gateOn=v.gateOn;gateX=v.gateX;waveN=v.waveN;carrierT=v.carrierT;bossOn=v.bossOn;allies=v.allies;beams=[];
+  camX=v.camX;P.x=DOORX+36;P.y=GY;P.vy=0;miniOn=false;miniSave=null;doorDone=true;sfx('pick');
+  if(win){P.hp=5;P.spread=900;announce={w:{name:'¡Votos recuperados!',txt:'Salís con la vida completa y disparo triple. Sin fraude, cada voto vale lo mismo.',col:'#e8c86a'},t:300};}
+}
+function miniTick(){
+  var live=0,i;
+  for(i=0;i<enemies.length;i++)if(enemies[i].hp>0&&!enemies[i].conv)live++;
+  if(miniWave>0){
+    miniSpawnT--;
+    if(miniSpawnT<=0){
+      var side=miniWave%2,t=pick(['walker','walker','jumper','shooter']),e=mkEnemy(t,side?W+14:-14);
+      if(t==='shooter')e.x=side?W-70:70;
+      e.wave=true;enemies.push(e);miniWave--;miniSpawnT=58;
+    }
+  }else if(live===0){miniDoneT++;if(miniDoneT>70)endMini(true);}
+}
+function drawMiniBG(){
+  var i,x;
+  ctx.fillStyle='#3d3a36';ctx.fillRect(0,0,W,GY);
+  ctx.fillStyle='#4a463f';ctx.fillRect(0,GY-120,W,120);
+  ctx.fillStyle='#2f2d2a';for(x=0;x<W;x+=46)ctx.fillRect(x,0,2,GY-120);
+  /* zocalo y piso de madera */
+  ctx.fillStyle='#5c4a3a';ctx.fillRect(0,GY-14,W,14);
+  ctx.fillStyle='#6b5846';ctx.fillRect(0,GY,W,H-GY);
+  ctx.fillStyle='rgba(0,0,0,.18)';for(i=0;i<8;i++)ctx.fillRect(0,GY+8+i*8,W,1);for(x=0;x<W;x+=58)ctx.fillRect(x,GY,1,H-GY);
+  /* cuartos oscuros con cortinas */
+  for(i=0;i<3;i++){var bx=W*(0.2+i*0.3);
+    rr(bx-34,GY-108,68,108,3,'#2b2a28',INK);
+    ctx.fillStyle='#6f2b2b';ctx.fillRect(bx-30,GY-100,28,90);ctx.fillRect(bx+2,GY-100,28,90);
+    ctx.fillStyle='rgba(0,0,0,.25)';for(x=0;x<4;x++){ctx.fillRect(bx-26+x*7,GY-100,1,90);ctx.fillRect(bx+6+x*7,GY-100,1,90);}
+    rr(bx-36,GY-124,72,14,2,'#fff6d6',INK);ctx.fillStyle=INK;ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText(['VOTO CANTADO','FRAUDE','URNA TRUCADA'][i],bx,GY-114);ctx.textAlign='left';
+  }
+  /* lampara */
+  ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,22);ctx.stroke();
+  disc(W/2,28,8,'#e8c86a');
+  var g=ctx.createRadialGradient(W/2,30,4,W/2,30,230);g.addColorStop(0,'rgba(255,226,150,.28)');g.addColorStop(1,'rgba(255,226,150,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,GY);
+  /* mesa con urnas de fondo */
+  ctx.fillStyle='#5c4a3a';ctx.fillRect(W/2-70,GY-26,140,26);
+  for(i=0;i<3;i++){rr(W/2-58+i*40,GY-44,30,20,2,'#8c7b6a',INK);ctx.fillStyle=INK;ctx.fillRect(W/2-50+i*40,GY-40,14,2);}
+  /* oscuridad en las puntas */
+  var vg=ctx.createRadialGradient(W/2,GY*0.5,GY*0.4,W/2,GY*0.5,W*0.7);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,GY+(H-GY));
+}
 function drawAnnounce(){
   if(!announce||announce.t<=0)return;
   announce.t--;
@@ -2541,7 +2620,7 @@ function render(){
     }else drawBanner('Plaza de Mayo · 12:40 hs',['16 de junio de 1955','No hay forma de ganar: intentá proteger a la gente']);
     return;
   }
-  drawBG();drawSigns();drawPlats();drawAllies();
+  if(miniOn)drawMiniBG();else{drawBG();drawSigns();drawPlats();drawAllies();drawDoor();}
   drawCorpses();
   for(var i=0;i<enemies.length;i++)drawEnemy(enemies[i]);
   drawPlayer();drawShots();drawReflect();drawLight();drawZoom();drawHUD();drawPhaseFx();
