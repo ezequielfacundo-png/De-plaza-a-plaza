@@ -431,7 +431,7 @@ function pollPad(){
   if(st0&&!gpWas){
     if(state==='play'||state==='final')openOptions();
     else if(state==='paused')closeOptions();
-    else if(state==='sign'){hideOv();state='play';}
+    else if(state==='sign')trySkipSign();
   }
   gpWas=st0;
 }
@@ -456,16 +456,63 @@ function startStage(i){
   allies=[{x:Math.round(st.len*0.55)+rint(-120,120),done:false,t:0,i:i}];
 }
 function signX(i){return 380+i*Math.floor((st.len-1150)/Math.max(1,st.info.length-1));}
+var signCur=null;
 function openSign(i){
   signSeen[i]=true;
   if(!opt.sg)return;
-  var q=st.info[i];
+  var q=st.info[i],words=0;
+  for(var k=0;k<q.b.length;k++)words+=q.b[k].split(' ').length;
   prevState='play';state='sign';
-  var h='<span class="tag">Cartel '+(i+1)+' de '+st.info.length+' · Etapa '+st.n+'</span><h2>'+q.t+'</h2>';
-  for(var k=0;k<q.b.length;k++)h+='<p>'+q.b[k]+'</p>';
-  h+='<button class="go" data-act="signok">Seguir jugando</button>';
-  showOv(h);
+  signCur={i:i,t:0,need:Math.max(360,Math.round(words*12)),msg:0,lines:null};
 }
+function closeSign(){signCur=null;state='play';}
+/* pasar el cartel: solo se puede cuando pasó el tiempo de lectura */
+function trySkipSign(){
+  if(state!=='sign'||!signCur)return;
+  if(signCur.t>=signCur.need)closeSign();
+  else{signCur.msg=200;sfx('alert');}
+}
+function signLines(){
+  var q=st.info[signCur.i],out=[];
+  ctx.font='13px DM Sans, sans-serif';
+  for(var k=0;k<q.b.length;k++){
+    var w=q.b[k].split(' '),cur='';
+    for(var j=0;j<w.length;j++){var t=cur?cur+' '+w[j]:w[j];if(ctx.measureText(t).width>536&&cur){out.push(cur);cur=w[j];}else cur=t;}
+    out.push(cur);out.push('');
+  }
+  out.pop();return out;
+}
+function signBtn(){return {x:W/2-110,y:300,w:220,h:30};}
+function drawSignPanel(){
+  if(!signCur)return;
+  var q=st.info[signCur.i];
+  ctx.fillStyle='rgba(40,36,28,.45)';ctx.fillRect(0,0,W,H);
+  rr(24,14,592,332,14,'#fbf6e8',INK);
+  ctx.fillStyle='#c9a24a';rr(40,26,170,18,9,'#c9a24a',null);
+  ctx.fillStyle='#fff';ctx.font='bold 10px DM Sans, sans-serif';ctx.fillText('Cartel '+(signCur.i+1)+' de '+st.info.length+' · Etapa '+st.n,50,39);
+  ctx.fillStyle=INK;ctx.font='bold 21px Playfair Display, Georgia, serif';ctx.fillText(q.t,40,70);
+  if(!signCur.lines)signCur.lines=signLines();
+  ctx.font='13px DM Sans, sans-serif';ctx.fillStyle=INK;
+  for(var i=0;i<signCur.lines.length;i++)ctx.fillText(signCur.lines[i],40,94+i*16.5);
+  /* barra de lectura y boton */
+  var done=signCur.t>=signCur.need,b=signBtn();
+  var left=Math.ceil((signCur.need-signCur.t)/60);
+  rr(b.x,b.y,b.w,b.h,10,done?'#e8c36a':'#d8d3c4',INK);
+  if(!done){ctx.fillStyle='rgba(201,162,74,.55)';ctx.fillRect(b.x+2,b.y+b.h-6,(b.w-4)*Math.min(1,signCur.t/signCur.need),4);}
+  ctx.fillStyle=INK;ctx.font='bold 13px DM Sans, sans-serif';ctx.textAlign='center';
+  ctx.fillText(done?'Seguir jugando':'Leé el cartel… '+left+' s',W/2,b.y+19);
+  if(signCur.msg>0){
+    rr(60,258,520,34,8,'#f6d4d4','#a3212b');
+    ctx.fillStyle='#7a1620';ctx.font='bold 13px DM Sans, sans-serif';
+    ctx.fillText('No lo podés adelantar: estás en la escuela, es un juego histórico, leelo.',W/2,279);
+  }
+  ctx.textAlign='left';
+}
+cv.addEventListener('pointerdown',function(e){
+  if(state!=='sign'||!signCur)return;
+  var r=cv.getBoundingClientRect(),lx=(e.clientX-r.left)/r.width*W,ly=(e.clientY-r.top)/r.height*H,b=signBtn();
+  if(lx>=b.x&&lx<=b.x+b.w&&ly>=b.y&&ly<=b.y+b.h){e.preventDefault();trySkipSign();}
+});
 function mkEnemy(t,x){
   var e={t:t,x:x,y:GY,w:14,h:22,hp:1,vx:0,vy:0,cd:rint(40,100),ph:Math.random()*6.28,fl:0,tag:TAGS[stageIdx][t]};
   if(t==='jumper'){e.w=18;e.h=18;e.hp=2;}
@@ -908,7 +955,6 @@ ov.addEventListener('click',function(e){
   else if(a==='finalgo')startFinal();
   else if(a==='finalskip')endFinal('skip');
   else if(a==='primer')showPrimer();
-  else if(a==='signok'){hideOv();state='play';}
   else if(a==='again')showTitle();
   else if(a==='opts')openOptions();
   else if(a.indexOf('ch:')===0){opt.ch=parseInt(a.split(':')[1],10);saveOpt();var bs=card.querySelectorAll('.charbtn');for(var bi=0;bi<bs.length;bi++){bs[bi].classList.toggle('sel',bs[bi].getAttribute('data-act')===a);}}
@@ -1370,6 +1416,7 @@ function render(){
   if(gateOn&&state!=='over'){rr(W/2-190,44,380,26,8,'#fff3c4',INK);ctx.fillStyle=INK;ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('¡Tramo bloqueado! Vencé a los obstáculos para seguir',W/2,61);ctx.textAlign='left';}
   drawBanner('Etapa '+st.n+' · '+st.year,[st.name,'Buscá a tu aliado y vencé al jefe final']);
   if(clearT>0){ctx.font='bold 26px Playfair Display, Georgia, serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText('¡Conquista desbloqueada!',W/2,H/2);ctx.textAlign='left';}
+  if(state==='sign')drawSignPanel();
 }
 
 /* ---------- bucle ---------- */
@@ -1378,6 +1425,7 @@ function step(){
   if(bannerT>0)bannerT--;
   if(state==='play')updatePlay();
   else if(state==='final')updateFinal();
+  else if(state==='sign'&&signCur){signCur.t++;if(signCur.msg>0)signCur.msg--;}
 }
 var last=0,acc=0;
 function loop(t){
@@ -1394,7 +1442,7 @@ window.addEventListener('keydown',function(e){
     if(state==='play'||state==='final')openOptions();
     else if(state==='paused')closeOptions();
   }
-  if(state==='sign'&&e.code==='Enter'&&!e.repeat){hideOv();state='play';}
+  if(state==='sign'&&(e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat){trySkipSign();}
   keys[e.code]=true;
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.code)>=0&&ov.style.display==='none')e.preventDefault();
 });
