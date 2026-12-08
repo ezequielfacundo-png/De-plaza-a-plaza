@@ -84,7 +84,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 53 (jefes miran al h&eacute;roe)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 54 (modo corrido sin preguntas: ?corrido=1)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -477,6 +477,7 @@ var touchCap=false;try{touchCap=window.matchMedia('(hover:none),(pointer:coarse)
 var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true};
 try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}}}catch(e){}
 if(!(opt.ch>=0&&opt.ch<2))opt.ch=0;
+var CORRIDO=/[?&]corrido/.test(location.search);if(CORRIDO)opt.sg=false;/* ?corrido=1: sin carteles ni preguntas, para probar el juego de corrido */
 function saveOpt(){try{localStorage.setItem('dpap_opts',JSON.stringify(opt));}catch(e){}}
 function applyOpt(){
   var b=document.body;
@@ -1650,7 +1651,7 @@ ov.addEventListener('input',function(e){
   if(id==='oOp'){opt.op=parseInt(e.target.value,10);document.getElementById('oOpv').textContent=opt.op;applyOpt();saveOpt();}
   else if(id==='oSz'){opt.sz=parseInt(e.target.value,10);document.getElementById('oSzv').textContent=opt.sz;applyOpt();saveOpt();}
   else if(id==='oInf'){opt.inf=e.target.checked;if(P&&opt.inf)P.hp=5;saveOpt();}
-  else if(id==='oSg'){opt.sg=e.target.checked;saveOpt();}
+  else if(id==='oSg'){opt.sg=e.target.checked;if(CORRIDO)return;saveOpt();}
   else if(id==='oAuto'){opt.auto=e.target.checked;saveOpt();}
   else if(id==='oMus'){opt.mus=e.target.checked;applyVol();if(!opt.mus){musicStop();stopMarcha();}saveOpt();}
   else if(id==='oSfx'){opt.sfx=e.target.checked;applyVol();saveOpt();}
