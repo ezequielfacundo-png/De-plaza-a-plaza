@@ -84,7 +84,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 50 (gorila mira al h&eacute;roe)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 51 (sin humo flotante)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2120,12 +2120,6 @@ function drawLive(i){
   if(!dead){
     /* del amanecer frio a la luz calida: el escenario se ilumina */
     ctx.fillStyle=mixc('#a9b8d8','#ffd0a0',rec);ctx.globalAlpha=0.11;ctx.fillRect(0,0,W,GY);ctx.globalAlpha=1;
-    if(stageIdx===1&&rec>0.2){ /* chimeneas de fabricas que humean: crece la industria */
-      var o1=-((camX*0.3)%360);ctx.globalAlpha=Math.min(1,rec*1.4);
-      for(tx=o1-360;tx<W;tx+=360){ctx.fillStyle='#d3b8a0';ctx.fillRect(tx+230,GY-126,12,100);ctx.fillStyle='#b99d86';ctx.fillRect(tx+228,GY-128,16,5);
-        for(k=0;k<4;k++){t=((frame*0.5+k*30)%120)/120;ctx.globalAlpha=0.5*(1-t)*Math.min(1,rec*1.4);ctx.fillStyle='#e6e2dc';ctx.beginPath();ctx.arc(tx+236+t*26,GY-132-t*60,5+t*11,0,6.3);ctx.fill();}}
-      ctx.globalAlpha=1;
-    }
     if(stageIdx===2&&rec>0.3){ /* pancartas del voto femenino */
       ctx.globalAlpha=Math.min(1,(rec-0.3)*2);
       for(k=0;k<4;k++){x=(((k*173+60-camX*0.45)%700)+700)%700-40;if(x>W+20)continue;
