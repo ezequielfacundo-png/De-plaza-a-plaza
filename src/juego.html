@@ -84,7 +84,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 38 (enemigos del campo y Congreso)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 39 (sin sobres voladores)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1021,6 +1021,7 @@ function drawCowSprite(e,sx,y,fl){
   drawFoeFrame('cow',fi,sx,y,face,fl,undefined);
 }
 function mkEnemy(t,x){
+  if(stageIdx===0&&!phase2&&!miniOn&&t==='flyer')t='walker';
   if(((stageIdx===0&&phase2)||stageIdx===1||stageIdx===2)&&(t==='jumper'||t==='flyer'))t=(t==='jumper')?'walker':'shooter';
   var e={t:t,x:x,y:GY,w:14,h:22,hp:1,vx:0,vy:0,cd:rint(40,100),ph:Math.random()*6.28,fl:0,tag:((stageIdx===0&&!phase2)?TAGS0B:TAGS[stageIdx])[t]};
   if(t==='jumper'){e.w=18;e.h=18;e.hp=2;}
