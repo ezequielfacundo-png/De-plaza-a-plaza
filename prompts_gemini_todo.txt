@@ -328,3 +328,21 @@ D6. NIVEL 7 (Constitución 1949) - Ujier con un papel
 Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: ujier de 1949 con traje y corbata caminando despacio con una carpeta de expedientes, ciclo de caminata de 6 cuadros.
 
 FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+
+######################################################################
+#### E) PERSONAJE ESPECIAL DEL FRIGORÍFICO: EL CARNERO (ROMPEHUELGAS)
+######################################################################
+
+==================================================================
+E1. EL CARNERO (grande, en musculosa)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de un ENEMIGO caricaturesco de época (no es una persona real): el "carnero" o rompehuelgas de un frigorífico de 1945: hombre MUY GRANDE Y MUSCULOSO, el doble de ancho que un obrero común, cuello grueso, brazos enormes, en MUSCULOSA blanca sucia con manchas de grasa, pantalón de trabajo oscuro con tiradores, botas de goma, gorra de visera ladeada, cara de matón con mandíbula cuadrada y sonrisa burlona, un garrote de madera en una mano.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata pesada y amenazante.
+7: levanta el garrote hacia atrás.
+8: golpea con el garrote hacia adelante con el brazo extendido.
+9: derrotado: sentado en el piso, gorra rodando, garrote caído, sin sangre.
+
+FORMATO ESTRICTO: una sola fila horizontal de 9 cuadros iguales de 256 x 256 píxeles (imagen total 2304 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura en todos los cuadros. Misma ropa, mismos colores y mismas proporciones en todos los cuadros. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
