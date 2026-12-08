@@ -84,7 +84,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 46 (figurantes de fondo en el nivel 1)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 47 (plataformas apoyadas en el suelo)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2187,13 +2187,43 @@ function drawSigns(){
     ctx.textAlign='left';
   }
 }
+function platBody(sx,y,w,k){
+  var hb=GY-(y+9),x,i,n,cols;
+  function wheel(cx){ctx.fillStyle=INK;ctx.beginPath();ctx.arc(cx,GY-3.5,4.5,0,6.3);ctx.fill();ctx.fillStyle='#8a8f96';ctx.beginPath();ctx.arc(cx,GY-3.5,1.8,0,6.3);ctx.fill();}
+  if(k===0){/* tranvia */
+    rr(sx+1,y+8,w-2,hb,3,'#4f7a56',INK);ctx.fillStyle='#e8dcb4';ctx.fillRect(sx+2,y+8+hb*0.62,w-4,4);
+    n=Math.floor((w-14)/15);for(i=0;i<n;i++){rr(sx+8+i*15,y+14,11,Math.max(12,hb*0.36),1.5,'#cfe3e6',INK);}
+    ctx.fillStyle='#f3d25a';ctx.fillRect(sx+w-5,y+8+hb*0.55,3,4);wheel(sx+14);wheel(sx+w-14);
+    ctx.strokeStyle=INK;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(sx+w*0.62,y);ctx.lineTo(sx+w*0.42,y-16);ctx.stroke();
+  }else if(k===1){/* vagon de carga */
+    rr(sx+1,y+8,w-2,hb,2,'#7d8790',INK);ctx.strokeStyle='rgba(30,36,44,.55)';ctx.lineWidth=1;
+    for(x=12;x<w-4;x+=13){ctx.beginPath();ctx.moveTo(sx+x,y+10);ctx.lineTo(sx+x,GY-9);ctx.stroke();}
+    ctx.fillStyle='#4a525a';ctx.fillRect(sx+1,y+8+hb*0.5,w-2,3);wheel(sx+16);wheel(sx+w-16);
+  }else if(k===2||k===6){/* tarima / tribuna de madera con bandera */
+    rr(sx+4,y+8,w-8,hb,1,k===6?'#8a5a36':'#c9a878',INK);ctx.strokeStyle='rgba(60,36,18,.5)';ctx.lineWidth=1;
+    for(x=10;x<w-8;x+=12){ctx.beginPath();ctx.moveTo(sx+x,y+10);ctx.lineTo(sx+x,GY-1);ctx.stroke();}
+    ctx.fillStyle='#8fc1e6';ctx.fillRect(sx+w/2-14,y+12,28,10);ctx.fillStyle='#fff';ctx.fillRect(sx+w/2-14,y+15.5,28,3.2);
+  }else if(k===3){/* ambulancia */
+    rr(sx+1,y+8,w-2,hb,4,'#f4f6f7',INK);ctx.fillStyle='#d9534f';ctx.fillRect(sx+w/2-3,y+12,6,16);ctx.fillRect(sx+w/2-8,y+17,16,6);
+    rr(sx+w-22,y+14,16,10,2,'#bcd9ea',INK);ctx.fillStyle='#d9534f';ctx.fillRect(sx+6,y+8,10,3);wheel(sx+16);wheel(sx+w-16);
+  }else if(k===5){/* puesto con toldo */
+    rr(sx+4,y+8,w-8,hb,1,'#a98260',INK);ctx.strokeStyle='rgba(60,36,18,.5)';ctx.lineWidth=1;
+    for(x=12;x<w-8;x+=13){ctx.beginPath();ctx.moveTo(sx+x,y+10);ctx.lineTo(sx+x,GY-1);ctx.stroke();}
+    ctx.fillStyle='#e8c3a8';ctx.fillRect(sx+10,y+16,w-20,12);ctx.fillStyle='#d98a8a';ctx.fillRect(sx+10,y+16,w-20,4);
+  }else{/* pila de libros */
+    cols=['#e8a7a0','#a7c7e8','#e8d59a','#b7d9b0','#d0b5e0'];y=y+9;i=0;
+    for(var yy=y;yy<GY;yy+=11){x=3+((i*5)%7);var bw2=w-6-((i*9)%11);ctx.fillStyle=cols[(i+2)%5];ctx.fillRect(sx+x,yy,bw2,Math.min(11,GY-yy));ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.strokeRect(sx+x+.5,yy+.5,bw2-1,Math.min(11,GY-yy)-1);i++;}
+  }
+}
 function drawPlat(sx,p){
   var k=stageIdx,w=p.w,y=p.y,x,i,bw;
-  if(k===0){rr(sx,y,w,10,2,'#dcbd8e',INK);ctx.strokeStyle='rgba(120,90,50,.5)';ctx.lineWidth=1;for(x=14;x<w;x+=14){ctx.beginPath();ctx.moveTo(sx+x,y);ctx.lineTo(sx+x,y+10);ctx.stroke();}}
+  platBody(sx,y,w,k);
+  if(k===0){rr(sx,y,w,10,2,'#7a9a80',INK);ctx.strokeStyle='rgba(120,90,50,.5)';ctx.lineWidth=1;for(x=14;x<w;x+=14){ctx.beginPath();ctx.moveTo(sx+x,y);ctx.lineTo(sx+x,y+10);ctx.stroke();}}
   else if(k===1){rr(sx,y,w,9,1,'#bfc6cd',INK);ctx.fillStyle='#8c949c';for(x=6;x<w;x+=14){ctx.beginPath();ctx.arc(sx+x,y+4.5,1.6,0,6.3);ctx.fill();}}
   else if(k===2){rr(sx,y,w,9,2,'#f4efe6',INK);ctx.strokeStyle='rgba(150,140,180,.7)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(sx+8,y+6);ctx.lineTo(sx+22,y+2);ctx.lineTo(sx+40,y+6);ctx.stroke();}
   else if(k===3){rr(sx,y,w,9,3,'#ffffff',INK);ctx.fillStyle='#e89a9a';ctx.fillRect(sx+w/2-1.5,y+1.5,3,6);ctx.fillRect(sx+w/2-4,y+3,8,3);ctx.fillStyle='#bcd9ea';ctx.fillRect(sx+2,y+7,w-4,2);}
   else if(k===5){rr(sx,y,w,9,2,'#d2ad82',INK);ctx.strokeStyle='rgba(110,78,48,.6)';ctx.lineWidth=1;for(x=16;x<w;x+=16){ctx.beginPath();ctx.moveTo(sx+x,y);ctx.lineTo(sx+x,y+9);ctx.stroke();}ctx.fillStyle='#a98260';ctx.fillRect(sx+4,y+9,4,5);ctx.fillRect(sx+w-8,y+9,4,5);}
+  else if(k===6){rr(sx,y,w,9,2,'#a8703e',INK);ctx.fillStyle='#d9b27a';ctx.fillRect(sx+2,y+1.5,w-4,2);}
   else{var cols=['#e8a7a0','#a7c7e8','#e8d59a','#b7d9b0','#d0b5e0'];x=0;i=0;
     while(x<w){bw=Math.min(w-x,10+((i*7)%9));ctx.fillStyle=cols[i%5];ctx.fillRect(sx+x,y,bw,9);ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.strokeRect(sx+x+.5,y+.5,bw-1,8);x+=bw;i++;}}
 }
