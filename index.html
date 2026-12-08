@@ -41,26 +41,28 @@ body.ctl-hide #ctl{display:none}
 .charbtn canvas{width:72px;height:90px;aspect-ratio:auto;border:0;border-radius:0;background:transparent}
 .prev{display:flex;gap:10px;justify-content:center;align-items:flex-end;padding:8px 0 2px}
 #ctl .grp{display:flex;gap:10px}
-.btn{width:calc(66px*var(--ctl-sc,1));height:calc(66px*var(--ctl-sc,1));opacity:var(--ctl-op,.85);border-radius:50%;border:3px solid var(--ink);background:var(--peach);color:var(--ink);font:700 12px 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
-.btn.on{background:var(--gold)}
-.stick{position:relative;width:calc(128px*var(--ctl-sc,1));height:calc(128px*var(--ctl-sc,1));border-radius:50%;border:3px solid var(--ink);background:rgba(246,241,228,.55);opacity:var(--ctl-op,.85);touch-action:none;flex:none}
+.btn{--bg:var(--peach);position:relative;isolation:isolate;width:66px;height:66px;opacity:var(--ctl-op,.85);border:0;background:transparent;color:var(--ink);font:700 calc(12px*var(--ctl-sc,1)) 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
+.btn::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:50%;border:3px solid var(--ink);background:var(--bg);transform:scale(var(--ctl-sc,1))}
+.btn.on{--bg:var(--gold)}
+.stick{position:relative;isolation:isolate;width:128px;height:128px;opacity:var(--ctl-op,.85);touch-action:none;flex:none}
+.stick::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:50%;border:3px solid var(--ink);background:rgba(246,241,228,.55);transform:scale(var(--ctl-sc,1))}
 .stick .ar{position:absolute;font-size:calc(14px*var(--ctl-sc,1));color:var(--ink);opacity:.55;line-height:1}
-.stick .u{top:6%;left:50%;transform:translateX(-50%)}.stick .d{bottom:6%;left:50%;transform:translateX(-50%)}
-.stick .l{left:6%;top:50%;transform:translateY(-50%)}.stick .r{right:6%;top:50%;transform:translateY(-50%)}
-.stick .knob{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:var(--peach);border:3px solid var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.stick .u{top:calc(50% - 44%*var(--ctl-sc,1));left:50%;transform:translateX(-50%)}.stick .d{bottom:calc(50% - 44%*var(--ctl-sc,1));left:50%;transform:translateX(-50%)}
+.stick .l{left:calc(50% - 44%*var(--ctl-sc,1));top:50%;transform:translateY(-50%)}.stick .r{right:calc(50% - 44%*var(--ctl-sc,1));top:50%;transform:translateY(-50%)}
+.stick .knob{position:absolute;left:50%;top:50%;width:calc(46%*var(--ctl-sc,1));height:calc(46%*var(--ctl-sc,1));margin:calc(-23%*var(--ctl-sc,1)) 0 0 calc(-23%*var(--ctl-sc,1));border-radius:50%;background:var(--peach);border:3px solid var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .stick.on .knob{background:var(--gold)}
-.btn.fire{background:var(--rose);width:calc(76px*var(--ctl-sc,1));height:calc(76px*var(--ctl-sc,1))}
-.btn.jump{background:var(--mint)}
-.btn.aim{background:var(--lav)}
-.btn.duck{background:var(--sky)}
+.btn.fire{--bg:var(--rose);width:76px;height:76px}
+.btn.jump{--bg:var(--mint)}
+.btn.aim{--bg:var(--lav)}
+.btn.duck{--bg:var(--sky)}
 @media (orientation:landscape) and (max-height:520px){
   header,footer{display:none}
-  #wrap{margin:0 auto;width:min(100vw, calc(100vh * var(--ar,1.7778)));width:min(100vw, calc(100dvh * var(--ar,1.7778)))}
+  #wrap{margin:0 auto;max-width:none;width:min(100vw, calc(100vh * var(--ar,1.7778)));width:min(100vw, calc(100dvh * var(--ar,1.7778)))}
   canvas{border-width:0;border-radius:0}
   #ctl{position:absolute;left:0;right:0;bottom:0;padding:6px 14px;pointer-events:none}
-  #ctl .btn{pointer-events:auto;width:calc(64px*var(--ctl-sc,1));height:calc(64px*var(--ctl-sc,1))}
-  #ctl .btn.fire{width:calc(84px*var(--ctl-sc,1));height:calc(84px*var(--ctl-sc,1))}
-  #ctl .stick{pointer-events:auto;width:calc(112px*var(--ctl-sc,1));height:calc(112px*var(--ctl-sc,1))}
+  #ctl .btn{pointer-events:auto;width:64px;height:64px}
+  #ctl .btn.fire{width:84px;height:84px}
+  #ctl .stick{pointer-events:auto;width:112px;height:112px}
   #gear{top:8px;right:auto;left:50%;margin-left:-17px}
 }
 footer{max-width:960px;margin:10px auto;padding:10px 14px;background:var(--ink);color:var(--bone);font-size:12px;text-align:center;border-radius:8px}
@@ -79,28 +81,12 @@ footer{max-width:960px;margin:10px auto;padding:10px 14px;background:var(--ink);
 .chip{padding:7px 10px;border:2px solid var(--ink);background:var(--bone);border-radius:10px;font:700 12px 'DM Sans',system-ui,sans-serif;cursor:pointer}
 .ctrlhelp{font-size:13px;background:var(--sky);padding:8px 12px;border-radius:8px;margin:8px 0;line-height:1.5;text-align:left}
 noscript{display:block;padding:20px;text-align:center}
-@media (max-width:600px){
-  #ov{padding:8px}
-  #card h2{font-size:19px;margin:2px 0 4px}
-  #card p,#card li{font-size:12.5px;line-height:1.35;margin:4px 0}
-  #card .tag{font-size:10px;padding:2px 8px}
-  #card .dato,#card .peach,#card .ctrlhelp{font-size:11.5px;line-height:1.35;padding:6px 9px;margin:6px 0}
-  #card .note{font-size:10.5px;line-height:1.25;padding:5px 8px;margin:6px 0}
-  #card p{text-align:left}
-  #card ol{padding-left:16px}
-  .charbtn{padding:2px 6px 4px;font-size:11px}
-  .charbtn canvas{width:52px;height:64px}
-  .go{padding:8px 14px;font-size:14px;margin-top:6px;border-width:2px}
-  .chip{padding:5px 8px;font-size:11px}
-  .opt{margin:8px 0;padding:8px 10px;font-size:12.5px}
-  .opt label{font-size:13.5px}
-}
 </style>
 </head>
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 63 (controles 100/70/50%)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 64 (controles: se achica lo visible, no el area tactil)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1659,7 +1645,7 @@ function showTitle(){
   var h='<span class="tag">Historia Argentina Reciente · 1945-1955</span><h2>De Plaza a Plaza</h2>'+
   '<p>Empieza con una Plaza de Mayo llena de trabajadores el 17 de octubre de 1945 y termina con otra Plaza de Mayo, bombardeada, el 16 de junio de 1955. En el medio, diez años que cambiaron la Argentina.</p>'+
   '<p>En las cinco primeras etapas avanzás, saltás y disparás contra <b>obstáculos sociales</b> (no contra personas): despidos, salarios bajos, exclusión, enfermedad y barreras de clase. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
-  '<details class="ctrlhelp"><summary style="font-weight:700;cursor:pointer">Controles y ayuda (tocá para ver)</summary><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal.<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X/Y o gatillos para disparar, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces) y rayo peronizador (un haz azul continuo: los obstáculos que toca dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</details>'+
+  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal.<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X/Y o gatillos para disparar, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces) y rayo peronizador (un haz azul continuo: los obstáculos que toca dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
   '<div style="margin-top:6px"><b>Elegí tu personaje</b></div>'+charHtml()+
   '<div class="note"><b>Instalarlo como app (gratis):</b> en Android con Chrome, tocá el menú ⋮ y «Instalar app» (o el botón «Instalar en el celu» si aparece). En iPhone, abrilo en Safari, tocá Compartir y «Agregar a inicio». Una vez instalado funciona sin internet.</div>'+
   '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
@@ -3279,7 +3265,7 @@ var SC=1;
 /* nitidez: el lienzo se dibuja a la resolucion real de la pantalla (entero 1x a 4x), asi el texto no se ve borroso */
 function fitCanvas(){
   var mob=window.matchMedia&&window.matchMedia('(orientation:landscape) and (max-height:520px)').matches;
-  var ar=mob?Math.max(16/9,Math.min(2.2,window.innerWidth/Math.max(1,window.innerHeight))):16/9,nw=Math.round(H*ar/2)*2;
+  var ar=mob?Math.max(16/9,Math.min(2.8,window.innerWidth/Math.max(1,window.innerHeight))):16/9,nw=Math.round(H*ar/2)*2;
   if(nw!==W){W=nw;TEXC={};VIG=null;document.documentElement.style.setProperty('--ar',(W/H).toFixed(4));}
   var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,n=Math.max(1,Math.min(4,Math.round(r.width*d/W)));
   if(n!==SC||cv.width!==W*n){SC=n;cv.width=W*n;cv.height=H*n;}
@@ -3393,10 +3379,10 @@ bind('bJ','jump');bind('bF','fire');
 (function(){
   var st=document.getElementById('stick'),kn=document.getElementById('knob'),pid=null;
   function upd(e){
-    var r=st.getBoundingClientRect(),R=r.width/2,cx=r.left+R,cy=r.top+R,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.sqrt(dx*dx+dy*dy),m=R*0.62;
+    var r=st.getBoundingClientRect(),R=r.width/2,cx=r.left+R,cy=r.top+R,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.sqrt(dx*dx+dy*dy),sc=opt.sz/100,m=R*0.62*sc;
     if(d>m){dx=dx/d*m;dy=dy/d*m;}
     kn.style.transform='translate('+dx+'px,'+dy+'px)';
-    var t=R*0.2;
+    var t=R*0.2*sc;
     touch.left=dx<-t;touch.right=dx>t;touch.up=dy<-t*1.1;touch.down=dy>t*1.1;
   }
   function rel(){pid=null;st.classList.remove('on');kn.style.transform='';touch.left=touch.right=touch.up=touch.down=false;}
