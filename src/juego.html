@@ -84,7 +84,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 52 (jefes chancho y mosquito miran al h&eacute;roe)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 53 (jefes miran al h&eacute;roe)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2459,7 +2459,7 @@ function bossHead(e,i){
   var hd=[[-30,-90],[0,-102],[30,-90]];return {x:e.x+hd[i][0],y:e.y+hd[i][1]};}
 function drawBossSprite(e,sx,y,fl){
   var face=(P&&P.x<e.x)?-1:1,fi;
-  if(e.bk==='bch'||e.bk==='bmo')face=-face;/* estas hojas miran a la izquierda */
+  if(e.bk==='bpa'||e.bk==='bch'||e.bk==='bmo'||e.bk==='bmu')face=-face;/* estas hojas miran a la izquierda */
   if(e.cd<14||e.cd>76)fi=7;else if(e.cd<36)fi=6;else fi=Math.floor(frame/(e.bk==='bmo'?3:6))%6;
   var sw=(e.bk==='bpr'?34:e.bk==='bch'?40:(e.bk==='bmo'?26:30)),gy=(e.bk==='bmo')?GY:y;
   ctx.fillStyle='rgba(10,12,28,.34)';ctx.beginPath();ctx.ellipse(sx,GY+1,sw,4,0,0,6.3);ctx.fill();
