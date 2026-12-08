@@ -84,7 +84,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 49 (ratas, curandero, inspector, profesor, legislador, obreros y f&aacute;brica)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 50 (gorila mira al h&eacute;roe)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1096,6 +1096,7 @@ function sprKind(t){
 }
 /* dibuja un cuadro de una hoja de sprites con los pies en (x,y); fl = destello al recibir un golpe */
 function drawFoeFrame(k,fi,x,y,face,fl,al,ks){
+  if(k==='gor')face=-face;/* la hoja del gorila mira a la izquierda */
   var m=FOEM[k][fi],kk=0.5*(ks||1),w=m[2]*kk,h=m[3]*kk;
   ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.imageSmoothingEnabled=true;
   if(al!==undefined)ctx.globalAlpha=al;
