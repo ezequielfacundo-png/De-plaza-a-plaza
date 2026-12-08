@@ -84,7 +84,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 41 (m&uacute;sica por nivel)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 42 (nivel Constituci&oacute;n 1949)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -251,6 +251,35 @@ var INFO=[
   {t:'Estación 10 · Respeto',b:[
    'El décimo derecho es el respeto: que la sociedad trate a las personas mayores con consideración y reconozca su experiencia de vida.',
    'En 1949 estos derechos se incorporaron a la Constitución Nacional, y en 1956 la reforma fue dejada sin efecto. Cómo cuidar a nuestros mayores sigue siendo una discusión abierta.']}
+ ],
+ [
+  {t:'Una nueva Constitución (1949)',b:[
+   'La Constitución de 1853 protegía las libertades individuales y la propiedad, pero casi no decía nada sobre los derechos de quienes trabajan, de las familias o de las personas mayores.',
+   'Entre el 24 de enero y el 16 de marzo de 1949 sesionó en Buenos Aires la Convención Nacional Constituyente, elegida en 1948. Sancionó una reforma que llevó los derechos sociales al texto de la Constitución.']},
+  {t:'Derechos del trabajador (art. 37, I)',b:[
+   'El artículo 37 declaró diez derechos del trabajador: trabajar, una retribución justa, la capacitación, condiciones dignas de trabajo, la preservación de la salud, el bienestar, la seguridad social, la protección de su familia, el mejoramiento económico y la defensa de los intereses profesionales.',
+   'Muchos de esos derechos ya existían en leyes y decretos, como el aguinaldo, las vacaciones pagas o el Estatuto del Peón. La reforma los subió a la Constitución, la norma más alta del país.']},
+  {t:'Derechos de la familia (art. 37, II)',b:[
+   'La Constitución reconoció a la familia como núcleo primario y fundamental de la sociedad y le dio protección del Estado.',
+   'Estableció la igualdad jurídica de los cónyuges, protegió la patria potestad y dispuso que la madre y el niño tuvieran una atención especial del Estado.']},
+  {t:'Derechos de la ancianidad (art. 37, III)',b:[
+   'El mismo artículo incorporó el Decálogo de los Derechos de la Ancianidad que ya conocés: asistencia, vivienda, alimentación, vestido, salud física, salud moral, esparcimiento, trabajo, tranquilidad y respeto.',
+   'Hasta entonces la Constitución no mencionaba a las personas mayores. Con la reforma, su cuidado dejó de ser solo una cuestión de caridad o de familia y pasó a ser un deber del Estado.']},
+  {t:'Educación y cultura (art. 37, IV)',b:[
+   'La Constitución dispuso que la enseñanza primaria fuera obligatoria y gratuita en las escuelas del Estado, y reconoció que las universidades podían gobernarse con autonomía dentro de los límites de una ley.',
+   'Dijo también que los estudiantes capaces tenían derecho a llegar a los estudios más altos, con becas y asignaciones familiares, y que el patrimonio artístico, histórico y natural era parte de la cultura de la Nación, bajo protección del Estado.']},
+  {t:'La función social de la propiedad (art. 38)',b:[
+   'El artículo 38 dijo que la propiedad privada tiene una función social y que queda sometida a las obligaciones que fije la ley con fines de bien común. No la abolió: dijo que no es un derecho absoluto y que también debe servir a la comunidad.',
+   'Le encargó al Estado fiscalizar cómo se distribuye y se usa la tierra, y ayudar a que quien trabaja el campo pueda llegar a ser dueño. La expropiación requería una ley y una indemnización previa, y se prohibió la confiscación de bienes.']},
+  {t:'El capital y la economía (arts. 39 y 40)',b:[
+   'El artículo 39 dijo que el capital debe estar al servicio de la economía nacional y tener como principal objeto el bienestar social.',
+   'El artículo 40 autorizó al Estado a intervenir en la economía y a manejar el comercio exterior. Declaró que los minerales, las caídas de agua, el petróleo, el carbón, el gas y otras fuentes de energía eran de la Nación, y que los servicios públicos eran del Estado y no podían venderse ni concederse. La iniciativa privada seguía siendo libre, salvo si buscaba dominar los mercados o eliminar la competencia.']},
+  {t:'Derechos políticos y reelección',b:[
+   'La reforma estableció la elección directa del presidente y del vicepresidente por voto popular, sin electores, y también la elección directa de los senadores. Dispuso la igualdad jurídica del hombre y la mujer.',
+   'Permitió además la reelección inmediata del presidente. Fue el punto más discutido: los convencionales radicales se retiraron de la Convención el 8 de marzo y la oposición dijo que la reforma estaba hecha a medida de Perón. Sus defensores respondían que el pueblo debía poder elegir a quien quisiera.']},
+  {t:'La derogación de 1956 y lo que quedó',b:[
+   'El 27 de abril de 1956, el gobierno de facto de Pedro Eugenio Aramburu dejó sin efecto la reforma por una proclama y restableció la Constitución de 1853.',
+   'En 1957 una convención agregó el artículo 14 bis, que reconoció derechos del trabajo y de la seguridad social. En 1994 volvieron ideas de 1949, como la elección directa del presidente y de los senadores. Todavía hoy se discute si la reforma de 1949 fue legítima y cómo debe evaluarse.']}
  ]
 ];
 
@@ -258,39 +287,45 @@ var STAGES=[
  {n:1,year:'1930-1946',name:'De la Década Infame a los derechos laborales',short:'Década Infame y derechos',sky:'#d6ebf5',far:'#e3eed9',bld:'#cfd9c4',gnd:'#eadbb8',foe:'#e3a1a1',
   len:7800,boss:'La jornada sin límite',bossHp:26,foes:['Despido','Sin aguinaldo','Sin vacaciones'],
   mix:['walker','walker','walker','jumper','flyer'],
-  card:{tag:'Conquista 1 de 6 · 1930-1946',title:'Estatuto del Peón, aguinaldo y vacaciones pagas',
+  card:{tag:'Conquista 1 de 7 · 1930-1946',title:'Estatuto del Peón, aguinaldo y vacaciones pagas',
    body:['Desde la Secretaría de Trabajo y Previsión (1943), Juan Domingo Perón impulsó el Estatuto del Peón rural (1944), el aguinaldo (1945) y la ampliación de las vacaciones pagas. Se crearon tribunales de trabajo para reclamar derechos y los sindicatos ganaron peso político.'],
    dato:'El 17 de octubre de 1945 miles de trabajadores se movilizaron hasta la Plaza de Mayo para pedir por Perón. Ese día suele marcarse como el origen del peronismo como movimiento político.'}},
  {n:2,year:'1946-1950',name:'Salario, jubilación y Estado',sky:'#f6e6d4',far:'#efe3c9',bld:'#e0d2b5',gnd:'#e6d6b4',foe:'#d9a5c0',
   len:6800,boss:'El salario de hambre',bossHp:30,foes:['Salario bajo','Sin jubilación','Dependencia'],
   mix:['walker','walker','jumper','flyer','shooter'],
-  card:{tag:'Conquista 2 de 6 · 1946-1950',title:'Salarios, jubilaciones y economía con más Estado',
+  card:{tag:'Conquista 2 de 7 · 1946-1950',title:'Salarios, jubilaciones y economía con más Estado',
    body:['Entre 1945 y 1949 los salarios reales de los trabajadores urbanos crecieron alrededor de un 60%. La cobertura previsional pasó de 1,4 a 2,5 millones de personas entre 1945 y 1950. El Estado también tomó el control del Banco Central y de los ferrocarriles (1946-1948).'],
    dato:'Estas medidas fortalecieron el consumo y el mercado interno. Hacia 1952 la economía enfrentó una crisis y el gobierno aplicó un plan de ajuste: la mejora no fue lineal ni sin tensiones.'}},
  {n:3,year:'1947-1951',name:'Voto femenino',sky:'#e8e0f3',far:'#ece6f4',bld:'#d9d0ea',gnd:'#e8dcc0',foe:'#c9b2dc',
   len:6800,boss:'La puerta cerrada',bossHp:32,foes:['Sin voz','Sin voto','Exclusión'],
   mix:['walker','jumper','jumper','flyer','shooter'],
-  card:{tag:'Conquista 3 de 6 · 1947-1951',title:'Las mujeres votan',
+  card:{tag:'Conquista 3 de 7 · 1947-1951',title:'Las mujeres votan',
    body:['En 1947 se sancionó la ley 13.010 de sufragio femenino, después de décadas de lucha de sufragistas y feministas. Eva Perón tuvo un papel central en el impulso final. Las mujeres votaron por primera vez en elecciones nacionales el 11 de noviembre de 1951 y llegaron al Congreso como legisladoras.'],
    dato:'En 1949 se fundó el Partido Peronista Femenino. Muchas feministas y sufragistas reclamaron que su lucha previa quedara poco reconocida: la conquista tuvo muchas protagonistas.'}},
  {n:4,year:'1946-1954',name:'Salud pública',sky:'#d9efe3',far:'#e6f1dc',bld:'#cde3d3',gnd:'#e7dbb9',foe:'#b7d2a0',
   len:7100,boss:'La epidemia',bossHp:34,foes:['Paludismo','Tuberculosis','Sin hospital'],
   mix:['walker','walker','jumper','flyer','shooter','shooter'],
-  card:{tag:'Conquista 4 de 6 · 1946-1954',title:'Ministerio de Salud y Fundación Eva Perón',
+  card:{tag:'Conquista 4 de 7 · 1946-1954',title:'Ministerio de Salud y Fundación Eva Perón',
    body:['En 1949 se creó el Ministerio de Salud Pública, con Ramón Carrillo al frente. Se ampliaron los hospitales en todo el país y se hicieron campañas sanitarias contra enfermedades como el paludismo y la tuberculosis.','La Fundación Eva Perón (1948) llevó ayuda social: hogares, policlínicos, escuelas y entrega de ropa, juguetes y alimentos.'],
    dato:'La Fundación se financiaba con aportes estatales, sindicales y donaciones, y fue muy debatida: para unos era justicia social, para otros asistencialismo con fuerte propaganda política.'}},
  {n:6,year:'1948-1955',name:'Educación y Constitución de 1949',sky:'#faf0cf',far:'#f2ead0',bld:'#e6dcb8',gnd:'#e9dbb6',foe:'#e0c27a',
   len:7400,boss:'El muro de clase',bossHp:38,foes:['Aranceles','Sin estudio','Privilegio'],
   mix:['walker','jumper','jumper','flyer','shooter','shooter'],
-  card:{tag:'Conquista 6 de 6 · 1948-1955',title:'Universidad gratuita y derechos en la Constitución',
+  card:{tag:'Conquista 6 de 7 · 1948-1955',title:'Universidad gratuita y derechos en la Constitución',
    body:['En 1949 se eliminaron los aranceles universitarios y en 1948 se creó la Universidad Obrera Nacional (hoy UTN). Entre 1947 y 1955 la matrícula universitaria pasó de unos 51.000 a unos 140.000 estudiantes.','La Constitución de 1949 incorporó derechos del trabajador, de la ancianidad y de la educación, y la función social de la propiedad.'],
    dato:'La reforma de 1949 también habilitó la reelección presidencial, y la oposición cuestionó cómo se aprobó. Fue dejada sin efecto en 1956, después del golpe.'}},
  {n:5,year:'1948-1952',name:'Fundación Eva Perón y el Decálogo de la Ancianidad',short:'Fundación Eva Perón',sky:'#f8e0dc',far:'#f2e4dc',bld:'#e6d2c6',gnd:'#eadbc4',foe:'#d9a8b6',
   len:11000,boss:'La Oligarquía',bossHp:42,foes:['Abandono','Soledad','Olvido'],
   mix:['walker','walker','shooter','shooter'],
-  card:{tag:'Conquista 5 de 6 · 1948-1952',title:'Fundación Eva Perón y el Decálogo de la Ancianidad',
+  card:{tag:'Conquista 5 de 7 · 1948-1952',title:'Fundación Eva Perón y el Decálogo de la Ancianidad',
    body:['La Fundación de Ayuda Social María Eva Duarte de Perón (1948) entregó ayuda directa y construyó hogares, escuelas y policlínicos. En 1948 se proclamó el Decálogo de los Derechos de la Ancianidad: asistencia, vivienda, alimentación, vestido, salud física, salud moral, esparcimiento, trabajo, tranquilidad y respeto.','En 1949 esos derechos pasaron a la Constitución Nacional. Hasta 1946 la asistencia social estaba en manos de la Sociedad de Beneficencia, dirigida por mujeres de familias ricas; ese año el gobierno la intervino y la Fundación ocupó su lugar.'],
-   dato:'«Oligarquía» es la palabra que usaba el peronismo para señalar a los sectores más ricos y tradicionales, a los que acusaba de oponerse a los derechos sociales. Es un término político, no una descripción neutral: sus adversarios rechazaban esa etiqueta. El jefe de este nivel es una caricatura de esa idea.'}}
+   dato:'«Oligarquía» es la palabra que usaba el peronismo para señalar a los sectores más ricos y tradicionales, a los que acusaba de oponerse a los derechos sociales. Es un término político, no una descripción neutral: sus adversarios rechazaban esa etiqueta. El jefe de este nivel es una caricatura de esa idea.'}},
+ {n:7,year:'1949',name:'La Constitución de 1949 y la función social de la propiedad',short:'Constitución de 1949',sky:'#f6ecd0',far:'#efe4c8',bld:'#e2d6b4',gnd:'#e8dab8',foe:'#c9b88a',
+  len:8200,boss:'La propiedad sin límite',bossHp:40,foes:['Privilegio','Latifundio','Capital sin límite'],
+  mix:['walker','walker','jumper','flyer','shooter','shooter'],
+  card:{tag:'Conquista 7 de 7 · 1949',title:'La Constitución de 1949 y la función social de la propiedad',
+   body:['La reforma de 1949 llevó a la Constitución los derechos del trabajador, de la familia, de la ancianidad y de la educación. Dijo que la propiedad tiene una función social, que el capital debe estar al servicio de la economía nacional y que las fuentes de energía y los servicios públicos son del Estado. Dispuso también la elección directa del presidente y de los senadores, y permitió la reelección.'],
+   dato:'Fue dejada sin efecto el 27 de abril de 1956 por una proclama del gobierno de facto. En 1957 se agregó el artículo 14 bis, con derechos laborales y de seguridad social. Hasta hoy se debate si la reforma fue legítima: sus defensores destacan los derechos sociales; sus críticos, la reelección y la retirada de los radicales de la Convención.'}}
 ];
 
 for(var si0=0;si0<STAGES.length;si0++)STAGES[si0].info=INFO[si0];
@@ -302,7 +337,8 @@ var TAGS=[
  {walker:'Policía',jumper:'Candado',flyer:'Voto anulado',shooter:'Opositor al voto'},
  {walker:'Microbio',jumper:'Virus',flyer:'Paludismo',shooter:'Sin hospital'},
  {walker:'Libro bloqueado',jumper:'Tintero seco',flyer:'Polilla come-libros',shooter:'Reja'},
- {walker:'Dama de beneficencia',jumper:'Soledad',flyer:'Olvido',shooter:'Dama de beneficencia'}
+ {walker:'Dama de beneficencia',jumper:'Soledad',flyer:'Olvido',shooter:'Dama de beneficencia'},
+ {walker:'Oligarca liberal',jumper:'Privilegio',flyer:'Decreto',shooter:'Terrateniente'}
 ];
 var PLN=['Descamisado','Obrera','Peón rural'];
 var PL=[
@@ -397,6 +433,21 @@ var NPCS=[
    'Trabajé cuarenta años en el puerto. Hoy tengo mi jubilación y un lugar tranquilo donde descansar.',
    'Los diez derechos de la ancianidad dicen algo simple: la vejez merece cuidado y respeto.',
    'Cuidate: más adelante te espera La Oligarquía, la caricatura de quienes se oponían a todo esto. Tomá, que te doy una mano.']}
+ ],
+ [
+  {n:'Convencional constituyente',o:{skin:'#c9966d',hair:'#3a2d24',top:'#4a4f5c',sleeves:true,pants:'#33363f',hat:'gorra'},d:[
+   'Estamos reescribiendo la Constitución de 1853. Sigue protegiendo las libertades, pero ahora también tiene que decir qué derechos tiene quien trabaja.',
+   'No todos están de acuerdo. Los radicales se retiraron de la sala por el tema de la reelección, y dicen que la reforma se hace a la medida de Perón.',
+   'Los que la defendemos decimos que los derechos sociales deben estar en la Constitución, para que no dependan de una ley que mañana se pueda cambiar.']},
+  {n:'Abogada laboralista',o:{skin:'#a8714a',hair:'#131313',top:'#fffaf0',sleeves:true,pants:'#5b4a63',extra:'braid'},d:[
+   'Antes había que pelear los derechos ley por ley, decreto por decreto. Si cambiaba el gobierno, podían cambiar.',
+   'El artículo 37 los escribe en la Constitución: trabajar, una retribución justa, condiciones dignas, descanso, seguridad social, defender los intereses del gremio.',
+   'No alcanza con que estén escritos: hay que hacerlos cumplir. Pero ahora figuran en la ley más alta del país.']},
+  {n:'Chacarero',ally:true,o:{skin:'#a8714a',hair:'#2b2118',top:'#cdbd9c',sleeves:true,pants:'#7a6a55',boots:true,hat:'straw',extra:'neck'},d:[
+   'Trabajo esta tierra hace veinte años y nunca fue mía. Pago arrendamiento y vivo con el miedo de que me la quiten.',
+   'El artículo 38 dice que la propiedad tiene una función social, y que el Estado debe ayudar a que quien trabaja el campo pueda llegar a ser dueño.',
+   'Los grandes propietarios dicen que es un ataque a la propiedad. La Constitución responde que la propiedad sigue existiendo, pero con obligaciones con la comunidad.',
+   'Cuidate: más adelante te espera La propiedad sin límite, la caricatura de quienes se oponían a todo esto. Tomá, que te doy una mano.']}
  ]
 ];
 var ALLIES=NPCS.map(function(c){return c[2];});
@@ -416,10 +467,10 @@ var WEAPONS={
  sanitario:{name:'Derecho sanitario',txt:'Salud para todos: cruces que atraviesan obstáculos y te devuelven 2 corazones.',col:'#e57d7d'},
  rayo:{name:'Rayo peronizador',txt:'Mantené el disparo: un rayo azul continuo. Los obstáculos que toca dejan de atacarte y se pasan de tu lado.',col:'#6fb6e8'}
 };
-var ORDER=[0,1,2,3,5,4];
+var ORDER=[0,1,2,3,5,4,6];
 function nextStage(){return ORDER[ORDER.indexOf(stageIdx)+1];}
 var WKEYS=['aguinaldo','vacaciones','jubilatorio','sanitario','rayo'];
-var WTHEME=[['aguinaldo','vacaciones'],['aguinaldo','jubilatorio'],['rayo','vacaciones'],['sanitario','jubilatorio'],['aguinaldo','rayo'],['jubilatorio','sanitario']];
+var WTHEME=[['aguinaldo','vacaciones'],['aguinaldo','jubilatorio'],['rayo','vacaciones'],['sanitario','jubilatorio'],['aguinaldo','rayo'],['jubilatorio','sanitario'],['jubilatorio','rayo']];
 var beams=[],carrierT=300,announce=null;
 var DIFF={easy:{sp:0.8,hp:0.7,bsp:0.8,bomb:58,name:'Fácil'},normal:{sp:1,hp:1,bsp:1,bomb:44,name:'Normal'},hard:{sp:1.2,hp:1.5,bsp:1.2,bomb:34,name:'Difícil'}};
 var touchCap=false;try{touchCap=window.matchMedia('(hover:none),(pointer:coarse)').matches;}catch(e){}
@@ -715,6 +766,17 @@ var QS=[
   ['¿Cómo plantea el Decálogo el trabajo en la vejez?','Como un derecho voluntario, para quien quiera seguir siendo útil','Como una obligación para todos','Como algo prohibido después de los 60'],
   ['¿Qué busca el derecho a la tranquilidad?','Que los últimos años se vivan en paz, sin angustias ni preocupaciones','Que no haya ruido en los hogares','Que las personas mayores no salgan de su casa'],
   ['¿Qué pasó con estos derechos en 1949?','Se incorporaron a la Constitución Nacional','Se eliminaron del Decálogo','Se aplicaron solo en un hogar']
+ ],
+ [
+  ['¿Qué incorporó la reforma de 1949 a la Constitución?','Derechos sociales: del trabajador, de la familia, de la ancianidad y de la educación','Solo cambios en los símbolos patrios','La prohibición de los sindicatos'],
+  ['¿Cuál de estos era un derecho del trabajador según el artículo 37?','La defensa de los intereses profesionales','Que el patrón fije el salario sin ningún límite','No tener nunca descanso'],
+  ['¿Qué reconoció el artículo 37 sobre el matrimonio?','La igualdad jurídica de los cónyuges','Que solo el varón decide en la familia','Que el matrimonio queda prohibido'],
+  ['¿Qué derechos de las personas mayores incorporó la Constitución?','El Decálogo: asistencia, vivienda, alimentación, salud, trabajo y respeto, entre otros','Ninguno, porque ya estaban en la Constitución de 1853','Solo un día feriado al año'],
+  ['¿Qué dijo la reforma sobre los estudiantes capaces?','Que tenían derecho a llegar a los estudios más altos, con becas y ayudas','Que debían dejar de estudiar para trabajar','Que la universidad era solo para quien pudiera pagarla'],
+  ['¿Qué significa que la propiedad tiene una «función social»?','Que la propiedad privada existe, pero debe servir también al bien común','Que la propiedad privada queda abolida','Que el Estado se queda con todas las casas'],
+  ['Según el artículo 40, ¿de quién eran el petróleo, el gas y las caídas de agua?','De la Nación','De quien los encontrara primero','De las empresas extranjeras'],
+  ['¿Cuál fue el cambio político más discutido de la reforma?','La reelección inmediata del presidente','El cambio del escudo nacional','La desaparición del Senado'],
+  ['¿Qué pasó con la Constitución de 1949 en 1956?','Un gobierno de facto la dejó sin efecto por una proclama','Fue ratificada por un plebiscito','Se volvió a sancionar sin cambios']
  ]
 ];
 var QN=[
@@ -747,6 +809,11 @@ var QN=[
   ['¿Qué le da el Hogar a la abuela?','Una cama, comida caliente y compañía','Un puesto en una fábrica','Un pasaje para viajar'],
   ['¿En manos de quién estuvo la ayuda social hasta 1946?','De la Sociedad de Beneficencia, que dirigían señoras de familias ricas','De la Fundación Eva Perón','De los sindicatos'],
   ['¿Qué dicen los diez derechos de la ancianidad?','Que la vejez merece cuidado y respeto','Que cada uno debe arreglarse solo','Que hay que dejar de trabajar a los 40']
+ ],
+ [
+  ['¿Por qué se querían escribir los derechos sociales en la Constitución y no solo en leyes?','Para que fueran más difíciles de cambiar','Para que nadie los conociera','Para que dejaran de existir'],
+  ['¿Dónde quedaron escritos esos derechos del trabajador?','En la Constitución, la norma más alta del país','Solo en un decreto del patrón','En ningún lado'],
+  ['Según el artículo 38, ¿qué debía procurar el Estado con quien trabaja el campo?','Que pudiera llegar a ser dueño de la tierra que trabaja','Que nunca pudiera trabajarla','Que la vendiera al exterior']
  ]
 ];
 for(var qi=0;qi<NPCS.length;qi++)for(var qk=0;qk<3;qk++)NPCS[qi][qk].q=QN[qi][qk];
@@ -1018,6 +1085,7 @@ function sprKind(t){
   if(stageIdx===0&&phase2&&(t==='walker'||t==='shooter'))return 'lib';
   if(stageIdx===1||stageIdx===2){if(t==='walker')return 'pol';if(t==='shooter')return 'oli';}
   if(stageIdx===5&&(t==='walker'||t==='shooter'))return 'dam';
+  if(stageIdx===6){if(t==='walker')return 'lib';if(t==='shooter')return 'oli';}
   if(stageIdx===3&&t==='flyer')return 'bmo';
   if(stageIdx===4&&t==='flyer')return 'moth';
   return null;
@@ -1055,7 +1123,7 @@ function drawCowSprite(e,sx,y,fl){
 }
 function mkEnemy(t,x){
   if(stageIdx===0&&!phase2&&!miniOn&&t==='flyer')t='walker';
-  if(((stageIdx===0&&phase2)||stageIdx===1||stageIdx===2)&&(t==='jumper'||t==='flyer'))t=(t==='jumper')?'walker':'shooter';
+  if(((stageIdx===0&&phase2)||stageIdx===1||stageIdx===2||stageIdx===6)&&(t==='jumper'||t==='flyer'))t=(t==='jumper')?'walker':'shooter';
   var e={t:t,x:x,y:GY,w:14,h:22,hp:1,vx:0,vy:0,cd:rint(40,100),ph:Math.random()*6.28,fl:0,tag:((stageIdx===0&&!phase2)?TAGS0B:TAGS[stageIdx])[t]};
   if(t==='jumper'){e.w=18;e.h=18;e.hp=2;}
   if(t==='flyer'){e.w=20;e.h=12;e.y0=rnd(95,175);e.y=e.y0;e.vx=-1.2*dif().sp;}
@@ -1063,7 +1131,7 @@ function mkEnemy(t,x){
   var sk=sprKind(t);if(sk&&foeOn(sk)){e.spr=sk;e.w=(sk==='dam')?20:16;e.h=(t==='shooter')?44:40;
     if(t==='flyer'){if(sk==='moth'){e.w=26;e.h=22;}else{e.ks=0.42;e.w=28;e.h=26;}}
   }
-  if(stageIdx===1&&t==='walker'&&foeOn('gor')&&Math.random()<0.3){e.spr='gor';e.big=true;e.hp=4;e.w=32;e.h=58;e.tag='Rompehuelgas';}
+  if((stageIdx===1||stageIdx===6)&&t==='walker'&&foeOn('gor')&&Math.random()<(stageIdx===6?0.2:0.3)){e.spr='gor';e.big=true;e.hp=4;e.w=32;e.h=58;e.tag=(stageIdx===6)?'Capataz del latifundio':'Rompehuelgas';}
   e.hp=Math.max(1,Math.round(e.hp*dif().hp));
   return e;
 }
@@ -1345,7 +1413,7 @@ function killP(){
 }
 function startFinal(){
   hideOv();ensureAudio();stopMarcha();musicStop();
-  state='final';st={n:7,sky:'#cfd6dc',far:'#d9dde0',bld:'#c6ccd0',gnd:'#dcd6c4',info:[]};stageIdx=6;
+  state='final';st={n:7,sky:'#cfd6dc',far:'#d9dde0',bld:'#c6ccd0',gnd:'#dcd6c4',info:[]};stageIdx=9;
   P=newPlayer(W/2);P.dead=false;plats=[];
   enemies=[];bullets=[];ebullets=[];pickups=[];expl=[];planes=[];bombs=[];civs=[];
   parts=[];splats=[];tracers=[];shake=0;deathT=0;
@@ -1491,7 +1559,7 @@ function drawPreviews(){
 function showOv(html){card.innerHTML=html;ov.style.display='flex';ov.scrollTop=0;drawPreviews();}
 function hideOv(){ov.style.display='none';}
 function showStageCard(){
-  var c=st.card,last=stageIdx===4;
+  var c=st.card,last=(nextStage()===undefined);
   state='over';
   var h='<span class="tag">'+c.tag+'</span><h2>'+c.title+'</h2>';
   for(var i=0;i<c.body.length;i++)h+='<p>'+c.body[i]+'</p>';
@@ -1866,6 +1934,8 @@ var STY=[
  {top:'#c3c8d0',hor:'#e9dcd2',sun:[0,0,0,'#fff'],h1:'#b9bec6',h2:'#a8adb6',water:'#aeb7c2',glow:'#ffffff',trees:0},
  {top:'#b4aaa0',hor:'#e4d2b6',sun:[0,0,0,'#fff'],h1:'#a39d98',h2:'#938e8a',water:'#a1a3a2',glow:'#d9ccb0',trees:0}
 ];
+STY[9]=STY[6];
+STY[6]={top:'#ead9b0',hor:'#fdecc9',sun:[470,118,22,'#fff3cc'],h1:'#d9c9a4',h2:'#c9b98f',water:'#b9ccc0',glow:'#fff0b8',trees:1};
 function hx(c){return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)];}
 function mixc(a,b,t){var A=hx(a),B=hx(b);return 'rgb('+Math.round(A[0]+(B[0]-A[0])*t)+','+Math.round(A[1]+(B[1]-A[1])*t)+','+Math.round(A[2]+(B[2]-A[2])*t)+')';}
 function rgba(c,a){var A=hx(c);return 'rgba('+A[0]+','+A[1]+','+A[2]+','+a+')';}
@@ -1922,7 +1992,7 @@ function drawMotes(Y){
   }
   ctx.restore();
 }
-function isDark(){return stageIdx===6||(stageIdx===0&&!phase2);}
+function isDark(){return stageIdx===9||(stageIdx===0&&!phase2);}
 function darkGrade(k){
   ctx.save();ctx.globalCompositeOperation='multiply';var dg=ctx.createLinearGradient(0,0,0,GY),a=k>1?['#5e6a8c','#8a93ae','#aab0c2']:['#7480a2','#a3abc4','#c2c5d2'];
   dg.addColorStop(0,a[0]);dg.addColorStop(.7,a[1]);dg.addColorStop(1,a[2]);ctx.fillStyle=dg;ctx.fillRect(0,0,W,GY+12);ctx.fillStyle=a[2];ctx.fillRect(0,GY+12,W,H);ctx.restore();
@@ -2166,6 +2236,7 @@ var BGIMG={7:{full:true,f:1,dx:0,dy:0,dw:640,dh:360,src:IMGS.bg7},
  2:{full:true,f:1,dy:0,dw:640,dh:360,src:IMGS2.bg2},3:{full:true,f:1,dy:0,dw:640,dh:360,src:IMGS2.bg3},5:{full:true,f:1,dy:0,dw:640,dh:360,src:IMGS2.bg5},
            1:{full:true,f:1,dy:38,dw:912,dh:346,src:IMGS.bg1},
            4:{full:false,f:0.5,dy:62,dw:1200,dh:250,src:IMGS.bg4}};
+BGIMG[6]={full:true,f:1,dy:0,dw:640,dh:360,src:IMGS2.bg2};
 (function(){for(var k in BGIMG){(function(B){B.im=new Image();B.im.onload=function(){
   var c=document.createElement('canvas');c.width=c.height=1;var g=c.getContext('2d');g.drawImage(B.im,0,0,B.im.width,6,0,0,1,1);var d=g.getImageData(0,0,1,1).data;B.fill='rgb('+d[0]+','+d[1]+','+d[2]+')';B.ok=true;};B.im.src=B.src;})(BGIMG[k]);}})();
 function drawImgBG(B){
@@ -2377,6 +2448,16 @@ function drawBoss(e,sx,col){
     eyes(sx-8,y-52);eyes(sx+8,y-52);ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.arc(sx,y-30,9,Math.PI*1.15,Math.PI*1.85);ctx.stroke();
   }else if(k===5){
     if(foeOn('cow'))drawCowSprite(e,sx,y,fl);else drawCow(sx,y,fl);
+  }else if(k===6){
+    ctx.fillStyle=INK;ctx.fillRect(sx-26,y-8,16,8);ctx.fillRect(sx+10,y-8,16,8);
+    rr(sx-36,y-92,72,86,6,col,INK);
+    ctx.strokeStyle='rgba(59,58,54,.4)';ctx.lineWidth=2;ctx.strokeRect(sx-28,y-84,56,56);
+    rr(sx-19,y-110,38,18,3,INK,INK);rr(sx-28,y-95,56,6,2,INK,INK);
+    eyes(sx-10,y-74);
+    disc(sx+14,y-52,12,'#c8c1b5');ctx.strokeStyle=INK;ctx.lineWidth=2;for(i=0;i<6;i++){a=i*1.047+frame/40;ctx.beginPath();ctx.moveTo(sx+14,y-52);ctx.lineTo(sx+14+Math.cos(a)*11,y-52+Math.sin(a)*11);ctx.stroke();}
+    disc(sx+14,y-52,3,INK);
+    rr(sx-27,y-30,54,17,3,'#fff6d6',INK);sym('MÍO',sx,y-17,10);
+    ctx.fillStyle='#e8c86a';for(i=0;i<5;i++){ctx.beginPath();ctx.arc(sx-30+i*15,y-8,3,0,6.3);ctx.fill();}
   }else{
     rr(sx-32,y-84,64,84,3,col,INK);
     ctx.strokeStyle='rgba(59,58,54,.3)';ctx.lineWidth=1;
@@ -2386,6 +2467,7 @@ function drawBoss(e,sx,col){
     ctx.fillStyle=INK;ctx.fillRect(sx-20,y-72,14,5);ctx.fillRect(sx+6,y-72,14,5);ctx.fillStyle='#e07b7b';ctx.fillRect(sx-14,y-71,3,3);ctx.fillRect(sx+12,y-71,3,3);
   }
 }
+ESPR[6]=ESPR[1];
 var FLAGC=null;
 function mkFlagCanvas(){
   var c=document.createElement('canvas');c.width=64;c.height=38;var g=c.getContext('2d');
@@ -2493,7 +2575,7 @@ function drawHUD(){
   var hs='';if(opt.inf&&stageIdx!==6)hs='♥ ∞';else for(var i=0;i<5;i++)hs+=(i<P.hp?'♥':'♡');
   ctx.font='bold 17px DM Sans, sans-serif';ctx.fillStyle='#c25a5a';ctx.fillText(hs,10,22);
   ctx.font='bold 11px DM Sans, sans-serif';ctx.fillStyle=INK;
-  if(stageIdx===6){
+  if(stageIdx===9){
     ctx.textAlign='center';ctx.font='bold 20px Playfair Display, Georgia, serif';ctx.fillText(clockStr()+' hs',185,24);
     ctx.font='bold 10px DM Sans, sans-serif';ctx.fillText('16 de junio de 1955',185,38);
     ctx.textAlign='right';ctx.font='bold 11px DM Sans, sans-serif';ctx.fillText('Personas alcanzadas: '+hitCivs+' / 40',W-10,20);ctx.textAlign='left';
@@ -2696,7 +2778,7 @@ function buildPlazaPx(){
   return c;
 }
 function drawFinalScene(){
-  var T=tex(6),x,r,c;
+  var T=tex(9),x,r,c;
   if(finalImgOk()){ctx.fillStyle=FIMGFILL;ctx.fillRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.drawImage(FINALIMG,0,0,640,360);ctx.imageSmoothingEnabled=false;}
   else{
   ctx.fillStyle='#cfd6dc';ctx.fillRect(0,0,W,H);
@@ -2755,7 +2837,7 @@ function render(){
   var wantGear=(state==='play'||state==='final');
   if(wantGear!==gearOn){gearOn=wantGear;gear.style.display=gearOn?'block':'none';}
   if(state==='title'){camX=0;st=null;drawBG();drawFigure(120,GY,1,false,1,0);drawReflect();drawLight();return;}
-  if(rs==='final'||(rs==='over'&&stageIdx===6)){
+  if(rs==='final'||(rs==='over'&&stageIdx===9)){
     var sk=(shake>0&&state==='final')?shake:0;
     if(sk>0){ctx.save();ctx.translate(rnd(-sk,sk)/3,rnd(-sk,sk)/3);}
     var fo=(W-640)/2;ctx.fillStyle='#cfd6dc';ctx.fillRect(0,0,W,H);ctx.fillStyle='#bcc1c9';ctx.fillRect(0,GY,W,H-GY);
