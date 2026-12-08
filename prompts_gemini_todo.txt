@@ -1,0 +1,330 @@
+PROMPTS PARA GEMINI - "DE PLAZA A PLAZA" (todo lo pendiente)
+
+CÓMO USARLOS: en cada chat nuevo de Gemini adjuntá 1 o 2 hojas de referencia que ya te salieron bien (por ejemplo la de Peroncito o la del canillita) y pegá el prompt. Un chat por prompt funciona mejor.
+
+Todos piden FONDO TRANSPARENTE (PNG con canal alfa). Si Gemini devuelve fondo blanco liso o cuadriculado, pasámelo igual: lo recorto yo.
+
+Si te devuelve menos cuadros, o 2 filas, también pasámelo: lo acomodo.
+
+ORDEN SUGERIDO: A (etapa de Perón del nivel 1), B1-B4 (enemigos que faltan en niveles 4 y 6), C (personajes que te frenan), D (figurantes).
+
+
+######################################################################
+#### A) ETAPA 1 DESDE QUE APARECE PERÓN (1943-1946): FONDO Y PERSONAJES
+######################################################################
+
+==================================================================
+A1. FONDO nivel 1, parte Perón (barrio obrero, 1944)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá un fondo de videojuego 2D de acción lateral de 1280 x 720 píxeles (16:9), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), SIN personajes: calle de un barrio obrero de Buenos Aires en 1944 al amanecer, con luz cálida y optimista: fábricas y casas bajas de ladrillo, chimeneas con humo claro, banderines de papel colgando entre postes, cartelitos sin texto legible, algunos cajones y bolsas apilados contra las paredes, veredas de baldosa, cielo celeste y rosado.
+
+Composición: horizonte a unos 80% de la altura, la franja inferior (vereda o piso) lisa, clara y despejada para caminar, sin objetos en primer plano. Sin texto, sin letreros legibles, sin firma, sin personas.
+
+==================================================================
+A2. PERSONAJES que te frenan, nivel 1 (hoja de 3)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita). Son 3 personajes argentinos de 1944, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, leve movimiento de brazos o cabeza):
+
+1) PEÓN RURAL: hombre moreno, sombrero de paja, camisa color crudo arremangada, pañuelo al cuello, pantalón gastado, botas, mirada serena.
+2) OBRERA DE FÁBRICA: mujer morena, pañuelo en la cabeza, trenza, blusa blanca arremangada, pollera azul, delantal.
+3) DELEGADO SINDICAL (aliado, que se vea simpático): hombre moreno, gorra, camisa beige arremangada, pantalón azul grisáceo, una carpeta bajo el brazo, decidido y amable.
+
+FORMATO ESTRICTO: una sola fila horizontal de 12 cuadros iguales de 256 x 256 píxeles (imagen total 3072 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Orden: cuadros 1 a 4 el personaje 1, 5 a 8 el 2, 9 a 12 el 3. Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+
+######################################################################
+#### B) ENEMIGOS COMUNES QUE FALTAN (nivel 4 Salud y nivel 6 Educación)
+######################################################################
+
+==================================================================
+B1. NIVEL 4: RATA GIGANTE (la que camina)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de un ENEMIGO caricaturesco de época (no es una persona real): rata gigante transmisora de enfermedades, del tamaño de una persona agachada: pelaje gris sucio, cola larga rosada, dientes amarillos, ojos rojos, garras, una venda vieja en una oreja. Camina en cuatro patas, expresión amenazante pero caricaturesca.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de carrera en cuatro patas.
+7: se agacha y retrae las patas traseras para saltar.
+8: salto de ataque hacia adelante con la boca abierta.
+9: derrotada: panza arriba en el piso, patas hacia arriba, sin sangre.
+
+FORMATO ESTRICTO: una sola fila horizontal de 9 cuadros iguales de 256 x 256 píxeles (imagen total 2304 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura en todos los cuadros. Misma ropa, mismos colores y mismas proporciones en todos los cuadros. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+==================================================================
+B2. NIVEL 4: CURANDERO (el que dispara)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de un ENEMIGO caricaturesco de época (no es una persona real): curandero charlatán argentino de 1946: hombre con galera vieja, saco largo con parches, chaleco, bigote enrulado, una valija abierta llena de frascos con etiquetas sin texto legible, sonrisa falsa. Lleva un frasco de 'cura todo' en la mano.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata (paso canchero, valija en la mano).
+7: levanta el frasco hacia atrás para tirarlo.
+8: arroja el frasco hacia adelante con el brazo extendido.
+9: derrotado: sentado en el piso, galera rodando, frascos desparramados, sin sangre.
+
+FORMATO ESTRICTO: una sola fila horizontal de 9 cuadros iguales de 256 x 256 píxeles (imagen total 2304 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura en todos los cuadros. Misma ropa, mismos colores y mismas proporciones en todos los cuadros. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+==================================================================
+B3. NIVEL 6: INSPECTOR DE ARANCELES (el que camina)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de un ENEMIGO caricaturesco de época (no es una persona real): inspector burócrata de 1946: hombre flaco con traje gris, anteojos redondos, bigotito, sombrero de fieltro gris, un gran sello de goma en una mano y una regla larga en la otra, cara de estar negando todo.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata rígida y formal.
+7: levanta el sello de goma hacia atrás.
+8: estampa el sello hacia adelante con el brazo extendido.
+9: derrotado: sentado en el piso, sombrero rodando, papeles volando, sin sangre.
+
+FORMATO ESTRICTO: una sola fila horizontal de 9 cuadros iguales de 256 x 256 píxeles (imagen total 2304 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura en todos los cuadros. Misma ropa, mismos colores y mismas proporciones en todos los cuadros. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+==================================================================
+B4. NIVEL 6: PROFESOR ELITISTA (el que dispara)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de un ENEMIGO caricaturesco de época (no es una persona real): profesor universitario elitista de 1946: hombre mayor con toga negra y birrete, barba blanca corta, anteojos, nariz en alto, un libro grueso en una mano.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata solemne, libro en la mano.
+7: levanta el libro grueso hacia atrás.
+8: arroja el libro hacia adelante con el brazo extendido.
+9: derrotado: sentado en el piso, birrete rodando, sin sangre.
+
+FORMATO ESTRICTO: una sola fila horizontal de 9 cuadros iguales de 256 x 256 píxeles (imagen total 2304 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura en todos los cuadros. Misma ropa, mismos colores y mismas proporciones en todos los cuadros. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+==================================================================
+B5. NIVEL 2 (opcional): CAPATAZ DE FRIGORÍFICO
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de un ENEMIGO caricaturesco de época (no es una persona real): capataz de frigorífico argentino de 1945: hombre corpulento con gorra de paño, camisa blanca arremangada, chaleco marrón, tiradores, botas, bigote grueso, gesto de mandón, látigo de cuero enrollado y reloj de bolsillo con cadena dorada.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata firme, látigo enrollado en la mano.
+7: levanta el látigo hacia atrás.
+8: chasquea el látigo hacia adelante con el brazo extendido.
+9: derrotado: sentado en el piso, gorra rodando, sin sangre.
+
+FORMATO ESTRICTO: una sola fila horizontal de 9 cuadros iguales de 256 x 256 píxeles (imagen total 2304 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura en todos los cuadros. Misma ropa, mismos colores y mismas proporciones en todos los cuadros. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+==================================================================
+B6. NIVEL 3 (opcional): LEGISLADOR CONSERVADOR
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de un ENEMIGO caricaturesco de época (no es una persona real): legislador conservador argentino de 1947: hombre mayor con levita gris, cuello duro, corbata de lazo, sombrero de copa gris, patillas, anteojos redondos, desprecio en la cara, diario enrollado bajo el brazo con el titular 'NO AL VOTO' en letras grandes.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata solemne.
+7: levanta el diario enrollado hacia atrás.
+8: arroja el diario hacia adelante con el brazo extendido.
+9: derrotado: sentado en el piso, sombrero rodando, sin sangre.
+
+FORMATO ESTRICTO: una sola fila horizontal de 9 cuadros iguales de 256 x 256 píxeles (imagen total 2304 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura en todos los cuadros. Misma ropa, mismos colores y mismas proporciones en todos los cuadros. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+==================================================================
+B7. NIVEL 3 (opcional): MARIDO AUTORITARIO
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de un ENEMIGO caricaturesco de época (no es una persona real): marido autoritario argentino de 1947 (caricatura de época): hombre de mediana edad con sombrero de fieltro, camiseta blanca de tirantes sobre pantalón oscuro con tiradores, pantuflas, bigote, ceño fruncido, un rodillo de amasar en la mano.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata enojada, pasos fuertes.
+7: levanta el rodillo hacia atrás.
+8: arroja el rodillo hacia adelante con el brazo extendido.
+9: derrotado: sentado en el piso, sombrero rodando, sin sangre.
+
+FORMATO ESTRICTO: una sola fila horizontal de 9 cuadros iguales de 256 x 256 píxeles (imagen total 2304 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura en todos los cuadros. Misma ropa, mismos colores y mismas proporciones en todos los cuadros. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+
+######################################################################
+#### C) PERSONAJES QUE TE FRENAN, NIVELES 2 A 7 (una hoja de 3 por nivel)
+######################################################################
+
+==================================================================
+C1. NIVEL 2 (Salario)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita). Son 3 personajes argentinos de 1945, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, leve movimiento de brazos o cabeza):
+
+1) OBRERO METALÚRGICO: hombre moreno con gorra, camisa celeste arremangada, pantalón azul, botas, manos grandes.
+2) FERROVIARIO: hombre con gorra de guarda, saco azul oscuro con botones, pantalón azul, botas, un silbato colgando.
+3) JUBILADA (aliada, simpática): mujer mayor de pelo gris recogido en rodete, blusa lila, pollera gris, un bastón.
+
+FORMATO ESTRICTO: una sola fila horizontal de 12 cuadros iguales de 256 x 256 píxeles (imagen total 3072 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Orden: cuadros 1 a 4 el personaje 1, 5 a 8 el 2, 9 a 12 el 3. Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+==================================================================
+C2. NIVEL 3 (Voto femenino)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita). Son 3 personajes argentinos de 1947, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, leve movimiento de brazos o cabeza):
+
+1) MUJER ARGENTINA: mujer morena con rodete, blusa blanca, pollera lila y una banda con colores sencillos cruzada al pecho.
+2) VOTANTE POR PRIMERA VEZ: mujer joven con pañuelo en la cabeza, blusa color crema, pollera violeta, sosteniendo un sobre de voto.
+3) DELEGADA DEL PARTIDO PERONISTA FEMENINO (aliada): mujer rubia con rodete, tailleur rosa, pollera rosa, una carpeta, sonrisa amable (no es Evita; es una delegada).
+
+FORMATO ESTRICTO: una sola fila horizontal de 12 cuadros iguales de 256 x 256 píxeles (imagen total 3072 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Orden: cuadros 1 a 4 el personaje 1, 5 a 8 el 2, 9 a 12 el 3. Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+==================================================================
+C3. NIVEL 4 (Salud)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita). Son 3 personajes argentinos de 1949, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, leve movimiento de brazos o cabeza):
+
+1) ENFERMERA: mujer morena con cofia blanca, uniforme y delantal blancos, una bandeja.
+2) VECINA DEL BARRIO: mujer con pañuelo en la cabeza, blusa marrón claro, pollera gris, un canasto de compras.
+3) MÉDICA SANITARISTA (aliada): mujer morena con guardapolvo blanco, pantalón celeste, estetoscopio al cuello, cofia, amable.
+
+FORMATO ESTRICTO: una sola fila horizontal de 12 cuadros iguales de 256 x 256 píxeles (imagen total 3072 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Orden: cuadros 1 a 4 el personaje 1, 5 a 8 el 2, 9 a 12 el 3. Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+==================================================================
+C4. NIVEL 5 (Fundación Eva Perón y ancianidad)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita). Son 3 personajes argentinos de 1950, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, leve movimiento de brazos o cabeza):
+
+1) ABUELA DEL HOGAR: anciana de pelo blanco en rodete, blusa lila, pollera gris, bastón.
+2) TRABAJADORA SOCIAL: mujer joven con pañuelo en la cabeza, delantal blanco sobre vestido celeste, una carpeta.
+3) ABUELO JUBILADO (aliado, simpático): anciano de pelo blanco con gorra, saco verde grisáceo, pantalón gris, bastón.
+
+FORMATO ESTRICTO: una sola fila horizontal de 12 cuadros iguales de 256 x 256 píxeles (imagen total 3072 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Orden: cuadros 1 a 4 el personaje 1, 5 a 8 el 2, 9 a 12 el 3. Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+==================================================================
+C5. NIVEL 6 (Educación)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita). Son 3 personajes argentinos de 1949, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, leve movimiento de brazos o cabeza):
+
+1) ESTUDIANTE OBRERO: joven moreno con camisa celeste arremangada, pantalón azul, botas, libros bajo el brazo.
+2) PROFESOR UNIVERSITARIO: hombre mayor de pelo gris, saco beige, pantalón oscuro, anteojos, un libro en la mano.
+3) ESTUDIANTE (aliado, simpático): joven morocho con camisa crema, pantalón azul claro, libros bajo el brazo.
+
+FORMATO ESTRICTO: una sola fila horizontal de 12 cuadros iguales de 256 x 256 píxeles (imagen total 3072 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Orden: cuadros 1 a 4 el personaje 1, 5 a 8 el 2, 9 a 12 el 3. Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+==================================================================
+C6. NIVEL 7 (Constitución 1949)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita). Son 3 personajes argentinos de 1949, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, leve movimiento de brazos o cabeza):
+
+1) CONVENCIONAL CONSTITUYENTE: hombre de unos 50 años con traje gris oscuro, corbata, gorra o sombrero de fieltro en la mano.
+2) ABOGADA LABORALISTA: mujer morena con blusa blanca, falda violeta oscura, trenza, una carpeta de expedientes.
+3) CHACARERO (aliado, simpático): hombre moreno con sombrero de paja, camisa color crudo arremangada, pañuelo al cuello, pantalón marrón, botas.
+
+FORMATO ESTRICTO: una sola fila horizontal de 12 cuadros iguales de 256 x 256 píxeles (imagen total 3072 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Orden: cuadros 1 a 4 el personaje 1, 5 a 8 el 2, 9 a 12 el 3. Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+
+######################################################################
+#### D) FIGURANTES DE FONDO PARA CADA NIVEL (niveles 2 a 7; el 1 ya está hecho). 3 hojas por nivel, bucle de 6 cuadros
+######################################################################
+
+==================================================================
+D1. NIVEL 2 (Salario) - Obrero de frigorífico cargando una media res
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: obrero de frigorífico de 1945 con delantal blanco y gorra, caminando despacio y cargando una caja de madera en el hombro, ciclo de caminata de 6 cuadros.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D1. NIVEL 2 (Salario) - Delegado hablando arriba de un cajón
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: delegado sindical de 1945 parado sobre un cajón de madera, hablando con un brazo levantado y el otro con un papel, gesticulando; el cajón siempre en el mismo lugar.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D1. NIVEL 2 (Salario) - Obreras saliendo de la fábrica
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: dos obreras de 1945 con pañuelos y delantales, caminando juntas y charlando, ciclo de caminata de 6 cuadros.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D2. NIVEL 3 (Voto femenino) - Mujeres en la fila para votar
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: tres mujeres de 1947 con sombreros y carteras haciendo cola, esperando y avanzando un paso en el ciclo, con un sobre en la mano.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D2. NIVEL 3 (Voto femenino) - Mujer depositando el voto en la urna
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: mujer de 1947 con sombrero metiendo un sobre en una urna de madera, sonriendo, y volviendo a su posición inicial al final del ciclo.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D2. NIVEL 3 (Voto femenino) - Chicas con pañuelos celebrando
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: dos chicas de 1947 saltando de alegría con los brazos arriba, un cartel sin texto legible, en bucle.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D3. NIVEL 4 (Salud) - Enfermeras cruzando con una camilla
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: dos enfermeras de 1949 empujando una camilla vacía, caminando despacio, ciclo de caminata de 6 cuadros.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D3. NIVEL 4 (Salud) - Gente esperando turno
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: tres personas de 1949 sentadas en un banco largo de madera esperando, una se abanica con un papel, otra mira el reloj; bucle suave.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D3. NIVEL 4 (Salud) - Madre con un bebé y una enfermera
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: enfermera de 1949 con una vacuna levantada junto a una madre con un bebé en brazos, el bebé mueve la mano; bucle suave.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D4. NIVEL 5 (Fundación Eva Perón y ancianidad) - Chicos recibiendo juguetes
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: tres chicos de 1950 con delantales blancos recibiendo juguetes de una señora; saltan de alegría, bucle.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D4. NIVEL 5 (Fundación Eva Perón y ancianidad) - Señora con una máquina de coser
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: señora de 1950 con pañuelo cosiendo en una máquina de coser a pedal, moviendo los brazos y el pie; bucle.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D4. NIVEL 5 (Fundación Eva Perón y ancianidad) - Abuelos jugando a las cartas
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: dos abuelos de 1950 sentados en una mesita jugando a las cartas, uno tira una carta; bucle suave.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D5. NIVEL 6 (Educación) - Chicos de guardapolvo blanco entrando a la escuela
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: tres chicos de 1949 con guardapolvos blancos y moño, caminando con cartucheras y cuadernos, ciclo de caminata de 6 cuadros.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D5. NIVEL 6 (Educación) - Maestra con un pizarrón
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: maestra de 1949 con guardapolvo y rodete señalando un pizarrón sin texto legible con una regla; bucle suave.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D5. NIVEL 6 (Educación) - Estudiantes leyendo en un banco
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: dos estudiantes de 1949 leyendo libros sentados en un banco de plaza, pasando las hojas; bucle suave.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D6. NIVEL 7 (Constitución 1949) - Convencionales discutiendo
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: tres convencionales de 1949 con trajes oscuros conversando en círculo, gesticulando con las manos y papeles; bucle.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D6. NIVEL 7 (Constitución 1949) - Taquígrafo escribiendo
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: hombre de 1949 sentado en una mesita escribiendo rápido en un cuaderno de taquigrafía; la mano se mueve; bucle.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.
+
+==================================================================
+D6. NIVEL 7 (Constitución 1949) - Ujier con un papel
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de una escena de fondo de época: ujier de 1949 con traje y corbata caminando despacio con una carpeta de expedientes, ciclo de caminata de 6 cuadros.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 256 x 256 píxeles (imagen total 1536 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Mismo encuadre, mismo tamaño y misma altura de piso en los 6 cuadros; que se repita en BUCLE sin saltos (el cuadro 6 enlaza con el 1). Que no se corte ninguna parte. Sin marcos, sin números, sin firma.

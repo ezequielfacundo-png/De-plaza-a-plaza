@@ -84,7 +84,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 47 (plataformas apoyadas en el suelo)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 48 (enemigos m&aacute;s resistentes)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1125,14 +1125,14 @@ function drawCowSprite(e,sx,y,fl){
 function mkEnemy(t,x){
   if(stageIdx===0&&!phase2&&!miniOn&&t==='flyer')t='walker';
   if(((stageIdx===0&&phase2)||stageIdx===1||stageIdx===2||stageIdx===6)&&(t==='jumper'||t==='flyer'))t=(t==='jumper')?'walker':'shooter';
-  var e={t:t,x:x,y:GY,w:14,h:22,hp:1,vx:0,vy:0,cd:rint(40,100),ph:Math.random()*6.28,fl:0,tag:((stageIdx===0&&!phase2)?TAGS0B:TAGS[stageIdx])[t]};
-  if(t==='jumper'){e.w=18;e.h=18;e.hp=2;}
-  if(t==='flyer'){e.w=20;e.h=12;e.y0=rnd(95,175);e.y=e.y0;e.vx=-1.2*dif().sp;}
-  if(t==='shooter'){e.w=18;e.h=28;e.hp=3;}
+  var e={t:t,x:x,y:GY,w:14,h:22,hp:3,vx:0,vy:0,cd:rint(40,100),ph:Math.random()*6.28,fl:0,tag:((stageIdx===0&&!phase2)?TAGS0B:TAGS[stageIdx])[t]};
+  if(t==='jumper'){e.w=18;e.h=18;e.hp=4;}
+  if(t==='flyer'){e.hp=2;e.w=20;e.h=12;e.y0=rnd(95,175);e.y=e.y0;e.vx=-1.2*dif().sp;}
+  if(t==='shooter'){e.w=18;e.h=28;e.hp=5;}
   var sk=sprKind(t);if(sk&&foeOn(sk)){e.spr=sk;e.w=(sk==='dam')?20:16;e.h=(t==='shooter')?44:40;
     if(t==='flyer'){if(sk==='moth'){e.w=26;e.h=22;}else{e.ks=0.42;e.w=28;e.h=26;}}
   }
-  if((stageIdx===1||stageIdx===6)&&t==='walker'&&foeOn('gor')&&Math.random()<(stageIdx===6?0.2:0.3)){e.spr='gor';e.big=true;e.hp=4;e.w=32;e.h=58;e.tag=(stageIdx===6)?'Capataz del latifundio':'Rompehuelgas';}
+  if((stageIdx===1||stageIdx===6)&&t==='walker'&&foeOn('gor')&&Math.random()<(stageIdx===6?0.2:0.3)){e.spr='gor';e.big=true;e.hp=7;e.w=32;e.h=58;e.tag=(stageIdx===6)?'Capataz del latifundio':'Rompehuelgas';}
   e.hp=Math.max(1,Math.round(e.hp*dif().hp));
   return e;
 }
