@@ -2361,8 +2361,9 @@ function drawAllies(){
   for(var i=0;i<allies.length;i++){var a=allies[i],A=NPCS[a.i][a.k],sx=a.x-camX;
     if(sx<-60||sx>W+60)continue;
     var wave=a.done?Math.sin(frame/6)*2:0;
-    var sk2=SPRN[A.n];
-    if(sk2&&foeOn(sk2))drawFoeFrame(sk2,(a.done&&Math.floor(frame/20)%2)?7:0,sx,GY,P&&P.x<a.x?-1:1,false,undefined);
+    var sk2=SPRN[A.n],nk='npc'+a.i,nSp=!sk2&&IMGS2[nk]&&FOEM[nk]&&foeOn(nk);
+    if(nSp){drawFoeFrame(nk,4*a.k+(Math.floor((frame+a.k*7)/10)%4),sx,GY,P&&P.x<a.x?-1:1,false,undefined);sk2=nk;}
+    else if(sk2&&foeOn(sk2))drawFoeFrame(sk2,(a.done&&Math.floor(frame/20)%2)?7:0,sx,GY,P&&P.x<a.x?-1:1,false,undefined);
     else person(sx,GY,P&&P.x<a.x?-1:1,false,null,null,A.o);
     if(a.done&&!(sk2&&foeOn(sk2))){ctx.strokeStyle=A.o.skin;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx+6,y0(GY)-19);ctx.lineTo(sx+9+wave,GY-30);ctx.stroke();}
     ctx.font='bold 9px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;
