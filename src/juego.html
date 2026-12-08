@@ -86,7 +86,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 67 (carnero dibujado)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 68 (personajes especiales con m&aacute;s energ&iacute;a)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2797,8 +2797,9 @@ function drawEnemy(e){
   if(e.conv>0){ctx.globalAlpha=0.55+0.25*Math.sin(frame/5);}
   if(e.spr&&foeOn(e.spr))drawFoeSprite(e,sx);else ESPR[stageIdx][e.t](sx,e.y,col);
   if(e.conv>0){ctx.globalAlpha=1;ctx.strokeStyle='#6fb6e8';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx,e.y-e.h/2,e.w/2+6,e.h/2+6,0,0,6.3);ctx.stroke();ctx.fillStyle='#6fb6e8';ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('♥',sx,e.y-e.h-14);ctx.textAlign='left';}
-  ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;
-  ctx.fillText(e.conv>0?'¡Superado!':e.tag,sx,e.y-e.h-(e.t==='flyer'?12:6));ctx.textAlign='left';
+  if(e.sp&&e.max){var by2=e.y-e.h-20;rr(sx-26,by2,52,7,3,'#fff',INK);ctx.fillStyle='#e07b7b';ctx.fillRect(sx-25,by2+1,50*(Math.max(0,e.hp)/e.max),5);ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText(e.tag,sx,by2-4);ctx.textAlign='left';}
+  else{ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;
+  ctx.fillText(e.conv>0?'¡Superado!':e.tag,sx,e.y-e.h-(e.t==='flyer'?12:6));ctx.textAlign='left';}
 }
 function drawCarrier(e,sx){
   if(foeOn('ang')){
@@ -2903,32 +2904,32 @@ var MINI={
 var MINI0B={dx:5700,lab:'SINDICATO',kinds:['walker','shooter','walker','walker','shooter'],cap:true,ni:'La sede del sindicato',ti:'Una asamblea en pleno conflicto. Los rompehuelgas quieren entrar: defendé la sala hasta poder salir.',no:'¡Asamblea sostenida!',to:'Salís con la vida completa y disparo triple. En esos años los sindicatos ganaron peso y los convenios colectivos se extendieron.'};
 var miniCap=false,miniSp=false;
 var SPC={
- 1:{spr:'carn',ks:1.5,w:42,h:80,name:'El carnero',tag:'El carnero (rompehuelgas)',hp:13,
+ 1:{spr:'carn',ks:1.5,w:42,h:80,name:'El carnero',tag:'El carnero (rompehuelgas)',hp:42,
   d:['Soy un carnero: así llamaban en la jerga obrera a quien ocupa el puesto de un compañero que está en huelga. También se los llama rompehuelgas o esquiroles.',
      'Las patronales los contrataban para que la producción no parara y la huelga perdiera fuerza. Los gremios los consideraban una traición a la clase trabajadora.',
      'En los frigoríficos de Berisso, Ensenada y el Gran Buenos Aires los conflictos fueron muy duros en las décadas del 30 y el 40. El 17 de octubre de 1945 miles de obreros de los frigoríficos marcharon hacia Buenos Aires.'],
   q:['¿Qué es un "carnero" en la historia obrera?','Un trabajador que reemplaza a quienes están en huelga','Un delegado que organiza la huelga','Un inspector del frigorífico']},
- 2:{spr:'leg',name:'El legislador conservador',tag:'El legislador conservador',hp:12,
+ 2:{spr:'leg',name:'El legislador conservador',tag:'El legislador conservador',hp:40,
   d:['Represento a quienes postergaron durante décadas el voto de las mujeres. Hubo proyectos y reclamos de sufragistas como Julieta Lanteri y Alicia Moreau de Justo, pero nunca llegaban a ser ley.',
      'En 1932 un proyecto consiguió media sanción en Diputados y el Senado no lo trató. Recién con la ley 13.010, sancionada en 1947, las mujeres obtuvieron los mismos derechos políticos que los varones.',
      'Votaron por primera vez en elecciones nacionales el 11 de noviembre de 1951. Eva Perón impulsó el reclamo y la campaña para que se anotaran en el padrón.'],
   q:['¿Qué ley estableció en 1947 el voto femenino?','La ley 13.010','La ley Sáenz Peña','La ley de residencia']},
- 3:{spr:'cur',name:'El curandero',tag:'El curandero',hp:12,
+ 3:{spr:'cur',name:'El curandero',tag:'El curandero',hp:40,
   d:['Soy un curandero. Cuando no había hospitales cerca ni plata para pagar un médico, mucha gente buscaba remedios milagrosos y yo vivía de eso.',
      'Hasta 1946 la atención de la salud dependía de la caridad, de las mutuales o del bolsillo de cada uno. Las enfermedades como el paludismo y la tuberculosis eran muy comunes.',
      'Ramón Carrillo, al frente de la Secretaría de Salud (1946) y luego del Ministerio (1949), impulsó un plan de hospitales y campañas sanitarias. En esos años aumentó mucho la cantidad de camas disponibles.'],
   q:['¿Quién fue el ministro de Salud Pública del peronismo?','Ramón Carrillo','Bernardo Houssay','René Favaloro']},
- 4:{spr:'pro',name:'El rector del arancel',tag:'El rector del arancel',hp:12,
+ 4:{spr:'pro',name:'El rector del arancel',tag:'El rector del arancel',hp:40,
   d:['Soy el rector del arancel: represento a una universidad que cobraba para estudiar y estaba casi cerrada para los hijos de obreros.',
      'En 1948 se creó la Universidad Obrera Nacional, que formaba técnicos para hijos de trabajadores y hoy es la Universidad Tecnológica Nacional.',
      'En noviembre de 1949 un decreto suprimió los aranceles universitarios, y la universidad pasó a ser gratuita. Esa decisión es el antecedente de la gratuidad universitaria que existe hoy.'],
   q:['¿Qué se suprimió en 1949 en las universidades?','Los aranceles: se volvieron gratuitas','Los exámenes de ingreso','Las carreras de ingeniería']},
- 5:{spr:'dam',name:'La dama de beneficencia',tag:'La dama de beneficencia',hp:12,
+ 5:{spr:'dam',name:'La dama de beneficencia',tag:'La dama de beneficencia',hp:40,
   d:['Soy una dama de la Sociedad de Beneficencia, una institución de mujeres de la elite creada en 1823 que administraba hospitales, asilos y escuelas con una lógica de caridad.',
      'Por tradición, la presidencia de la Sociedad le correspondía a la esposa del presidente. En 1946 no se la dieron a Eva Perón y el gobierno terminó interviniendo la institución.',
      'En 1948 nació la Fundación de Ayuda Social María Eva Duarte de Perón, que después se llamó Fundación Eva Perón. Entregaba ayuda como un derecho y no como un favor.'],
   q:['Antes de la Fundación, la ayuda social estaba en manos de…','La Sociedad de Beneficencia, de damas de la elite','Los sindicatos','El Banco Central']},
- 6:{spr:'oli',name:'El convencional opositor',tag:'El convencional opositor',hp:12,
+ 6:{spr:'oli',name:'El convencional opositor',tag:'El convencional opositor',hp:40,
   d:['Soy un convencional de la oposición. En 1949 se reunió una Convención para reformar la Constitución, la primera reforma desde 1860.',
      'La reforma incorporó derechos del trabajador, de la ancianidad, de la educación y la función social de la propiedad. También permitió la reelección del presidente.',
      'La Unión Cívica Radical, principal oposición, se retiró de la Convención por desacuerdos con el procedimiento. Los críticos cuestionaron la reelección y los defensores destacaron los derechos sociales.'],
@@ -2938,7 +2939,7 @@ function spawnSpecial(){
   var sp=SPC[stageIdx];if(!sp)return;
   var e=mkEnemy('walker',W+14);
   if(sp.spr&&foeOn(sp.spr)){e.spr=sp.spr;e.ks=sp.ks||1.75;e.w=sp.w||36;e.h=sp.h||76;}else{e.w=32;e.h=60;}
-  e.big=true;e.hp=Math.round(sp.hp*dif().hp);e.tag=sp.tag;e.wave=true;enemies.push(e);
+  e.big=true;e.hp=Math.round(sp.hp*dif().hp);e.max=e.hp;e.sp=true;e.tag=sp.tag;e.wave=true;enemies.push(e);
   SPRN[sp.name]=sp.spr;
   if(opt.sg){prevState='play';state='talk';talkCur={c:{n:sp.name,d:sp.d,q:sp.q},line:0,t:0,qz:mkQuiz(sp.q),lines:null,full:false,ready:false,tr:0,face:1};}
   announce={w:{name:sp.name,txt:'Un personaje clave de esa época. Derribalo para salir.',col:'#8c7b6a'},t:240};sfx('alert');
