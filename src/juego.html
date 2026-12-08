@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 70 (golpe cuerpo a cuerpo y carteles de los documentos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 71 (menu corregido: siete etapas y personajes enteros)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1650,7 +1650,7 @@ function drawPreviews(){
   var cs=card.querySelectorAll('canvas.pv'),o=ctx;
   for(var i=0;i<cs.length;i++){
     var c2=cs[i].getContext('2d');c2.clearRect(0,0,72,90);
-    ctx=c2;c2.save();c2.scale(1.8,1.8);var pn=parseInt(cs[i].getAttribute('data-n'),10);if(charOn(pn))drawHero(20,46,1,false,1,0,{},pn);else person(20,46,1,false,1,0,PL[pn]);c2.restore();
+    ctx=c2;c2.save();c2.scale(1.4,1.4);var pn=parseInt(cs[i].getAttribute('data-n'),10);if(charOn(pn))drawHero(26,60,1,false,1,0,{},pn);else person(26,60,1,false,1,0,PL[pn]);c2.restore();
   }
   ctx=o;
 }
@@ -1691,13 +1691,13 @@ function showTitle(){
   state='title';stopMarcha();musicStop();
   var h='<span class="tag">Historia Argentina Reciente · 1945-1955</span><h2>De Plaza a Plaza</h2>'+
   '<p>Empieza con una Plaza de Mayo llena de trabajadores el 17 de octubre de 1945 y termina con otra Plaza de Mayo, bombardeada, el 16 de junio de 1955. En el medio, diez años que cambiaron la Argentina.</p>'+
-  '<p>En las cinco primeras etapas avanzás, saltás y disparás contra <b>obstáculos sociales</b> (no contra personas): despidos, salarios bajos, exclusión, enfermedad y barreras de clase. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
-  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal.<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X/Y o gatillos para disparar, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces) y rayo peronizador (un haz azul continuo: los obstáculos que toca dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
+  '<p>En las siete etapas avanzás, saltás y enfrentás <b>obstáculos sociales</b> y personajes de la época: despidos, salarios bajos, exclusión, enfermedad y barreras de clase. Podés disparar o pelear a golpes. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
+  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X/Y o gatillos para disparar, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces) y rayo peronizador (un haz azul continuo: los obstáculos que toca dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
   '<div style="margin-top:6px"><b>Elegí tu personaje</b></div>'+charHtml()+
   '<div class="note"><b>Instalarlo como app (gratis):</b> en Android con Chrome, tocá el menú ⋮ y «Instalar app» (o el botón «Instalar en el celu» si aparece). En iPhone, abrilo en Safari, tocá Compartir y «Agregar a inicio». Una vez instalado funciona sin internet.</div>'+
   '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
   '<div class="chips"><span style="font-size:12px;align-self:center">Ir directo a:</span>'+
-  '<button class="chip" data-act="stage:1">Etapa 2</button><button class="chip" data-act="stage:2">Etapa 3</button><button class="chip" data-act="stage:3">Etapa 4</button><button class="chip" data-act="stage:5">Etapa 5</button><button class="chip" data-act="stage:4">Etapa 6</button><button class="chip" data-act="final">16/6/1955</button></div>';
+  '<button class="chip" data-act="stage:1">Etapa 2</button><button class="chip" data-act="stage:2">Etapa 3</button><button class="chip" data-act="stage:3">Etapa 4</button><button class="chip" data-act="stage:5">Etapa 5</button><button class="chip" data-act="stage:4">Etapa 6</button><button class="chip" data-act="stage:6">Etapa 7</button><button class="chip" data-act="final">16/6/1955</button></div>';
   showOv(h);
 }
 function chip(act,label,on){return '<button class="chip'+(on?' sel':'')+'" data-act="'+act+'">'+label+'</button>';}
