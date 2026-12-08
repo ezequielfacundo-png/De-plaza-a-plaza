@@ -84,7 +84,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 54 (modo corrido sin preguntas: ?corrido=1)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 55 (nivel 6: sala constitucional, sin banderines, jefe Constituci&oacute;n 1853)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -309,7 +309,7 @@ var STAGES=[
    body:['En 1949 se creó el Ministerio de Salud Pública, con Ramón Carrillo al frente. Se ampliaron los hospitales en todo el país y se hicieron campañas sanitarias contra enfermedades como el paludismo y la tuberculosis.','La Fundación Eva Perón (1948) llevó ayuda social: hogares, policlínicos, escuelas y entrega de ropa, juguetes y alimentos.'],
    dato:'La Fundación se financiaba con aportes estatales, sindicales y donaciones, y fue muy debatida: para unos era justicia social, para otros asistencialismo con fuerte propaganda política.'}},
  {n:6,year:'1948-1955',name:'Educación y Constitución de 1949',sky:'#faf0cf',far:'#f2ead0',bld:'#e6dcb8',gnd:'#e9dbb6',foe:'#e0c27a',
-  len:7400,boss:'El muro de clase',bossHp:38,foes:['Aranceles','Sin estudio','Privilegio'],
+  len:7400,boss:'La Constitución de 1853',bossHp:38,foes:['Aranceles','Sin estudio','Privilegio'],
   mix:['walker','jumper','jumper','flyer','shooter','shooter'],
   card:{tag:'Conquista 6 de 7 · 1948-1955',title:'Universidad gratuita y derechos en la Constitución',
    body:['En 1949 se eliminaron los aranceles universitarios y en 1948 se creó la Universidad Obrera Nacional (hoy UTN). Entre 1947 y 1955 la matrícula universitaria pasó de unos 51.000 a unos 140.000 estudiantes.','La Constitución de 1949 incorporó derechos del trabajador, de la ancianidad y de la educación, y la función social de la propiedad.'],
@@ -1141,8 +1141,8 @@ function mkEnemy(t,x){
   e.hp=Math.max(1,Math.round(e.hp*dif().hp));
   return e;
 }
-var BSPR={0:'bpa',1:'bch',2:'bpo',3:'bmo',4:'bmu',6:'bpr'};
-var BDIM={bpa:{w:56,h:100,mx:30,my:60},bch:{w:86,h:74,mx:46,my:38},bpo:{w:60,h:96,mx:26,my:56},bmo:{w:62,h:62,mx:42,my:30},bmu:{w:68,h:104,mx:36,my:66},bpr:{w:62,h:96,mx:50,my:52}};
+var BSPR={0:'bpa',1:'bch',2:'bpo',3:'bmo',4:'bcn',6:'bpr'};
+var BDIM={bpa:{w:56,h:100,mx:30,my:60},bch:{w:86,h:74,mx:46,my:38},bpo:{w:60,h:96,mx:26,my:56},bmo:{w:62,h:62,mx:42,my:30},bmu:{w:68,h:104,mx:36,my:66},bcn:{w:64,h:100,mx:40,my:64},bpr:{w:62,h:96,mx:50,my:52}};
 function bossSprKey(){var k=BSPR[stageIdx];return (k&&foeOn(k))?k:null;}
 function spawnBoss(){
   bossOn=true;sfx('alert');
@@ -1351,6 +1351,7 @@ function updatePlay(){
         }else{
           var bxx=e.x,byy=e.y-50;if(e.bk){var bd=BDIM[e.bk];bxx=e.x+((P.x<e.x)?-1:1)*bd.mx;byy=e.y-bd.my;}
           ebullet(bxx,byy,P.x,P.y-14,bs,-0.28);ebullet(bxx,byy,P.x,P.y-14,bs,0);ebullet(bxx,byy,P.x,P.y-14,bs,0.28);
+          if(stageIdx===4){e.hd=(e.hd||0)+1;var nb=ebullets.length;ebullets[nb-3].f=(e.hd%2)?'us':'uk';ebullets[nb-2].f=(e.hd%2)?'uk':'us';ebullets[nb-1].f=(e.hd%2)?'us':'uk';}
           e.cd=90;
         }
       }
@@ -2083,7 +2084,7 @@ function drawLive(i){
     ctx.globalAlpha=1;
   }
   /* banderines que aparecen cuando el escenario se recupera */
-  if(rec>0.15&&(stageIdx===0||stageIdx===2||stageIdx===4||stageIdx===5)){
+  if(rec>0.15&&(stageIdx===0||stageIdx===2||stageIdx===5)){
     var bo=-((camX*0.45)%120);ctx.globalAlpha=Math.min(1,(rec-0.15)*1.6);
     ctx.strokeStyle='#8a7a68';ctx.lineWidth=1;ctx.beginPath();
     for(x=bo-120;x<W+120;x+=120){ctx.moveTo(x,GY-118);ctx.quadraticCurveTo(x+60,GY-100,x+120,GY-118);}
@@ -2507,12 +2508,11 @@ function drawBoss(e,sx,col){
     rr(sx-27,y-30,54,17,3,'#fff6d6',INK);sym('MÍO',sx,y-17,10);
     ctx.fillStyle='#e8c86a';for(i=0;i<5;i++){ctx.beginPath();ctx.arc(sx-30+i*15,y-8,3,0,6.3);ctx.fill();}
   }else{
-    rr(sx-32,y-84,64,84,3,col,INK);
-    ctx.strokeStyle='rgba(59,58,54,.3)';ctx.lineWidth=1;
-    for(i=0;i<84;i+=10){ctx.beginPath();ctx.moveTo(sx-32,y-84+i);ctx.lineTo(sx+32,y-84+i);ctx.stroke();for(var b=((i/10)%2?0:12);b<64;b+=24){ctx.beginPath();ctx.moveTo(sx-32+b,y-84+i);ctx.lineTo(sx-32+b,y-74+i);ctx.stroke();}}
-    for(i=0;i<3;i++){rr(sx-32+i*25,y-92,14,9,1,col,INK);}
-    rr(sx-23,y-58,46,24,3,'#fff6d6',INK);sym('ARANCEL',sx,y-44,9);sym('$',sx,y-36,9);
-    ctx.fillStyle=INK;ctx.fillRect(sx-20,y-72,14,5);ctx.fillRect(sx+6,y-72,14,5);ctx.fillStyle='#e07b7b';ctx.fillRect(sx-14,y-71,3,3);ctx.fillRect(sx+12,y-71,3,3);
+    rr(sx-30,y-92,60,92,4,'#2d4a7a',INK);rr(sx-26,y-88,52,84,2,'#f1e6c8',INK);
+    ctx.fillStyle='#8a6a2a';ctx.fillRect(sx-22,y-80,44,2);ctx.fillRect(sx-22,y-30,44,2);
+    sym('CONSTITUCIÓN',sx,y-66,7);sym('1853',sx,y-52,12);sym('LIBERAL',sx,y-38,7);
+    rr(sx-16,y-112,32,20,3,'#1b1f3a',INK);ctx.fillStyle='#8a6a2a';ctx.fillRect(sx-16,y-98,32,3);
+    ctx.fillStyle=INK;ctx.fillRect(sx-18,y-78,10,4);ctx.fillRect(sx+8,y-78,10,4);
   }
 }
 ESPR[6]=ESPR[1];
@@ -2603,7 +2603,13 @@ function drawShots(){
     ctx.restore();
   }
   ctx.fillStyle='#d98c8c';
-  for(i=0;i<ebullets.length;i++){var q=ebullets[i];ctx.beginPath();ctx.arc(q.x-camX,q.y,3.5,0,6.3);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.stroke();}
+  for(i=0;i<ebullets.length;i++){var q=ebullets[i];
+    if(q.f){var fx=q.x-camX,fy=q.y;ctx.save();ctx.translate(fx,fy);ctx.rotate(Math.sin(frame/4+i)*0.15);
+      ctx.fillStyle=INK;ctx.fillRect(-9,-8,1.6,17);
+      if(q.f==='us'){for(k=0;k<7;k++){ctx.fillStyle=(k%2)?'#ffffff':'#c8333b';ctx.fillRect(-7,-8+k*1.6,16,1.6);}ctx.fillStyle='#2d3f8f';ctx.fillRect(-7,-8,7,6.4);}
+      else{ctx.fillStyle='#2d3f8f';ctx.fillRect(-7,-8,16,11);ctx.strokeStyle='#ffffff';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(-7,-8);ctx.lineTo(9,3);ctx.moveTo(9,-8);ctx.lineTo(-7,3);ctx.stroke();ctx.strokeStyle='#c8333b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-7,-8);ctx.lineTo(9,3);ctx.moveTo(9,-8);ctx.lineTo(-7,3);ctx.stroke();ctx.fillStyle='#ffffff';ctx.fillRect(-7,-4.2,16,3.4);ctx.fillRect(-1.7,-8,3.4,11);ctx.fillStyle='#c8333b';ctx.fillRect(-7,-3,16,1.2);ctx.fillRect(-0.6,-8,1.2,11);}
+      ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.strokeRect(-7,-8,16,11);ctx.restore();ctx.fillStyle='#d98c8c';continue;}
+    ctx.fillStyle='#d98c8c';ctx.beginPath();ctx.arc(q.x-camX,q.y,3.5,0,6.3);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.stroke();}
   for(i=0;i<pickups.length;i++){var k=pickups[i],px=k.x-camX;
     if(k.life<120&&Math.floor(frame/5)%2===0)continue;
     if(k.k==='heal'){ctx.fillStyle='#e8c08a';ctx.beginPath();ctx.ellipse(px,k.y,9,6,0,0,6.3);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=INK;ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('PAN',px,k.y+3);ctx.textAlign='left';}
@@ -2644,6 +2650,7 @@ var MINI={
  0:{dx:2050,flag:true,lab:'CUARTO OSCURO',kinds:['walker','walker','jumper','shooter'],ni:'Cuarto oscuro',ti:'Entraste a una mesa de votación trucada. Vencé a los punteros y a las urnas amañadas para poder salir.',no:'¡Votos recuperados!',to:'Salís con la vida completa y disparo triple. Sin fraude, cada voto vale lo mismo.'},
  1:{dx:2500,lab:'GALPÓN',kinds:['shooter'],ni:'Campo sin derechos',ti:'Un galpón donde el peón trabaja sin descanso ni paga justa. Vencé a los patrones para salir.',no:'¡Derechos conquistados!',to:'Salís con la vida completa y disparo triple. El Estatuto del Peón fijó salario mínimo y descanso.'},
  2:{dx:2300,lab:'CUARTO DE VOTO',kinds:['walker','shooter','walker','shooter'],ni:'El cuarto de votación',ti:'Hasta 1947 las mujeres no podían votar. Abrite paso hasta la urna.',no:'¡Voto conquistado!',to:'Salís con la vida completa y disparo triple. La ley 13.010 (1947) les dio derechos políticos a las mujeres.'},
+ 4:{dx:3300,lab:'CONVENCIÓN',kinds:['walker','shooter','walker','shooter'],ni:'La Convención Constituyente',ti:'Estás en la sala donde se reformó la Constitución en 1949. Abrite paso entre los privilegios para llegar a la mesa de la Convención.',no:'¡Derechos en la Constitución!',to:'Salís con la vida completa y disparo triple. La reforma de 1949 sumó derechos del trabajador, de la ancianidad y de la educación.'},
  5:{dx:3000,lab:'HOGAR',kinds:['walker','shooter'],ni:'El Hogar de ancianos',ti:'Antes la ayuda era caridad de la Sociedad de Beneficencia. Pasá entre las damas para abrir el Hogar.',no:'¡Hogar abierto!',to:'Salís con la vida completa y disparo triple. Los hogares de la Fundación ofrecían cama, comida y compañía.'}
 };
 function hasDoor(){return !!MINI[stageIdx]&&(stageIdx!==0||!phase2);}
@@ -2712,6 +2719,19 @@ function drawMiniBG(){
     rr(W/2-24,GY-52,48,52,3,'#8a6f9a',INK);rr(W/2-12,GY-62,24,12,2,'#fff6d6',INK);ctx.fillStyle=INK;ctx.fillRect(W/2-6,GY-58,12,2);
     rr(W/2-90,GY-124,180,16,3,'#fff6d6',INK);ctx.fillStyle=INK;ctx.font='bold 9px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('LEY 13.010 · VOTO FEMENINO',W/2,GY-113);ctx.textAlign='left';
     var vg3=ctx.createRadialGradient(W/2,GY*0.5,GY*0.4,W/2,GY*0.5,W*0.7);vg3.addColorStop(0,'rgba(0,0,0,0)');vg3.addColorStop(1,'rgba(0,0,0,.28)');ctx.fillStyle=vg3;ctx.fillRect(0,0,W,H);
+    return;
+  }
+  if(stageIdx===4){
+    ctx.fillStyle='#e9dcc0';ctx.fillRect(0,0,W,GY);
+    ctx.fillStyle='#d3c19a';for(x=0;x<W;x+=48)ctx.fillRect(x,0,3,GY-30);
+    ctx.fillStyle='#b99a64';ctx.fillRect(0,GY-30,W,30);
+    ctx.fillStyle='#7a5a3a';ctx.fillRect(0,GY,W,H-GY);ctx.fillStyle='rgba(0,0,0,.16)';for(i=0;i<8;i++)ctx.fillRect(0,GY+8+i*8,W,1);
+    for(i=0;i<3;i++){var bx4=W*(0.18+i*0.32);rr(bx4-22,GY-132,44,100,18,'#f6efdc',INK);ctx.fillStyle='rgba(0,0,0,.08)';ctx.fillRect(bx4-2,GY-120,4,88);}
+    for(i=0;i<5;i++){var fx4=W*(0.1+i*0.2);rr(fx4-26,GY-44,52,44,3,'#8a5a34',INK);ctx.fillStyle='#6b4326';ctx.fillRect(fx4-22,GY-40,44,3);}
+    rr(W/2-26,GY-62,52,62,3,'#7a5a3a',INK);rr(W/2-16,GY-72,32,12,2,'#fff6d6',INK);
+    ctx.fillStyle='#74acdf';ctx.fillRect(W/2-90,GY-142,180,18);ctx.fillStyle='#fff';ctx.fillRect(W/2-90,GY-137,180,8);
+    rr(W/2-100,GY-170,200,16,3,'#fff6d6',INK);ctx.fillStyle=INK;ctx.font='bold 9px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('CONVENCIÓN CONSTITUYENTE · 1949',W/2,GY-159);ctx.textAlign='left';
+    var vg5=ctx.createRadialGradient(W/2,GY*0.5,GY*0.4,W/2,GY*0.5,W*0.7);vg5.addColorStop(0,'rgba(0,0,0,0)');vg5.addColorStop(1,'rgba(0,0,0,.3)');ctx.fillStyle=vg5;ctx.fillRect(0,0,W,H);
     return;
   }
   if(stageIdx===5){
