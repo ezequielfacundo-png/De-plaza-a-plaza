@@ -15,3 +15,11 @@ Si el juego se publica en GitHub Pages, carga audio/marcha.mp3 automáticamente.
 Si se abre el index.html directo desde el celular o la compu (file://), el navegador no deja leer
 esa carpeta: en ese caso usá la versión de dist/ (con el audio embebido) o cargá el audio desde
 Opciones > "Música al vencer a un jefe".
+
+
+MUSICA DE FONDO POR NIVEL
+=========================
+nivel1.mp3 ... nivel6.mp3 -> suenan en bucle y bajito mientras se juega cada nivel (en el orden en que se juegan).
+Para cambiar una: ffmpeg -y -i cancion.mp3 -ac 1 -ar 32000 -af "loudnorm=I=-26:TP=-3" -b:a 56k audio/nivelN.mp3
+El volumen se regula en Opciones (Volumen de la música / de los efectos). Si falta un archivo, suena la musiquita de siempre.
+Solo funciona publicado (GitHub Pages) o con servidor; abierto como file:// el navegador no deja leer la carpeta.
