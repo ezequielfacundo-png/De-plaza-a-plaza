@@ -100,7 +100,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 62 (men&uacute; compacto en celu)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 63 (controles 100/70/50%)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1217,7 +1217,7 @@ function fireP(){
     }
     else bullets.push({k:'base',x:ox,y:oy,vx:c*7.5,vy:sn*7.5,life:70,dmg:1,sz:4,pierce:0});
   }
-  P.cd=(w==='base')?(P.spread>0?6:5):(w==='aguinaldo'?7:(w==='vacaciones'?11:(w==='jubilatorio'?12:7)));
+  P.cd=(w==='base')?(P.spread>0?5:4):(w==='aguinaldo'?7:(w==='vacaciones'?11:(w==='jubilatorio'?12:7)));
   sfx(w==='base'?'shoot':'shoot2');
 }
 function hurtP(){
@@ -1688,7 +1688,7 @@ function optionsHtml(){
   h+='<div class="opt"><b>Controles en pantalla</b><div class="chips">'+chip('ctl:show','Mostrar',opt.ctl==='show')+chip('ctl:hide','Ocultar',opt.ctl==='hide')+'</div>'+
      '<small>Si los ocultás, jugás con teclado. Transparentes se siguen pudiendo tocar.</small>'+
      '<div style="margin-top:8px">Transparencia: <span id="oOpv">'+opt.op+'</span>%<input type="range" id="oOp" min="15" max="100" step="5" value="'+opt.op+'"></div>'+
-     '<div style="margin-top:6px">Tamaño: <span id="oSzv">'+opt.sz+'</span>%<input type="range" id="oSz" min="70" max="140" step="5" value="'+opt.sz+'"></div>'+
+     '<div style="margin-top:6px">Tamaño de los controles:<div class="chips">'+chip('sz:100','Normal',opt.sz===100)+chip('sz:70','Pequeño (70%)',opt.sz===70)+chip('sz:50','Mini (50%)',opt.sz===50)+'</div></div>'+
      '<div class="prev"><div class="stick"><span class="ar u">&#9650;</span><span class="ar d">&#9660;</span><span class="ar l">&#9664;</span><span class="ar r">&#9654;</span><div class="knob"></div></div><button class="btn jump" type="button">SALTAR</button><button class="btn fire" type="button">FUEGO</button></div>'+
      '<small>Así se ven los controles: palanca a la izquierda (arriba apunta, abajo agacha).</small></div>';
   h+='<button class="go" data-act="optback">Volver</button>';
@@ -1750,6 +1750,7 @@ ov.addEventListener('click',function(e){
   else if(a==='optback')closeOptions();
   else if(a==='marchatest'){ensureAudio();if(marchaTest){stopMarcha();}else{playMarcha();marchaTest=true;}}
   else if(a==='marchadel'){marchaBuf=null;marchaName='';idbDel('marcha');stopMarcha();refreshMarchaStatus();}
+  else if(a.indexOf('sz:')===0){opt.sz=parseInt(a.split(':')[1],10);applyOpt();saveOpt();refreshOptions();}
   else if(a.indexOf('diff:')===0){opt.diff=a.split(':')[1];saveOpt();refreshOptions();}
   else if(a.indexOf('ctl:')===0){opt.ctl=a.split(':')[1];applyOpt();saveOpt();refreshOptions();}
   else if(a.indexOf('stage:')===0)startStage(parseInt(a.split(':')[1],10));
@@ -2181,12 +2182,12 @@ function drawL1(){
 function drawRain(){
   if(stageIdx!==0||miniOn||!st)return;
   var rin=phase2?Math.max(0,1-(camX-phaseX)/1500):1;if(rin<=0.02)return;
-  var n=Math.round(120*rin),k,x,y,t;
+  var n=Math.round(70*rin),k,x,y,t;
   ctx.strokeStyle='rgba(206,220,242,'+(0.5*rin)+')';ctx.lineWidth=1;ctx.beginPath();
   for(k=0;k<n;k++){x=((k*97+frame*1.6)%(W+40))-20;y=(k*53+frame*(8+k%4))%(GY+16);ctx.moveTo(x,y);ctx.lineTo(x-2.6,y+8);}
   ctx.stroke();
   ctx.strokeStyle='rgba(220,230,246,'+(0.3*rin)+')';
-  for(k=0;k<n/3;k++){t=(frame+k*7)%14;if(t>5)continue;x=(k*131+17)%W;ctx.globalAlpha=(1-t/5)*rin;ctx.beginPath();ctx.ellipse(x,GY+3+(k%7)*3,t*0.9,t*0.32,0,0,6.3);ctx.stroke();}
+  for(k=0;k<n/5;k++){t=(frame+k*7)%14;if(t>5)continue;x=(k*131+17)%W;ctx.globalAlpha=(1-t/5)*rin;ctx.beginPath();ctx.ellipse(x,GY+3+(k%7)*3,t*0.9,t*0.32,0,0,6.3);ctx.stroke();}
   ctx.globalAlpha=1;
 }
 function drawBgTraffic(){
