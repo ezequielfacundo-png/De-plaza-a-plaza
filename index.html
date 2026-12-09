@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 72 (arma/golpe tambien con el joystick)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 73 (nivel 2 con vida, obstaculos y documentos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1196,7 +1196,7 @@ function meleeP(){
       if(e.hp<=0)killE(e);else sfx(e.t==='boss'?'bosshit':'hit');
     }}
   for(i=ebullets.length-1;i>=0;i--){if(hit(bx,{x:ebullets[i].x-3,y:ebullets[i].y-3,w:6,h:6})){expl.push({x:ebullets[i].x,y:ebullets[i].y,r:1,mr:8,c:'#fff3c4'});ebullets.splice(i,1);n++;}}
-  if(stageIdx===0&&!miniOn&&L1.fen)for(i=0;i<L1.fen.length;i++){var fe=L1.fen[i];if(fe.alive&&hit(bx,{x:fe.x-fe.w/2,y:GY-fe.h,w:fe.w,h:fe.h})){fe.hp-=3;fe.t=6;n++;sfx('hit');if(fe.hp<=0)breakFence(fe);}}
+  if(stageIdx<2&&!miniOn&&L1.fen)for(i=0;i<L1.fen.length;i++){var fe=L1.fen[i];if(fe.alive&&hit(bx,{x:fe.x-fe.w/2,y:GY-fe.h,w:fe.w,h:fe.h})){fe.hp-=3;fe.t=6;n++;sfx('hit');if(fe.hp<=0)breakFence(fe);}}
   if(!n)sfx('shoot');
 }
 function drawMelee(x,y){
@@ -1285,11 +1285,11 @@ function moveP(minX,maxX){
   P.duck=!!(P.onGround&&inp('down')&&!inp('jump')&&!inp('up'));
   if(P.duck){if(l)P.face=-1;if(r)P.face=1;l=r=false;}
   P.vx=0;P.moving=false;
-  var spd=(stageIdx===0&&!phase2&&!miniOn&&P.onGround&&inPud(P.x))?1.4:2.3;
+  var spd=(((stageIdx===0&&!phase2)||stageIdx===1)&&!miniOn&&P.onGround&&inPud(P.x))?1.4:2.3;
   if(l){P.vx=-spd;P.face=-1;P.moving=true;}
   if(r){P.vx=spd;P.face=1;P.moving=true;}
   P.x+=P.vx;
-  if(stageIdx===0&&!miniOn)fenceBlock();
+  if(stageIdx<2&&!miniOn)fenceBlock();
   if(P.x<minX)P.x=minX;if(P.x>maxX)P.x=maxX;
   var jmp=inp('jump');
   if(jmp&&!P.jh&&P.onGround){P.vy=-9.4;P.onGround=false;sfx('jump');}
@@ -1300,7 +1300,7 @@ function moveP(minX,maxX){
       if(P.x>p.x-4&&P.x<p.x+p.w+4&&prev<=p.y&&P.y>=p.y){P.y=p.y;P.vy=0;P.onGround=true;}
     }
   }
-  if(P.vy>=0&&stageIdx===0&&!miniOn)for(var fi2=0;fi2<L1.fen.length;fi2++){var ff=L1.fen[fi2];if(ff.alive&&P.x>ff.x-ff.w/2-4&&P.x<ff.x+ff.w/2+4&&prev<=GY-ff.h&&P.y>=GY-ff.h){P.y=GY-ff.h;P.vy=0;P.onGround=true;}}
+  if(P.vy>=0&&stageIdx<2&&!miniOn)for(var fi2=0;fi2<L1.fen.length;fi2++){var ff=L1.fen[fi2];if(ff.alive&&P.x>ff.x-ff.w/2-4&&P.x<ff.x+ff.w/2+4&&prev<=GY-ff.h&&P.y>=GY-ff.h){P.y=GY-ff.h;P.vy=0;P.onGround=true;}}
   if(P.y>=GY){P.y=GY;P.vy=0;P.onGround=true;}
   if(P.cd>0)P.cd--;
   if(P.shootT>0)P.shootT--;
@@ -1360,7 +1360,7 @@ function updatePlay(){
         if(b.pierce>0){b.pierce--;}else{gone=true;break;}
       }
     }
-    if(!gone&&stageIdx===0&&!miniOn){for(j=0;j<L1.fen.length;j++){var fe=L1.fen[j];if(fe.alive&&hit(bb,{x:fe.x-fe.w/2,y:GY-fe.h,w:fe.w,h:fe.h})){fe.hp-=(b.dmg||1);fe.t=6;sfx('hit');if(fe.hp<=0)breakFence(fe);if(b.pierce>0){b.pierce--;}else gone=true;break;}}}
+    if(!gone&&stageIdx<2&&!miniOn){for(j=0;j<L1.fen.length;j++){var fe=L1.fen[j];if(fe.alive&&hit(bb,{x:fe.x-fe.w/2,y:GY-fe.h,w:fe.w,h:fe.h})){fe.hp-=(b.dmg||1);fe.t=6;sfx('hit');if(fe.hp<=0)breakFence(fe);if(b.pierce>0){b.pierce--;}else gone=true;break;}}}
     if(gone)bullets.splice(i,1);
   }
   /* rayos */
@@ -2102,6 +2102,7 @@ function darkGrade(k){
 /* figurantes de fondo (nivel 1): gente que hace cosas detras del recorrido */
 var FIGK=['fdes','ftac','fcan'];
 function drawFigurantes(){
+  if(stageIdx===1&&st){drawFig2();return;}
   if(stageIdx!==0||phase2||!st)return;
   var n=Math.floor((st.len-1400)/330),i,x,k,sx,fi,u,face,wx,t;
   for(i=0;i<=n;i++){
@@ -2129,18 +2130,37 @@ var DOCH=[
  ['Con la industrialización de los años 30 llegaron a Buenos Aires miles de migrantes del interior. Vivían en conventillos y piezas alquiladas, con baños compartidos y alquileres altos.','Para los sectores acomodados eran los «cabecitas negras». Serían el corazón de la multitud del 17 de octubre.'],
  ['El 9 de octubre de 1945 Perón fue obligado a renunciar y el 13 lo detuvieron y lo llevaron a la isla Martín García. La tensión política crecía en todo el país.','El 17 de octubre columnas de trabajadores llegaron a Plaza de Mayo y pidieron su liberación. De ese día sale el nombre del juego: De Plaza a Plaza.']
 ];
+var DOCN2=['Decreto del aguinaldo (1945)','Estatuto del peón (1944)','Convenio colectivo de trabajo','Libreta de jubilación','Derechos de la ancianidad (1948)'];
+var DOCH2=[
+ ['En diciembre de 1945 un decreto estableció el aguinaldo, un sueldo extra al año para los trabajadores del comercio y la industria. Antes dependía de la voluntad del patrón.','El reclamo dejó de ser un favor y pasó a ser un derecho que el Estado hace cumplir.'],
+ ['El Estatuto del Peón, de 1944, fijó salarios mínimos, descanso, alojamiento y atención médica para quienes trabajaban en el campo, muchos sin ningún derecho hasta entonces.','Llevó a las estancias lo que antes solo se discutía en las fábricas. Los patrones rurales lo resistieron.'],
+ ['Un convenio colectivo es un acuerdo entre el sindicato y los patrones que fija salarios y condiciones para todo un gremio. Desde 1946 se firmaron muchísimos.','Con el sindicato reconocido, los trabajadores negociaban con respaldo del Estado y no solo con la fuerza de la huelga.'],
+ ['Antes de 1944 la jubilación alcanzaba a pocos. Las cajas de previsión por actividad la extendieron a trabajadores de la industria, el comercio y otros sectores.','Para muchas familias significó no depender solo de los hijos o de la caridad en la vejez.'],
+ ['En 1948 Eva Perón impulsó la Declaración de los Derechos de la Ancianidad: asistencia, vivienda, alimentación, trabajo y respeto para los mayores.','Más tarde esos derechos se incluyeron en la Constitución de 1949. La Fundación abrió hogares de ancianos en varias provincias.']
+];
+function docN(i){return stageIdx===1?DOCN2[i]:DOCN[i];}
+function docH(i){return stageIdx===1?DOCH2[i]:DOCH[i];}
 function awayL1(x,r0){
   var k=0,i,bad=true;
   while(bad&&k<8){bad=false;
     for(i=0;i<st.info.length;i++)if(Math.abs(x-signX(i))<r0)bad=true;
-    if(Math.abs(x-MINI[0].dx)<r0||Math.abs(x-MINI0B.dx)<r0)bad=true;
+    if(stageIdx===0){if(Math.abs(x-MINI[0].dx)<r0||Math.abs(x-MINI0B.dx)<r0)bad=true;}else if(MINI[stageIdx]&&Math.abs(x-MINI[stageIdx].dx)<r0)bad=true;
     if(bad){x+=r0*0.9;k++;}
   }
   return Math.round(x);
 }
 function initL1(){
   L1={pud:[],fen:[],doc:[],pig:[],n:0};toastT=0;
-  if(stageIdx!==0||!st||!st.info)return;
+  if(stageIdx>1||!st||!st.info)return;
+  if(stageIdx===1){
+    var n2=st.len,i2,f2;
+    [0.17,0.4,0.55,0.68].forEach(function(q){L1.pud.push({x:Math.round(n2*q),w:74});});
+    [0.12,0.22,0.35,0.5,0.6,0.72].forEach(function(q){L1.fen.push({x:awayL1(n2*q,150),w:36,h:34,hp:4,alive:true,t:0});});
+    var dq=[[0.1,0],[0.27,1],[0.44,0],[0.62,0],[0.79,1]];
+    for(i2=0;i2<5;i2++)L1.doc.push({x:awayL1(n2*dq[i2][0],110),y:dq[i2][1]?GY-72:GY-22,i:i2,got:false});
+    for(f2=900,i2=0;f2<n2-1300;f2+=470,i2++)L1.pig.push({x:f2+((i2*37)%80),y:GY-3,fly:false,vx:0,vy:0,ph:i2*1.7,dir:(i2%2)?1:-1,t:0});
+    return;
+  }
   var P1=signX(3),len=st.len,R=len-P1,i,f;
   MINI0B.dx=P1+Math.round(R*0.38);
   [0.14,0.33,0.55,0.78].forEach(function(q){L1.pud.push({x:Math.round(P1*q),w:74});});
@@ -2160,11 +2180,11 @@ function breakFence(f){
 }
 function updateL1(){
   if(toastT>0)toastT--;
-  if(stageIdx!==0||miniOn||!L1.doc)return;
+  if(stageIdx>1||miniOn||!L1.doc)return;
   var i,d,g,f;
   for(i=0;i<L1.doc.length;i++){d=L1.doc[i];if(d.got)continue;
-    if(hit({x:d.x-10,y:d.y-12,w:20,h:24},pbox())){d.got=true;L1.n++;sfx('pick');toastTx='Documento '+L1.n+'/5 · '+DOCN[d.i];toastT=200;
-      if(opt.sg){prevState='play';state='talk';talkCur={c:{n:DOCN[d.i],d:DOCH[d.i],q:null,doc:true},line:0,t:0,qz:null,lines:null,full:false,ready:false,tr:0,face:1};}
+    if(hit({x:d.x-10,y:d.y-12,w:20,h:24},pbox())){d.got=true;L1.n++;sfx('pick');toastTx='Documento '+L1.n+'/5 · '+docN(d.i);toastT=200;
+      if(opt.sg){prevState='play';state='talk';talkCur={c:{n:docN(d.i),d:docH(d.i),q:null,doc:true},line:0,t:0,qz:null,lines:null,full:false,ready:false,tr:0,face:1};}
       if(L1.n===5){P.hp=Math.min(5,P.hp+2);toastTx='¡Reuniste los 5 documentos! +2 de vida';toastT=240;}}
   }
   for(i=0;i<L1.pig.length;i++){g=L1.pig[i];
@@ -2173,7 +2193,53 @@ function updateL1(){
   }
   for(i=0;i<L1.fen.length;i++){f=L1.fen[i];if(f.t>0)f.t--;}
 }
+function drawCrates(sx,f){
+  var h=f.h,hw=f.w/2,hl=18;
+  ctx.fillStyle='rgba(10,12,28,.3)';ctx.beginPath();ctx.ellipse(sx,GY+1,hw+4,2.4,0,0,6.3);ctx.fill();
+  ctx.lineWidth=1.3;ctx.strokeStyle=INK;
+  ctx.fillStyle='#b98a52';ctx.fillRect(sx-hw,GY-hl,f.w,hl);ctx.strokeRect(sx-hw+.5,GY-hl+.5,f.w-1,hl-1);
+  ctx.fillStyle='#c79a5e';ctx.fillRect(sx-hw+4,GY-h,f.w-8,h-hl);ctx.strokeRect(sx-hw+4.5,GY-h+.5,f.w-9,h-hl-1);
+  ctx.strokeStyle='rgba(60,40,20,.7)';ctx.lineWidth=1;ctx.beginPath();
+  ctx.moveTo(sx-hw,GY-hl*0.5);ctx.lineTo(sx+hw,GY-hl*0.5);ctx.moveTo(sx-hw+4,GY-h+(h-hl)*0.5);ctx.lineTo(sx+hw-4,GY-h+(h-hl)*0.5);
+  ctx.moveTo(sx-hw+3,GY-2);ctx.lineTo(sx+hw-3,GY-hl+2);ctx.moveTo(sx+hw-3,GY-2);ctx.lineTo(sx-hw+3,GY-hl+2);ctx.stroke();
+  ctx.fillStyle='#a3212b';ctx.fillRect(sx-5,GY-h+(h-hl)*0.5-3,10,6);ctx.fillStyle='#f6f0dc';ctx.fillRect(sx-3,GY-h+(h-hl)*0.5-1,6,1.4);
+  if(f.t>0){ctx.globalAlpha=0.5;ctx.fillStyle='#fff';ctx.fillRect(sx-hw,GY-h,f.w,h);ctx.globalAlpha=1;}
+}
+function drawOil(sx,pd,i){
+  ctx.fillStyle='rgba(28,24,34,.88)';ctx.beginPath();ctx.ellipse(sx,GY+5,pd.w/2,6.2,0,0,6.3);ctx.fill();
+  ctx.fillStyle='rgba(130,86,170,.34)';ctx.beginPath();ctx.ellipse(sx-pd.w*0.1,GY+4,pd.w*0.3,2.6,0,0,6.3);ctx.fill();
+  ctx.fillStyle='rgba(60,170,150,.3)';ctx.beginPath();ctx.ellipse(sx+pd.w*0.14,GY+5.4,pd.w*0.2,1.9,0,0,6.3);ctx.fill();
+  ctx.fillStyle='rgba(235,200,120,.22)';ctx.beginPath();ctx.ellipse(sx-pd.w*0.22,GY+3,pd.w*0.1,1.1,0,0,6.3);ctx.fill();
+}
+var HL2=['¡Extra! Se firman convenios','Llega el aguinaldo','Más jubilados cobran'],FIG2=['npc1','fcan','npc5','npc2','npc6','npc1','npc4','fcan'];
+function drawFig2(){
+  var n=Math.floor((st.len-1400)/300),i,x,k,sx,fi,u,face,wx,sp,rg,old;
+  for(i=0;i<=n;i++){
+    k=FIG2[i%FIG2.length];if(!foeOn(k))continue;
+    x=560+i*300+((i*61)%80);face=(i%2)?1:-1;wx=x;old=(k==='npc5');
+    if(k==='fcan'){fi=Math.floor((frame+i*9)/9)%6;}
+    else{sp=old?0.14:0.26;rg=old?160:300;u=((frame*sp+i*97)%(rg*2));if(u<rg){wx=x+u;face=1;}else{wx=x+rg*2-u;face=-1;}fi=Math.floor((frame*(old?0.6:1)+i*5)/7)%6;}
+    sx=wx-camX;if(sx<-90||sx>W+90)continue;
+    ctx.fillStyle='rgba(10,12,28,.30)';ctx.beginPath();ctx.ellipse(sx,GY-3,11,2.4,0,0,6.3);ctx.fill();
+    drawFoeFrame(k,fi,sx,GY-4,face,false,0.93,1.25);
+    if(k==='fcan'&&sx>30&&sx<W-30&&((frame+i*97)%520)<170){
+      var ht=HL2[(Math.floor((frame+i*97)/520)+i)%3];
+      ctx.font='bold 9px DM Sans, sans-serif';var hw2=ctx.measureText(ht).width+14;rr(sx-hw2/2,GY-96,hw2,16,6,'#fffaf0',INK);
+      ctx.fillStyle=INK;ctx.textAlign='center';ctx.fillText(ht,sx,GY-84.5);ctx.textAlign='left';}
+  }
+}
+function drawLife2(){
+  var k,j,x,y,fl,m=W+500;
+  ctx.strokeStyle='rgba(40,44,62,.78)';ctx.lineWidth=1.3;
+  for(k=0;k<3;k++){
+    var bx=(((k*520+700-frame*(0.7+k*0.15)-camX*0.12)%m)+m)%m-250,by=64+k*24+Math.sin(frame/50+k)*5;
+    if(bx<-80||bx>W+40)continue;
+    for(j=0;j<5;j++){x=bx+j*14+(j%2)*6;y=by+Math.abs(j-2)*5;fl=Math.sin(frame/4+j*1.3+k)*3;
+      ctx.beginPath();ctx.moveTo(x-5,y-fl);ctx.quadraticCurveTo(x-2,y-2,x,y);ctx.quadraticCurveTo(x+2,y-2,x+5,y-fl);ctx.stroke();}
+  }
+}
 function drawFence(sx,f){
+  if(stageIdx===1){drawCrates(sx,f);return;}
   var h=f.h,hw=f.w/2;
   ctx.fillStyle='rgba(10,12,28,.3)';ctx.beginPath();ctx.ellipse(sx,GY+1,hw+4,2.4,0,0,6.3);ctx.fill();
   ctx.fillStyle='#6b4a2b';ctx.strokeStyle=INK;ctx.lineWidth=1.2;
@@ -2211,9 +2277,10 @@ function drawDocItem(sx,d){
   if(Math.floor(frame/18+d.i)%3===0){ctx.fillStyle='#fff';ctx.fillRect(sx+9,y-11,2,2);ctx.fillRect(sx+8,y-10,4,1);}
 }
 function drawL1(){
-  if(stageIdx!==0||miniOn||!L1.doc)return;
-  var i,sx,pa=phase2?Math.max(0,1-(camX-phaseX)/700):1;
+  if(stageIdx>1||miniOn||!L1.doc)return;
+  var i,sx,pa=(phase2&&stageIdx===0)?Math.max(0,1-(camX-phaseX)/700):1;
   if(pa>0){for(i=0;i<L1.pud.length;i++){var pd=L1.pud[i];sx=pd.x-camX;if(sx<-100||sx>W+100)continue;
+    if(stageIdx===1){drawOil(sx,pd,i);continue;}
     ctx.globalAlpha=pa;ctx.fillStyle='rgba(110,134,172,.78)';ctx.beginPath();ctx.ellipse(sx,GY+5,pd.w/2,6.2,0,0,6.3);ctx.fill();ctx.strokeStyle='rgba(40,56,84,.45)';ctx.lineWidth=1;ctx.stroke();
     ctx.fillStyle='rgba(230,236,248,.4)';ctx.beginPath();ctx.ellipse(sx-pd.w*0.12,GY+3,pd.w*0.22,1.4,0,0,6.3);ctx.fill();
     ctx.strokeStyle='rgba(235,240,250,.55)';ctx.lineWidth=1;
@@ -2224,6 +2291,7 @@ function drawL1(){
   for(i=0;i<L1.doc.length;i++){var d=L1.doc[i];if(d.got)continue;sx=d.x-camX;if(sx<-30||sx>W+30)continue;drawDocItem(sx,d);}
 }
 function drawRain(){
+  if(stageIdx===1&&!miniOn&&st){drawLife2();return;}
   if(stageIdx!==0||miniOn||!st)return;
   var rin=phase2?Math.max(0,1-(camX-phaseX)/1500):1;if(rin<=0.02)return;
   var n=Math.round(70*rin),k,x,y,t;
@@ -2944,7 +3012,7 @@ function drawHUD(){
     var pr=Math.min(1,camX/(st.len-W));
     ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillRect(10,30,100,5);ctx.fillStyle=st.foe;ctx.fillRect(10,30,100*pr,5);
     ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.strokeRect(10,30,100,5);
-    if(stageIdx===0&&!miniOn){ctx.font='bold 10px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('▤ Documentos '+L1.n+'/5',11,50);ctx.fillStyle='#f6f1e4';ctx.fillText('▤ Documentos '+L1.n+'/5',10,49);}
+    if(stageIdx<2&&!miniOn){ctx.font='bold 10px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('▤ Documentos '+L1.n+'/5',11,50);ctx.fillStyle='#f6f1e4';ctx.fillText('▤ Documentos '+L1.n+'/5',10,49);}
     if(toastT>0){ctx.globalAlpha=Math.min(1,toastT/20);ctx.font='bold 11px DM Sans, sans-serif';var tw3=ctx.measureText(toastTx).width+22;rr(W/2-tw3/2,76,tw3,22,8,'#fff3c4',INK);ctx.fillStyle=INK;ctx.textAlign='center';ctx.fillText(toastTx,W/2,91);ctx.textAlign='left';ctx.globalAlpha=1;}
   }
 }
