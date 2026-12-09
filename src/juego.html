@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 114 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 115 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1138,7 +1138,7 @@ function teachN(){var n=st&&st.n;return (n>=1&&n<=15&&stageIdx!==9)?n:0;}
 function popeSpawn(){
   var n=teachN();if(!n)return;
   POPE={sx:W+50,x:camX+W+50,t:0,ph:'in',d:-1,fr:0,al:0,fy:0,n:2*(n-1)+PG.k};PG.k++;
-  sfx('alert');toastTx='¡Viene el anciano del futuro!';toastT=150;
+  sfx('alert');toastTx='¡Viene el papa Francisco del futuro!';toastT=150;
 }
 function popeTick(){
   var o=POPE;
@@ -1192,7 +1192,7 @@ function drawTeachPanel(){
   rr(24,50,9,248,5,'#8fb4d9',null);
   rr(44,62,262,20,10,'#6f93bd',null);
   ctx.fillStyle='#fff';ctx.font='bold 10px DM Sans, sans-serif';
-  ctx.fillText('El anciano del futuro \u00b7 ense\u00f1anza '+(TC.idx+1)+' de 30',54,76);
+  ctx.fillText('El papa Francisco del futuro \u00b7 ense\u00f1anza '+(TC.idx+1)+' de 30',54,76);
   /* retrato */
   var gl=ctx.createRadialGradient(100,200,10,100,200,80);gl.addColorStop(0,'rgba(190,220,255,.55)');gl.addColorStop(1,'rgba(190,220,255,0)');
   ctx.fillStyle=gl;ctx.fillRect(20,120,160,170);
