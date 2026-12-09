@@ -468,3 +468,5 @@ H6. Patadas de Evita obrera: usar el prompt F2 reemplazando la descripción del 
 
 
 [INTEGRADO v92] H1-H4 (metralleta Thompson) ya integradas: hojas de 16 cuadros; CHR 0=Peroncito civil,1=Evita gala,2=Peroncito militar,3=Evita obrera. Pendiente: H5 (golpes militar) y H6 (patadas obrera); mientras tanto usan los golpes del traje base.
+
+[INTEGRADO v96] H5 (golpes Peroncito militar) y H6 (patadas Evita obrera) integradas como atlases m2/m3 (CM2). Todos los trajes tienen ya su arma y sus golpes.
