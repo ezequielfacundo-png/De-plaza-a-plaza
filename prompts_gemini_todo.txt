@@ -472,3 +472,5 @@ H6. Patadas de Evita obrera: usar el prompt F2 reemplazando la descripción del 
 [INTEGRADO v96] H5 (golpes Peroncito militar) y H6 (patadas Evita obrera) integradas como atlases m2/m3 (CM2). Todos los trajes tienen ya su arma y sus golpes.
 
 [PENDIENTE v101+] Sprites de Gemini: "fantasma del futuro" (3 cabezas inventadas: gerente con galera y monoculo, influencer con gorra y megafono, banquero con sobre de dolares; 8 cuadros) y "anciano de sotana blanca" (aliado que gira con los brazos, una vez por nivel). El fantasma hoy se dibuja con formas de codigo.
+
+[INTEGRADO v102] Sprites de Gemini del fantasma del futuro (gfut) y del anciano de sotana blanca (papa).
