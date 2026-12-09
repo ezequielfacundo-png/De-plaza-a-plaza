@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 80 (nuevo nombre)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 81 (retrato del jefe ya no se corta en las salas)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -943,7 +943,8 @@ function talkBtn(){
   var z=talkCur&&talkCur.qz&&talkCur.line>=talkCur.c.d.length-1?talkCur.qz:null;
   return {x:TK.x,y:z&&z.lay?(z.lay.end+34):((talkCur&&!talkCur.qz)?206:150),w:TK.w,h:TK.h};
 }
-function drawTalkPanel(){
+function drawTalkPanel(){MZoff=true;try{drawTalkPanel0();}finally{MZoff=false;}}
+function drawTalkPanel0(){
   if(!talkCur)return;
   var c=talkCur.c,last=talkCur.line>=c.d.length-1,z=last?talkCur.qz:null,i,t=talkCur.t,Y=STY[stageIdx],acc=mixc(Y.top,'#3b3a36',.3);
   var XL=!talkCur.qz,FS=XL?'19px':'14px',LH=XL?25:18,TY0=XL?60:62;
@@ -1109,7 +1110,7 @@ function sprKind(t){
   return null;
 }
 /* dibuja un cuadro de una hoja de sprites con los pies en (x,y); fl = destello al recibir un golpe */
-var MZ=1.7;function mz(){return miniOn?MZ:1;}
+var MZ=1.7,MZoff=false;function mz(){return (miniOn&&!MZoff)?MZ:1;}
 function drawFoeFrame(k,fi,x,y,face,fl,al,ks){
   if(k==='gor')face=-face;/* la hoja del gorila mira a la izquierda */
   var m=FOEM[k][fi],kk=0.5*(ks||1)*mz(),w=m[2]*kk,h=m[3]*kk;

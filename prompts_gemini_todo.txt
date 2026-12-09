@@ -385,3 +385,36 @@ Cuadros, de izquierda a derecha:
 8: vuelve a la posición de pelea.
 
 FORMATO ESTRICTO: una sola fila horizontal de 8 cuadros iguales de 256 x 256 píxeles (imagen total 2048 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto, sin efectos de movimiento). Todos miran hacia la DERECHA, de perfil o 3/4, con el pie de apoyo en la misma altura en todos los cuadros y centrados. Que no se corte ninguna parte del cuerpo ni la pierna extendida. Estilo de humor simpático, sin violencia gráfica.
+
+
+######################################################################
+#### G) ETAPA 4 (SALUD PÚBLICA): EL DOCTOR COBRADOR Y LOS MOSQUITOS
+######################################################################
+
+==================================================================
+G1. EL DOCTOR COBRADOR (jefe, reemplaza al curandero)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, el MISMO estilo de las hojas de referencia adjuntas (Peroncito, Evita, canillita), de un ENEMIGO caricaturesco de época (no es una persona real): el "doctor cobrador", médico de elite de 1945 que solo atiende a quien paga: hombre GRANDE y panzón, traje oscuro de tres piezas con cadena de reloj, guardapolvo blanco abierto encima, anteojos redondos, bigote finito engominado, nariz respingada, sonrisa codiciosa. En una mano un maletín abierto lleno de facturas y billetes que asoman, y en la otra un cartel de madera con la leyenda "SIN PLATA NO HAY CAMA". Debe verse un poco ridículo y antipático, nunca violento ni sangriento.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata altanera y pesada, sacando pecho.
+7: levanta el cartel hacia atrás con las dos manos.
+8: golpea hacia adelante con el cartel, brazos extendidos.
+9: derrotado: sentado en el piso, anteojos torcidos, billetes volando, cartel caído, sin sangre.
+
+FORMATO ESTRICTO: una sola fila horizontal de 9 cuadros iguales de 256 x 256 píxeles (imagen total 2304 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto fuera del cartel). Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura en todos los cuadros. Misma ropa, mismos colores y mismo rostro en los 9 cuadros.
+
+==================================================================
+G2. EL MOSQUITO (enemigo chico volador, nube alrededor del doctor)
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers), mismo trazo y paleta apagada de las hojas de referencia, de un MOSQUITO caricaturesco: cuerpo gris pardo con rayitas, alas transparentes celestes, trompa larga y fina, patas largas, ojos grandes con cara de enojado pero simpático (para chicos). Tamaño de personaje chico.
+
+Cuadros, de izquierda a derecha:
+1: vuelo con alas arriba.
+2: vuelo con alas en el medio.
+3: vuelo con alas abajo.
+4: vuelo con alas en el medio (vuelta del ciclo).
+5: ataque: pica hacia adelante con la trompa extendida.
+6: derrotado: patas arriba, dando vueltas, sin sangre.
+
+FORMATO ESTRICTO: una sola fila horizontal de 6 cuadros iguales de 128 x 128 píxeles (imagen total 768 x 128), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras ni suelo ni texto). Todos miran hacia la DERECHA, mismo tamaño y misma posición central en todos los cuadros.
