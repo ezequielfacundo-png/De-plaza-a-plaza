@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 71 (menu corregido: siete etapas y personajes enteros)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 72 (arma/golpe tambien con el joystick)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -657,11 +657,11 @@ document.addEventListener('visibilitychange',function(){
 
 function newPlayer(x){return {x:x,y:GY,vx:0,vy:0,face:1,hp:5,inv:0,cd:0,spread:0,wp:'base',wt:0,onGround:true,jh:false,aimx:1,aimy:0,moving:false,duck:false};}
 
-/* joystick / control de consola (Gamepad API): stick o cruceta, A/B saltar, X/Y/gatillos disparar, Start pausa */
-var gp={left:false,right:false,jump:false,fire:false,up:false,down:false,start:false},gpWas=false,gpUpWas=false,gpDnWas=false,gpJWas=false;
+/* joystick / control de consola (Gamepad API): stick o cruceta, A/B saltar, X/gatillos disparar, Y arma/golpe, Start pausa */
+var gp={left:false,right:false,jump:false,fire:false,up:false,down:false,start:false},gpWas=false,gpUpWas=false,gpDnWas=false,gpJWas=false,gpMWas=false;
 function pollPad(){
   var pads=null;try{pads=navigator.getGamepads?navigator.getGamepads():null;}catch(e){}
-  gp.left=gp.right=gp.jump=gp.fire=gp.up=gp.down=false;var st0=false,dn0=false;
+  gp.left=gp.right=gp.jump=gp.fire=gp.up=gp.down=false;var st0=false,dn0=false,mb0=false;
   if(pads){for(var i=0;i<pads.length;i++){var g=pads[i];if(!g||!g.connected)continue;
     var ax=g.axes[0]||0,ay=g.axes[1]||0,bt=function(n){return g.buttons[n]&&g.buttons[n].pressed;};
     var ax2=g.axes[2]||0,ay2=g.axes[3]||0,hat=g.axes.length>9?g.axes[9]:3.3;
@@ -679,7 +679,8 @@ function pollPad(){
     if(ay<-0.5||bt(12))gp.up=true;
     if(ay>0.5||bt(13))dn0=true;
     if(bt(0)||bt(1))gp.jump=true;
-    if(bt(2)||bt(3)||bt(4)||bt(5)||bt(6)||bt(7))gp.fire=true;
+    if(bt(2)||bt(4)||bt(5)||bt(6)||bt(7))gp.fire=true;
+    if(bt(3))mb0=true;
     if(bt(9))st0=true;
   }}
   if(st0&&!gpWas){
@@ -687,6 +688,8 @@ function pollPad(){
     else if(state==='paused')closeOptions();
     else if(state==='sign'||state==='talk')trySkipSign();
   }
+  if(mb0&&!gpMWas&&(state==='play'||state==='final'))toggleMelee();
+  gpMWas=mb0;
   gp.down=dn0;
   if(state==='sign'||state==='talk'){
     if(gp.up&&!gpUpWas)qMove(-1);
@@ -1692,7 +1695,7 @@ function showTitle(){
   var h='<span class="tag">Historia Argentina Reciente · 1945-1955</span><h2>De Plaza a Plaza</h2>'+
   '<p>Empieza con una Plaza de Mayo llena de trabajadores el 17 de octubre de 1945 y termina con otra Plaza de Mayo, bombardeada, el 16 de junio de 1955. En el medio, diez años que cambiaron la Argentina.</p>'+
   '<p>En las siete etapas avanzás, saltás y enfrentás <b>obstáculos sociales</b> y personajes de la época: despidos, salarios bajos, exclusión, enfermedad y barreras de clase. Podés disparar o pelear a golpes. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
-  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X/Y o gatillos para disparar, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces) y rayo peronizador (un haz azul continuo: los obstáculos que toca dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
+  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X, botones superiores o gatillos para disparar, Y para cambiar entre arma y golpe, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces) y rayo peronizador (un haz azul continuo: los obstáculos que toca dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
   '<div style="margin-top:6px"><b>Elegí tu personaje</b></div>'+charHtml()+
   '<div class="note"><b>Instalarlo como app (gratis):</b> en Android con Chrome, tocá el menú ⋮ y «Instalar app» (o el botón «Instalar en el celu» si aparece). En iPhone, abrilo en Safari, tocá Compartir y «Agregar a inicio». Una vez instalado funciona sin internet.</div>'+
   '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
