@@ -27,10 +27,10 @@ Solo funciona publicado (GitHub Pages) o con servidor; abierto como file:// el n
 
 MARCHAS DE FONDO (carpeta audio/marchas/)
 =========================================
-m01..m16.mp3 -> 16 versiones de la Marcha Peronista (01 Hugo del Carril, 02 Canaro, 03 carnavalito, 04 cumbia villera,
+m01..m17.mp3 (el 14 no está) -> 16 versiones de la Marcha Peronista (01 Hugo del Carril, 02 Canaro, 03 carnavalito, 04 cumbia villera,
 05 heavy metal, 06 milonga, 07 piano, 08 bossa nova, 09 guitarra, 10 jazz, 11 tango, 12 oriental, 13 Héctor Maure,
-14 rock, 15 Orquesta del Teatro Colón, 16 murga). En Opciones > "Música de fondo" se elige:
+15 rock, 16 Orquesta del Teatro Colón, 17 murga). En Opciones > "Música de fondo" se elige:
   - Marchas de corrido (por defecto): suenan todas en orden, una tras otra, sin cortarse al cambiar de nivel.
-  - Una marcha por nivel: m01, m02, m06, m11, m14, m13, m15 (una por etapa), en bucle.
+  - Una marcha por nivel: m01, m02, m06, m11, m16, m13, m17 (una por etapa), en bucle.
   - Temas de siempre: los nivel1.mp3 ... nivel7.mp3 de antes.
 Para cambiar una: ffmpeg -y -i cancion.mp3 -ac 1 -ar 32000 -af "loudnorm=I=-24:TP=-3" -b:a 40k audio/marchas/mNN.mp3
