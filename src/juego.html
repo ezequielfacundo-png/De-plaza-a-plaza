@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 73 (nivel 2 con vida, obstaculos y documentos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 74 (carnero y especiales atacan, letra grande en documentos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -941,17 +941,18 @@ function trySkipTalk(){
 var TK={x:404,w:208,h:26};
 function talkBtn(){
   var z=talkCur&&talkCur.qz&&talkCur.line>=talkCur.c.d.length-1?talkCur.qz:null;
-  return {x:TK.x,y:z&&z.lay?(z.lay.end+34):150,w:TK.w,h:TK.h};
+  return {x:TK.x,y:z&&z.lay?(z.lay.end+34):((talkCur&&!talkCur.qz)?206:150),w:TK.w,h:TK.h};
 }
 function drawTalkPanel(){
   if(!talkCur)return;
   var c=talkCur.c,last=talkCur.line>=c.d.length-1,z=last?talkCur.qz:null,i,t=talkCur.t,Y=STY[stageIdx],acc=mixc(Y.top,'#3b3a36',.3);
-  if(!talkCur.lines)talkCur.lines=wrapTxt(c.d[talkCur.line],'14px DM Sans, sans-serif',472);
-  var ty=62+talkCur.lines.length*18,full=c.d[talkCur.line].length,rev=talkCur.full?full+1:Math.floor(Math.max(0,t-6)*1.8);
+  var XL=!talkCur.qz,FS=XL?'19px':'14px',LH=XL?25:18,TY0=XL?60:62;
+  if(!talkCur.lines)talkCur.lines=wrapTxt(c.d[talkCur.line],FS+' DM Sans, sans-serif',472);
+  var ty=TY0+talkCur.lines.length*LH,full=c.d[talkCur.line].length,rev=talkCur.full?full+1:Math.floor(Math.max(0,t-6)*1.8);
   if(!talkCur.ready&&rev>=full){talkCur.ready=true;talkCur.tr=t;}
   if(z&&!z.lay)quizLayout(z,130,ty+2,480);
   if(z)z.age=talkCur.ready?t-talkCur.tr:0;
-  var bot=z?z.lay.end+34+TK.h+10:184;if(bot<184)bot=184;
+  var bot=z?z.lay.end+34+TK.h+10:(XL?252:184);if(bot<184)bot=184;
   var op=easeBack(t/16);
   ctx.save();ctx.globalAlpha=Math.min(1,t/7);ctx.translate(0,(1-op)*46);
   rr(16,14,616,bot-8,14,'rgba(40,36,28,.22)',null);
@@ -973,13 +974,13 @@ function drawTalkPanel(){
   ctx.font='bold 11px DM Sans, sans-serif';var lab=c.doc?c.n+' · documento de época':c.n+' · personaje ilustrativo';
   rr(128,20,Math.min(490,ctx.measureText(lab).width+20),20,10,acc,null);
   ctx.fillStyle='#fff';ctx.fillText(lab,138,34);ctx.restore();
-  ctx.font='14px DM Sans, sans-serif';ctx.fillStyle=INK;
+  ctx.font=FS+' DM Sans, sans-serif';ctx.fillStyle=INK;
   var left=rev;
   for(i=0;i<talkCur.lines.length;i++){
     var ln=talkCur.lines[i];if(left<=0)break;
-    ctx.fillText(left>=ln.length+1?ln:ln.substring(0,Math.max(0,left)),130,62+i*18);left-=ln.length+1;
+    ctx.fillText(left>=ln.length+1?ln:ln.substring(0,Math.max(0,left)),130,TY0+i*LH);left-=ln.length+1;
   }
-  for(i=0;i<c.d.length;i++){ctx.beginPath();ctx.arc(32+i*11,Math.min(178,bot-14),3.2,0,6.3);ctx.fillStyle=i<=talkCur.line?'#c9a24a':'#e6dcc0';ctx.fill();}
+  for(i=0;i<c.d.length;i++){ctx.beginPath();ctx.arc(32+i*11,Math.min(XL?bot-14:178,bot-14),3.2,0,6.3);ctx.fillStyle=i<=talkCur.line?'#c9a24a':'#e6dcc0';ctx.fill();}
   var b=talkBtn();
   if(z&&talkCur.ready){
     drawQuiz(z);
@@ -1127,7 +1128,8 @@ function drawFoeSprite(e,sx){
   if(e.t==='flyer'){fi=Math.floor((frame+e.ph*3)/(k==='moth'?4:3))%6;face=(e.vx<0)?-1:1;}
   else if(e.t==='walker')fi=Math.floor((frame+e.ph*5)/6)%6;
   else fi=(e.cd<24)?(e.cd>12?6:7):0;
-  if(e.big&&e.t==='walker'&&e.cd<30)fi=(e.cd>14)?6:7;
+  if(e.sp&&e.t==='walker'){if(e.sw>0)fi=(e.sw>14)?6:7;}
+  else if(e.big&&e.t==='walker'&&e.cd<30)fi=(e.cd>14)?6:7;
   drawFoeFrame(k,fi,sx,e.y,face,e.fl>0,e.conv>0?0.6:undefined,e.ks);
 }
 function drawCorpses(){
@@ -1380,6 +1382,20 @@ function updatePlay(){
       continue;
     }
     if(e.t==='carrier'){e.x+=e.vx;e.y=e.y0+Math.sin(frame/22+e.ph)*14;}
+    else if(e.t==='walker'&&e.sp){
+      var dd=Math.abs(P.x-e.x);
+      if(e.sw>0){
+        e.sw--;
+        if(e.sw===12){
+          expl.push({x:e.x+(P.x<e.x?-1:1)*34,y:e.y-34,r:2,mr:16,c:'#fff3c4'});sfx('hit');
+          if(Math.abs(P.x-e.x)<70&&P.y>GY-66)hurtP();
+        }
+      }else{
+        if(dd>38)e.x+=(P.x<e.x?-0.8:0.8)*dif().sp*0.78;
+        e.acd--;
+        if(dd<84&&e.acd<=0){e.sw=28;e.acd=62;}
+      }
+    }
     else if(e.t==='walker'){e.x+=(P.x<e.x?-0.8:0.8)*dif().sp*(e.big?0.78:1);}
     else if(e.t==='jumper'){
       e.vy+=0.4;e.y+=e.vy;
@@ -2184,7 +2200,7 @@ function updateL1(){
   var i,d,g,f;
   for(i=0;i<L1.doc.length;i++){d=L1.doc[i];if(d.got)continue;
     if(hit({x:d.x-10,y:d.y-12,w:20,h:24},pbox())){d.got=true;L1.n++;sfx('pick');toastTx='Documento '+L1.n+'/5 · '+docN(d.i);toastT=200;
-      if(opt.sg){prevState='play';state='talk';talkCur={c:{n:docN(d.i),d:docH(d.i),q:null,doc:true},line:0,t:0,qz:null,lines:null,full:false,ready:false,tr:0,face:1};}
+      {prevState='play';state='talk';talkCur={c:{n:docN(d.i),d:docH(d.i),q:null,doc:true},line:0,t:0,qz:null,lines:null,full:false,ready:false,tr:0,face:1};}
       if(L1.n===5){P.hp=Math.min(5,P.hp+2);toastTx='¡Reuniste los 5 documentos! +2 de vida';toastT=240;}}
   }
   for(i=0;i<L1.pig.length;i++){g=L1.pig[i];
@@ -3066,9 +3082,10 @@ function spawnSpecial(){
   var sp=SPC[stageIdx];if(!sp)return;
   var e=mkEnemy('walker',W+14);
   if(sp.spr&&foeOn(sp.spr)){e.spr=sp.spr;e.ks=sp.ks||1.75;e.w=sp.w||36;e.h=sp.h||76;}else{e.w=32;e.h=60;}
-  e.big=true;e.hp=Math.round(sp.hp*dif().hp);e.max=e.hp;e.sp=true;e.tag=sp.tag;e.wave=true;enemies.push(e);
+  e.big=true;e.sw=0;e.acd=40;e.hp=Math.round(sp.hp*dif().hp);e.max=e.hp;e.sp=true;e.tag=sp.tag;e.wave=true;enemies.push(e);
   SPRN[sp.name]=sp.spr;
   if(opt.sg){prevState='play';state='talk';talkCur={c:{n:sp.name,d:sp.d,q:sp.q},line:0,t:0,qz:mkQuiz(sp.q),lines:null,full:false,ready:false,tr:0,face:1};}
+  else{prevState='play';state='talk';talkCur={c:{n:sp.name,d:sp.d,q:null},line:0,t:0,qz:null,lines:null,full:false,ready:false,tr:0,face:1};}
   announce={w:{name:sp.name,txt:'Un personaje clave de esa época. Derribalo para salir.',col:'#8c7b6a'},t:240};sfx('alert');
 }
 function bigCap(e){if(!foeOn('cap'))return e;e.spr='cap';e.ks=1.3*1.22;e.big=true;e.hp=Math.round(9*dif().hp);e.w=39;e.h=71;e.tag='Jefe de rompehuelgas';return e;}
