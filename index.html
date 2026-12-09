@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 76 (combo recto y uppercut, m&aacute;s volumen, retrato completo)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 77 (golpes con brazo desde el hombro y el cuerpo se lanza)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1203,30 +1203,48 @@ function meleeP(){
   if(stageIdx<2&&!miniOn&&L1.fen)for(i=0;i<L1.fen.length;i++){var fe=L1.fen[i];if(fe.alive&&hit(bx,{x:fe.x-fe.w/2,y:GY-fe.h,w:fe.w,h:fe.h})){fe.hp-=3;fe.t=6;n++;sfx('hit');if(fe.hp<=0)breakFence(fe);}}
   if(!n)sfx('shoot');
 }
+function mSeg(x1,y1,x2,y2,w,col){
+  ctx.lineCap='round';ctx.strokeStyle=INK;ctx.lineWidth=w+2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+}
+function mFist(x,y,r){
+  ctx.fillStyle='#e9bda0';ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r,0,6.3);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(120,70,50,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-r*0.2,y-r*0.7);ctx.lineTo(x-r*0.2,y+r*0.7);ctx.moveTo(x+r*0.35,y-r*0.6);ctx.lineTo(x+r*0.35,y+r*0.6);ctx.stroke();
+}
+function mBurst(x,y,k){
+  ctx.save();ctx.translate(x,y);ctx.globalAlpha=Math.max(0,1-k);ctx.fillStyle='#fff3c4';ctx.strokeStyle='#e0a030';ctx.lineWidth=1.4;
+  ctx.beginPath();for(var i=0;i<10;i++){var r=(i%2?5:11)*(0.6+k),a=i*0.628+k;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+}
+/* desplazamiento del cuerpo mientras pega: el cuerpo se lanza hacia adelante */
+function meleeOff(){
+  if(!(P.mT>0))return {x:0,y:0,r:0};
+  var pr=1-P.mT/12,sn=Math.sin(Math.min(1,pr*1.15)*3.14159);
+  return {x:P.face*sn*(P.mK?3:8),y:(!P.mK&&P.mU)?-sn*5:0,r:P.mK?-P.face*0.2*sn:P.face*0.07*sn};
+}
 function drawMelee(x,y){
   if(!(P.mT>0))return;
-  var pr=1-P.mT/12,ex=Math.sin(Math.min(1,pr*1.6)*1.57)*(P.mK?30:24),f=P.face,yy=y-(P.duck?14:24);
-  ctx.save();ctx.lineCap='round';
+  var pr=1-P.mT/12,e=Math.sin(Math.min(1,pr*1.5)*1.5708),f=P.face,du=P.duck,SL='#f2efe6',i;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
   if(P.mK){
-    var ky=y-(P.duck?6:14),tx=x+f*(6+ex),ty=ky-ex*0.28;
-    ctx.strokeStyle=INK;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x+f*2,ky);ctx.lineTo(tx,ty);ctx.stroke();
-    ctx.strokeStyle='#e9bda0';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x+f*2,ky);ctx.lineTo(tx,ty);ctx.stroke();
-    ctx.fillStyle='#8a3d3d';ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(tx+f*2,ty,6,3.6,f*-0.3,0,6.3);ctx.fill();ctx.stroke();
+    /* patada: muslo y pierna con rodilla flexionada, medias y zapato */
+    var hx=x+f*1,hy=y-(du?9:15),kx=x+f*(6+e*6),ky=hy-2-e*2,fx=x+f*(8+e*21),fy=hy-3-e*8;
+    mSeg(hx,hy,kx,ky,5.6,'#2e5a66');mSeg(kx,ky,fx,fy,3.6,'#d9b99f');
+    ctx.fillStyle='#1d1d26';ctx.strokeStyle=INK;ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(fx+f*2.5,fy-0.5,5.2,2.8,f*-0.45,0,6.3);ctx.fill();ctx.stroke();
+    ctx.globalAlpha=0.5*(1-pr);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x+f*4,y-12,26,f>0?-0.9:Math.PI-0.9,f>0?0.2:Math.PI+0.2);ctx.stroke();ctx.globalAlpha=1;
+    if(pr>0.35&&pr<0.8)mBurst(fx+f*12,fy-2,(pr-0.35)/0.45);
+  }else if(!P.mU){
+    /* recto: del hombro, codo flexionado y punio a la altura de la cara */
+    var sx=x+f*2,sy=y-(du?19:33),ex=sx+f*(3+e*7),ey=sy+3-e*2,px=sx+f*(7+e*24),py=sy-1;
+    mSeg(sx,sy,ex,ey,4.4,SL);mSeg(ex,ey,px-f*3,py,4,SL);mFist(px,py,4.4);
+    ctx.globalAlpha=0.5*(1-pr);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx+f*8,sy-5);ctx.lineTo(px-f*6,sy-7);ctx.moveTo(sx+f*6,sy+6);ctx.lineTo(px-f*8,sy+8);ctx.stroke();ctx.globalAlpha=1;
+    if(pr>0.35&&pr<0.8)mBurst(px+f*9,py,(pr-0.35)/0.45);
   }else{
-    if(!P.mU){
-      var tx2=x+f*(8+ex);
-      ctx.strokeStyle=INK;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(x+f*3,yy);ctx.lineTo(tx2,yy);ctx.stroke();
-      ctx.strokeStyle='#e9bda0';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x+f*3,yy);ctx.lineTo(tx2,yy);ctx.stroke();
-      ctx.fillStyle='#e9bda0';ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.arc(tx2+f*3,yy,6,0,6.3);ctx.fill();ctx.stroke();
-    }else{
-    /* uppercut: el punio sale de abajo y sube en diagonal hacia adelante */
-    var ux=x+f*(6+ex*0.62),uy=(y-(P.duck?6:12))-ex*(P.duck?0.8:1.35),sy0=y-(P.duck?8:16);
-    ctx.strokeStyle=INK;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(x+f*2,sy0);ctx.lineTo(ux,uy);ctx.stroke();
-    ctx.strokeStyle='#e9bda0';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x+f*2,sy0);ctx.lineTo(ux,uy);ctx.stroke();
-    ctx.fillStyle='#e9bda0';ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.arc(ux+f*1.5,uy-2,6.2,0,6.3);ctx.fill();ctx.stroke();}
+    /* uppercut: el brazo cuelga, el codo queda abajo y el punio sube en curva */
+    var sx2=x+f*2,sy2=y-(du?19:33),ex2=x+f*(6+e*3),ey2=y-(du?10:18)-e*2,px2=x+f*(10+e*13),py2=y-(du?8:11)-e*(du?15:30);
+    mSeg(sx2,sy2,ex2,ey2,4.4,SL);mSeg(ex2,ey2,px2-f*1,py2+3,4,SL);mFist(px2,py2,4.4);
+    ctx.globalAlpha=0.55*(1-pr);ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+f*20,y-6);ctx.quadraticCurveTo(x+f*38,y-26,x+f*22,y-56);ctx.stroke();ctx.globalAlpha=1;
+    if(pr>0.35&&pr<0.8)mBurst(px2+f*5,py2-8,(pr-0.35)/0.45);
   }
-  ctx.globalAlpha=0.55*(1-pr);ctx.strokeStyle='#fff';ctx.lineWidth=2;
-  ctx.beginPath();if(P.mK){var sy=y-24;ctx.arc(x+f*10,sy,26,f>0?-0.8:Math.PI-0.8,f>0?0.8:Math.PI+0.8);}else if(P.mU){ctx.moveTo(x+f*20,y-6);ctx.quadraticCurveTo(x+f*38,y-24,x+f*22,y-50);}else{ctx.arc(x+f*10,yy,24,f>0?-0.7:Math.PI-0.7,f>0?0.7:Math.PI+0.7);}ctx.stroke();
   ctx.restore();
 }
 function fireP(){
@@ -2717,11 +2735,14 @@ function person(x,y,face,moving,ax,ay,o){
 }
 function drawFigure(x,y,face,moving,aimx,aimy){if(charOn(opt.ch))drawHero(x,y,face,moving,aimx,aimy,heroState(),opt.ch);else person(x,y,face,moving,aimx,aimy,PL[opt.ch]||PL[0]);}
 function drawDucked(x,y){
+  var mo=meleeOff();x+=mo.x;y+=mo.y;
   var sq=P.duck&&!charOn(opt.ch);
+  if(mo.r){ctx.save();ctx.translate(x,y);ctx.rotate(mo.r);ctx.translate(-x,-y);}
   if(sq){ctx.save();ctx.translate(x,y);ctx.scale(1,.58);ctx.translate(-x,-y);}
   drawFigure(x,y,P.face,P.moving&&P.onGround,P.duck?P.face:P.aimx,P.duck?0:P.aimy);
   if(sq)ctx.restore();
   drawMelee(x,y);
+  if(mo.r)ctx.restore();
 }
 function drawPlayer(){
   if(P.inv>0&&Math.floor(frame/4)%2===0)return;
