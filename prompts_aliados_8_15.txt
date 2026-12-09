@@ -1,0 +1,50 @@
+PROMPTS PARA LOS ALIADOS (VECINOS) DE LAS ETAPAS 8 A 15
+Cada etapa necesita UNA hoja con 3 personajes x 4 cuadros = 12 figuras en una sola fila, fondo transparente.
+Orden de los cuadros: personaje 1 (4 cuadros), personaje 2 (4 cuadros), personaje 3 (4 cuadros).
+Los 4 cuadros de cada personaje: de pie mirando a la derecha, de pie con leve movimiento, saludando con la mano, saludando con la otra mano.
+Estilo: el mismo de los sprites de las etapas anteriores (ilustracion tipo cuaderno, contorno oscuro grueso, colores apagados, proporciones de caricatura realista, 1945-1955).
+Tamano sugerido: 2172 x 724 o mayor, todos los personajes de la misma altura, sin texto.
+Prompt base (pegalo en Gemini y agrega la linea de cada etapa):
+"Hoja de sprites 2D de videojuego, una sola fila de 12 figuras, fondo transparente, personajes civiles argentinos de 1945-1955, ilustracion tipo cuaderno historico con contorno oscuro grueso, vista lateral mirando a la derecha. Son 3 personajes distintos y cada uno aparece en 4 cuadros consecutivos: de pie, de pie con leve movimiento, saludando con una mano, saludando con la otra. Misma altura para todos, sin texto, sin sombras de piso."
+
+ETAPA 8 - Ferrocarriles (archivo npc10)
+  1) Guarda de tren
+  2) Maquinista
+  3) Jefe de estación
+
+ETAPA 9 - Vivienda (archivo npc11)
+  1) Albañil
+  2) Inquilina
+  3) Arquitecta del barrio
+
+ETAPA 10 - Turismo social (archivo npc12)
+  1) Bañero
+  2) Madre de familia
+  3) Guía de colonia de vacaciones
+
+ETAPA 11 - Soberanía (archivo npc13)
+  1) Telefonista
+  2) Empleado del Banco Central
+  3) Chacarero del IAPI
+
+ETAPA 12 - Industria (archivo npc14)
+  1) Obrero metalúrgico
+  2) Ingeniero aeronáutico
+  3) Dueña de un taller
+
+ETAPA 13 - Derechos del Trabajador (archivo npc15)
+  1) Vecina del barrio
+  2) Empleada de la Fundación
+  3) Delegado sindical
+
+ETAPA 14 - Luto (archivo npc16)
+  1) Vecino con una vela
+  2) Enfermera de la Fundación
+  3) Amiga de Evita
+
+ETAPA 15 - Camino al golpe (archivo npc17)
+  1) Vecino preocupado
+  2) Sacerdote de barrio
+  3) Estudiante de historia
+
+Cuando los tengas, mandame las 8 hojas en orden y las reemplazo en el juego (hoy esos aliados usan figuras provisorias de otras etapas).
