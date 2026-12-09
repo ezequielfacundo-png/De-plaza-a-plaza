@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 116 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 117 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -754,13 +754,13 @@ function pollPad(){
   if(st0&&!gpWas){
     if(state==='play'||state==='final')openOptions();
     else if(state==='paused')closeOptions();
-    else if(state==='sign'||state==='talk'||state==='teach')trySkipSign();
+    else if(state==='sign'||state==='talk'||state==='teach'||state==='ghost')trySkipSign();
   }
   if(mb0&&!gpMWas&&(state==='play'||state==='final'))toggleMelee(0);
   if(mb1&&!gpMW2&&state==='play')toggleMelee(1);
   gpMWas=mb0;gpMW2=mb1;
   
-  if(state==='sign'||state==='talk'){
+  if(state==='sign'||state==='talk'||state==='ghost'){
     if(gp.up&&!gpUpWas)qMove(-1);
     if(dn0&&!gpDnWas)qMove(1);
     if(gp.jump&&!gpJWas)trySkipSign();
@@ -3243,7 +3243,7 @@ function drawBgTraffic(){
   var ph2=phase2,rec=ph2?Math.max(0,Math.min(1,(camX-phaseX)/1400)):0,by=GY-16,i,k;
   /* tranvia verde oscuro que cruza la calle del fondo */
   var per=2900,tx=((((frame*1.15+700)-camX*0.35)%per)+per)%per-420;
-  if(tx>-170&&tx<W+60){
+  if(!ph2&&tx>-170&&tx<W+60){
     ctx.globalAlpha=0.94;rr(tx,by-38,150,30,5,'#27412f',INK);rr(tx+3,by-43,144,6,3,'#17281e',INK);
     ctx.fillStyle='#cbbd86';ctx.fillRect(tx+2,by-17,146,3);
     for(i=0;i<9;i++){rr(tx+8+i*15.5,by-34,11,11,1,ph2?'#e6dcae':'rgba(240,218,140,.9)',INK);}
