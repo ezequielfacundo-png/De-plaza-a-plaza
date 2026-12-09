@@ -1,0 +1,141 @@
+PROMPTS PARA GEMINI - NIVELES NUEVOS 8 A 15 (fondos, jefes y enemigos)
+
+CÓMO USARLOS: un chat nuevo por prompt, adjuntando 1 o 2 hojas que ya te salieron bien. Todos piden FONDO TRANSPARENTE salvo los fondos. Si Gemini devuelve menos cuadros o fondo liso/cuadriculado, pasámelo igual: yo lo acomodo y lo recorto.
+AVISO: los jefes son arquetipos inventados, no personas reales ni caricaturas de ningún grupo. Mantener ese criterio.
+
+
+######################################################################
+#### NIVEL 8: Nacionalización de los ferrocarriles (1948)
+######################################################################
+
+8A. FONDO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá un fondo de videojuego 2D de acción lateral de 1280 x 720 píxeles (16:9), SIN personajes. Escena: estación de tren de 1948 con andén largo, vías, locomotora a vapor de fondo, relojes de estación, cielo despejado de media mañana, banderines celestes y blancos. Composición: horizonte a ~80% de la altura, franja inferior (piso) lisa, clara y despejada para caminar, sin objetos en primer plano. Sin texto legible, sin firma.
+
+8B. JEFE: EL GERENTE DEL FERROCARRIL INGLÉS
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de un ENEMIGO caricaturesco de época (no es una persona real): caballero GRANDE y estirado de galera y levita gris, monóculo, bigote enrulado, reloj de bolsillo con cadena enorme, en una mano un cartel de madera que dice "TARIFA EXTRA" y en la otra un paraguas negro. Debe verse un poco ridículo y antipático, nunca violento ni sangriento.
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata altanera; 5: levanta el objeto hacia atrás; 6: ataca hacia adelante con los brazos extendidos; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado y aturdido.
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+8C. ENEMIGOS COMUNES (hoja de 2)
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de 2 enemigos caricaturescos de época (no son personas reales): INSPECTOR DE TARIFAS (gorra de guarda, libreta y lápiz, cara de pocos amigos) y CARBONERO (pala, cara tiznada, simpático).
+Cuadros: 1 a 4 el enemigo 1 (ciclo de caminata); 5 a 8 el enemigo 2 (ciclo de caminata o movimiento).
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+######################################################################
+#### NIVEL 9: Vivienda y Plan Quinquenal (1950)
+######################################################################
+
+9A. FONDO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá un fondo de videojuego 2D de acción lateral de 1280 x 720 píxeles (16:9), SIN personajes. Escena: barrio de casitas obreras de techo a dos aguas y jardincito, obra en construcción con andamios de madera, grúa de época a lo lejos, cartel vacío de "obra" sin texto legible, cielo celeste. Composición: horizonte a ~80% de la altura, franja inferior (piso) lisa, clara y despejada para caminar, sin objetos en primer plano. Sin texto legible, sin firma.
+
+9B. JEFE: EL ESPECULADOR INMOBILIARIO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de un ENEMIGO caricaturesco de época (no es una persona real): hombre panzón de traje a rayas y sombrero de ala, llaves gigantes colgando del cinturón, un plano enrollado bajo el brazo y un cartel de madera "ALQUILER IMPOSIBLE", sonrisa codiciosa pero ridícula. Debe verse un poco ridículo y antipático, nunca violento ni sangriento.
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata altanera; 5: levanta el objeto hacia atrás; 6: ataca hacia adelante con los brazos extendidos; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado y aturdido.
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+9C. ENEMIGOS COMUNES (hoja de 2)
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de 2 enemigos caricaturescos de época (no son personas reales): INQUILINO-COBRADOR (hombre flaco de saco raído con carpeta de recibos) y TOPADORA DE JUGUETE (topadora cartoon roja que avanza).
+Cuadros: 1 a 4 el enemigo 1 (ciclo de caminata); 5 a 8 el enemigo 2 (ciclo de caminata o movimiento).
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+######################################################################
+#### NIVEL 10: Turismo social y colonias de vacaciones (1949-1952)
+######################################################################
+
+10A. FONDO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá un fondo de videojuego 2D de acción lateral de 1280 x 720 píxeles (16:9), SIN personajes. Escena: costa de Mar del Plata o Chapadmalal en 1950, hotel grande de ladrillo con techos de tejas, carpas a rayas en la playa, mar celeste, gaviotas, cielo luminoso. Composición: horizonte a ~80% de la altura, franja inferior (piso) lisa, clara y despejada para caminar, sin objetos en primer plano. Sin texto legible, sin firma.
+
+10B. JEFE: EL DUEÑO DEL HOTEL EXCLUSIVO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de un ENEMIGO caricaturesco de época (no es una persona real): hombre alto y rígido de frac blanco y moñito, bigote engominado, sostiene una campanita de recepción y un cartel de madera que dice "SOLO SOCIOS", nariz en alto. Debe verse un poco ridículo y antipático, nunca violento ni sangriento.
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata altanera; 5: levanta el objeto hacia atrás; 6: ataca hacia adelante con los brazos extendidos; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado y aturdido.
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+10C. ENEMIGOS COMUNES (hoja de 2)
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de 2 enemigos caricaturescos de época (no son personas reales): PORTERO DE LIBREA (uniforme con botones dorados, brazos cruzados bloqueando) y BAÑERO DE MALLA A RAYAS CON SALVAVIDAS (gracioso, empuja con el salvavidas).
+Cuadros: 1 a 4 el enemigo 1 (ciclo de caminata); 5 a 8 el enemigo 2 (ciclo de caminata o movimiento).
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+######################################################################
+#### NIVEL 11: Soberanía y recuperación de servicios (1946-1949)
+######################################################################
+
+11A. FONDO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá un fondo de videojuego 2D de acción lateral de 1280 x 720 píxeles (16:9), SIN personajes. Escena: centro de Buenos Aires de 1947: edificio del Banco Central de piedra, postes de teléfono con cables, cartel luminoso apagado sin texto, cielo gris azulado de tarde. Composición: horizonte a ~80% de la altura, franja inferior (piso) lisa, clara y despejada para caminar, sin objetos en primer plano. Sin texto legible, sin firma.
+
+11B. JEFE: EL BANQUERO DE LA CAPA
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de un ENEMIGO caricaturesco de época (no es una persona real): hombre GRANDE de frac negro y capa corta, galera, bigote fino, sostiene una bolsa de monedas con el signo "$" y arrastra una cajafuerte pequeña con ruedas, expresión de cálculo frío. Debe verse un poco ridículo y antipático, nunca violento ni sangriento.
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata altanera; 5: levanta el objeto hacia atrás; 6: ataca hacia adelante con los brazos extendidos; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado y aturdido.
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+11C. ENEMIGOS COMUNES (hoja de 2)
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de 2 enemigos caricaturescos de época (no son personas reales): TELEGRAFISTA (visera verde, cinta de telégrafo enredada en los brazos) y AGENTE DE ADUANA (uniforme gris, sello gigante de goma).
+Cuadros: 1 a 4 el enemigo 1 (ciclo de caminata); 5 a 8 el enemigo 2 (ciclo de caminata o movimiento).
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+######################################################################
+#### NIVEL 12: Industrialización y sustitución de importaciones (1947-1952)
+######################################################################
+
+12A. FONDO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá un fondo de videojuego 2D de acción lateral de 1280 x 720 píxeles (16:9), SIN personajes. Escena: zona fabril de 1950: chimeneas humeantes, galpones de ladrillo, grúa, vías de carga, cielo rosado de atardecer industrial. Composición: horizonte a ~80% de la altura, franja inferior (piso) lisa, clara y despejada para caminar, sin objetos en primer plano. Sin texto legible, sin firma.
+
+12B. JEFE: EL IMPORTADOR
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de un ENEMIGO caricaturesco de época (no es una persona real): hombre de traje cruzado marrón y sombrero, lleva a upa una caja con la leyenda "IMPORTADO" y un barquito de cartón en la otra mano, cara de suficiencia. Debe verse un poco ridículo y antipático, nunca violento ni sangriento.
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata altanera; 5: levanta el objeto hacia atrás; 6: ataca hacia adelante con los brazos extendidos; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado y aturdido.
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+12C. ENEMIGOS COMUNES (hoja de 2)
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de 2 enemigos caricaturescos de época (no son personas reales): VENDEDOR DE BARATIJAS (maletín abierto lleno de chucherías, mirada pícara) y RATA DE DEPÓSITO (rata cartoon con gorrita de capataz).
+Cuadros: 1 a 4 el enemigo 1 (ciclo de caminata); 5 a 8 el enemigo 2 (ciclo de caminata o movimiento).
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+######################################################################
+#### NIVEL 13: Los Derechos del Trabajador y la Fundación en los barrios (1947-1952)
+######################################################################
+
+13A. FONDO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá un fondo de videojuego 2D de acción lateral de 1280 x 720 píxeles (16:9), SIN personajes. Escena: barrio humilde de casas bajas con veredas de tierra, ropa tendida, un camión de la Fundación a lo lejos sin texto legible, chicos jugando lejos, cielo cálido de tarde. Composición: horizonte a ~80% de la altura, franja inferior (piso) lisa, clara y despejada para caminar, sin objetos en primer plano. Sin texto legible, sin firma.
+
+13B. JEFE: EL SEÑOR DEL "QUE SE ARREGLEN SOLOS"
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de un ENEMIGO caricaturesco de época (no es una persona real): hombre cómodo y panzón de bata y pantuflas, sostiene una taza de té y un diario cerrado, cartel de madera que dice "QUE SE ARREGLEN", mirada indiferente, sentado sobre un sillón con ruedas. Debe verse un poco ridículo y antipático, nunca violento ni sangriento.
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata altanera; 5: levanta el objeto hacia atrás; 6: ataca hacia adelante con los brazos extendidos; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado y aturdido.
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+13C. ENEMIGOS COMUNES (hoja de 2)
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de 2 enemigos caricaturescos de época (no son personas reales): INSPECTOR DE CARIDAD (hombre flaco de saco oscuro con libreta de "favores") y SEÑORA DE LA BENEFICENCIA DESDEÑOSA (sombrero con plumas, sombrilla, nariz respingada, mira desde arriba).
+Cuadros: 1 a 4 el enemigo 1 (ciclo de caminata); 5 a 8 el enemigo 2 (ciclo de caminata o movimiento).
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+######################################################################
+#### NIVEL 14: Luto y despedida (julio de 1952)
+######################################################################
+
+14A. FONDO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá un fondo de videojuego 2D de acción lateral de 1280 x 720 píxeles (16:9), SIN personajes. Escena: calle de Buenos Aires con moños de crespón negro en los balcones, velas encendidas en las veredas, cielo gris azulado, gente a lo lejos en silueta, ambiente solemne y silencioso. Composición: horizonte a ~80% de la altura, franja inferior (piso) lisa, clara y despejada para caminar, sin objetos en primer plano. Sin texto legible, sin firma.
+
+14B. JEFE: EL CIZAÑERO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de un ENEMIGO caricaturesco de época (no es una persona real): hombre flaco de capa gris y capucha, megáfono en una mano y un montón de diarios con titulares ilegibles en la otra, sonrisa torcida; debe verse ridículo, nunca aterrador. Debe verse un poco ridículo y antipático, nunca violento ni sangriento.
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata altanera; 5: levanta el objeto hacia atrás; 6: ataca hacia adelante con los brazos extendidos; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado y aturdido.
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+14C. ENEMIGOS COMUNES (hoja de 2)
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de 2 enemigos caricaturescos de época (no son personas reales): PINTOR DE CONSIGNAS (balde y brocha, cara de apuro) y CUERVO GRANDE CARTOON (plumas oscuras, ojos pícaros, vuela bajo).
+Cuadros: 1 a 4 el enemigo 1 (ciclo de caminata); 5 a 8 el enemigo 2 (ciclo de caminata o movimiento).
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+######################################################################
+#### NIVEL 15: El golpe: Plaza de Mayo, 16 de junio de 1955
+######################################################################
+
+15A. FONDO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá un fondo de videojuego 2D de acción lateral de 1280 x 720 píxeles (16:9), SIN personajes. Escena: Plaza de Mayo en 1955: Casa Rosada, Catedral y Pirámide de Mayo vistas de lejos, cielo gris cargado con humo lejano, aviones pequeños lejanos; tono dramático pero sin heridos ni sangre. Composición: horizonte a ~80% de la altura, franja inferior (piso) lisa, clara y despejada para caminar, sin objetos en primer plano. Sin texto legible, sin firma.
+
+15B. JEFE: EL ALMIRANTE DEL BOMBARDEO
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de un ENEMIGO caricaturesco de época (no es una persona real): oficial naval GRANDE de uniforme blanco con charreteras, gorra de plato, binoculares en una mano y un bastón de mando en la otra, cara dura y altiva; es un arquetipo inventado, no una persona real. Debe verse un poco ridículo y antipático, nunca violento ni sangriento.
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata altanera; 5: levanta el objeto hacia atrás; 6: ataca hacia adelante con los brazos extendidos; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado y aturdido.
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
+
+15C. ENEMIGOS COMUNES (hoja de 2)
+Usá las imágenes adjuntas como referencia de estilo (Peroncito, Evita, canillita). Estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, el MISMO estilo de las hojas de referencia adjuntas. Generá una hoja de sprites de 2 enemigos caricaturescos de época (no son personas reales): AVIÓN DE CAZA DE LA ÉPOCA (de perfil, hélice o reacción, bombas de juguete bajo el ala; sin violencia explícita) y SOLDADO GOLPISTA (casco, fusil bajo el brazo, cara de apuro).
+Cuadros: 1 a 4 el enemigo 1 (ciclo de caminata); 5 a 8 el enemigo 2 (ciclo de caminata o movimiento).
+FORMATO ESTRICTO: una sola fila horizontal de cuadros iguales de 256 x 256 píxeles, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Imagen total 2048 x 256.
