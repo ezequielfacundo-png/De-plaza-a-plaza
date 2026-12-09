@@ -346,3 +346,42 @@ Cuadros, de izquierda a derecha:
 9: derrotado: sentado en el piso, gorra rodando, garrote caído, sin sangre.
 
 FORMATO ESTRICTO: una sola fila horizontal de 9 cuadros iguales de 256 x 256 píxeles (imagen total 2304 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura en todos los cuadros. Misma ropa, mismos colores y mismas proporciones en todos los cuadros. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+
+######################################################################
+#### F) POSES DE GOLPE DE LOS PROTAGONISTAS (para reemplazar el dibujo simple)
+######################################################################
+
+==================================================================
+F1. PERONCITO: recto y uppercut
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo y de personaje (la hoja de Peroncito). Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande. Es EXACTAMENTE el mismo personaje de la hoja de referencia (Peroncito): pelo oscuro peinado hacia atrás, sonrisa, camisa blanca arremangada, pantalón beige, cinturón marrón y zapatos marrones. Mismo tamaño y mismas proporciones que en la hoja de referencia.
+
+Cuadros, de izquierda a derecha:
+1: posición de pelea, puños cerrados cerca del pecho, peso atrás.
+2: golpe recto: el torso gira y el puño de adelante sale a la altura de la cara, brazo casi estirado.
+3: impacto del recto: brazo completamente estirado, cuerpo lanzado hacia adelante, expresión decidida.
+4: vuelve a la posición de pelea.
+5: se agacha y carga el uppercut: rodillas flexionadas, puño derecho abajo cerca de la cadera.
+6: sube con el uppercut: las piernas se estiran, el puño sube en diagonal desde abajo.
+7: impacto del uppercut: el puño arriba, brazo estirado hacia arriba y adelante, cuerpo estirado y casi saltando.
+8: vuelve a la posición de pelea.
+
+FORMATO ESTRICTO: una sola fila horizontal de 8 cuadros iguales de 256 x 256 píxeles (imagen total 2048 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto, sin efectos de movimiento ni estrellas). Todos miran hacia la DERECHA, de perfil o 3/4, con los pies apoyados en la misma altura en todos los cuadros (salvo el 7, que puede despegar apenas del piso) y centrados. Que no se corte ninguna parte del cuerpo ni del puño. Estilo de humor simpático, sin sangre ni violencia gráfica.
+
+==================================================================
+F2. EVITA: patada baja y patada alta
+==================================================================
+Usá las imágenes adjuntas como referencia de estilo y de personaje (la hoja de Evita). Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande. Es EXACTAMENTE el mismo personaje de la hoja de referencia (Evita): rubia con rodete, tailleur azul verdoso, pollera hasta la rodilla, medias claras y zapatos oscuros de taco bajo. Mismo tamaño y mismas proporciones que en la hoja de referencia. La pollera no debe mostrar nada indebido: patadas elegantes y decididas.
+
+Cuadros, de izquierda a derecha:
+1: posición de pelea, brazos cerca del cuerpo, peso en la pierna de atrás.
+2: levanta la rodilla de adelante para patear.
+3: patada frontal baja: la pierna estirada hacia adelante a la altura de la cintura.
+4: vuelve a la posición de pelea.
+5: gira el cuerpo para patear: el torso se inclina hacia atrás.
+6: patada alta: la pierna sube en arco hacia adelante.
+7: impacto de la patada alta: pierna estirada a la altura de la cabeza, cuerpo inclinado hacia atrás, brazos abiertos para el equilibrio.
+8: vuelve a la posición de pelea.
+
+FORMATO ESTRICTO: una sola fila horizontal de 8 cuadros iguales de 256 x 256 píxeles (imagen total 2048 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto, sin efectos de movimiento). Todos miran hacia la DERECHA, de perfil o 3/4, con el pie de apoyo en la misma altura en todos los cuadros y centrados. Que no se corte ninguna parte del cuerpo ni la pierna extendida. Estilo de humor simpático, sin violencia gráfica.
