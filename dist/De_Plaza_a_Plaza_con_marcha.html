@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>De Plaza a Plaza</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 78 (poses de golpe dibujadas de Peroncito y Evita)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 79 (jefes m&aacute;s grandes y personajes m&aacute;s grandes dentro de las salas)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1109,9 +1109,10 @@ function sprKind(t){
   return null;
 }
 /* dibuja un cuadro de una hoja de sprites con los pies en (x,y); fl = destello al recibir un golpe */
+var MZ=1.7;function mz(){return miniOn?MZ:1;}
 function drawFoeFrame(k,fi,x,y,face,fl,al,ks){
   if(k==='gor')face=-face;/* la hoja del gorila mira a la izquierda */
-  var m=FOEM[k][fi],kk=0.5*(ks||1),w=m[2]*kk,h=m[3]*kk;
+  var m=FOEM[k][fi],kk=0.5*(ks||1)*mz(),w=m[2]*kk,h=m[3]*kk;
   ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.imageSmoothingEnabled=true;
   if(al!==undefined)ctx.globalAlpha=al;
   ctx.drawImage(fimg(k),m[0],m[1],m[2],m[3],-m[4]*kk,-h,w,h);
@@ -1188,8 +1189,8 @@ function toggleMelee(){melee=!melee;sfx('pick');updModeBtn();}
 function updModeBtn(){var b=document.getElementById('bM'),t=mLabel();if(!b)return;if(mBtnTx!==t){mBtnTx=t;b.textContent=t;}b.classList.toggle('on',melee);}
 function meleeP(){
   var kick=(opt.ch===1),i,e,n=0,up=false,w;
-  if(frame-(P.mLast||-99)>50)P.mc=0;up=(P.mc===1);P.mc=up?0:1;P.mLast=frame;P.mU=up?1:0;w=kick?(up?56:50):42;
-  var bx={x:P.face>0?P.x+2:P.x-2-w,y:P.y-(P.duck?24:(up?(kick?64:54):38)),w:w,h:P.duck?24:(up?(kick?64:54):40)};
+  if(frame-(P.mLast||-99)>50)P.mc=0;up=(P.mc===1);P.mc=up?0:1;P.mLast=frame;P.mU=up?1:0;w=(kick?(up?56:50):42)*mz();
+  var bx={x:P.face>0?P.x+2:P.x-2-w,y:P.y-(P.duck?24:(up?(kick?64:54):38))*mz(),w:w,h:(P.duck?24:(up?(kick?64:54):40))*mz()};
   P.mT=12;P.mK=kick?1:0;P.cd=kick?(up?17:13):(up?14:10);
   for(i=0;i<enemies.length;i++){e=enemies[i];
     if(e.hp>0&&!(e.tr>0)&&!(e.conv>0)&&hit(bx,ebox(e))){
@@ -1228,7 +1229,7 @@ function drawMelee(x,y){
     ctx.save();
     if(pr>0.12&&pr<0.7){var bk=(pr-0.12)/0.58,bxx,byy;
       if(P.mK){bxx=x+f*(P.mU?36:38);byy=y-(P.mU?46:22);}else{bxx=x+f*(P.mU?22:40);byy=y-(P.mU?56:31);}
-      mBurst(bxx,byy,bk);}
+      bxx=x+(bxx-x)*mz();byy=y+(byy-y)*mz();mBurst(bxx,byy,bk);}
     ctx.restore();return;
   }
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
@@ -1259,7 +1260,7 @@ function fireP(){
   var dx=P.face,dy=0;
   if(inp('up')&&!P.duck){ if(inp('left')||inp('right')){dx=P.face*0.7;dy=-0.7;} else {dx=0;dy=-1;} }
   P.aimx=dx;P.aimy=dy;P.shootT=14;
-  var ox=P.x+dx*10,oy=P.y-(P.duck?11:22)+dy*10,base=Math.atan2(dy,dx);
+  var ox=P.x+dx*10*mz(),oy=P.y-(P.duck?11:22)*mz()+dy*10,base=Math.atan2(dy,dx);
   var angs=P.spread>0?[base-0.22,base,base+0.22]:[base],i,w=P.wp||'base';
   if(w==='rayo'){
     /* rayo continuo: mientras mantenes el disparo hay un haz azul que atraviesa todo */
@@ -1313,8 +1314,8 @@ function ebullet(x,y,tx,ty,sp,ang){
   var a=Math.atan2(ty-y,tx-x)+(ang||0);
   ebullets.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp});
 }
-function pbox(){var h=P.duck?17:31;return {x:P.x-8,y:P.y-h,w:16,h:h};}
-function ebox(e){return {x:e.x-e.w/2,y:e.y-e.h,w:e.w,h:e.h};}
+function pbox(){var z=mz(),h=(P.duck?17:31)*z;return {x:P.x-8*z,y:P.y-h,w:16*z,h:h};}
+function ebox(e){var z=(miniOn&&e.t!=='flag')?MZ:1;return {x:e.x-e.w/2*z,y:e.y-e.h*z,w:e.w*z,h:e.h*z};}
 
 function moveP(minX,maxX){
   var l=inp('left'),r=inp('right');
@@ -1421,13 +1422,13 @@ function updatePlay(){
       if(e.sw>0){
         e.sw--;
         if(e.sw===12){
-          expl.push({x:e.x+(P.x<e.x?-1:1)*34,y:e.y-34,r:2,mr:16,c:'#fff3c4'});sfx('hit');
-          if(Math.abs(P.x-e.x)<70&&P.y>GY-66)hurtP();
+          expl.push({x:e.x+(P.x<e.x?-1:1)*50,y:e.y-46,r:2,mr:20,c:'#fff3c4'});sfx('hit');
+          if(Math.abs(P.x-e.x)<100&&P.y>GY-66)hurtP();
         }
       }else{
-        if(dd>38)e.x+=(P.x<e.x?-0.8:0.8)*dif().sp*0.78;
+        if(dd>54)e.x+=(P.x<e.x?-0.8:0.8)*dif().sp*0.78;
         e.acd--;
-        if(dd<84&&e.acd<=0){e.sw=28;e.acd=62;}
+        if(dd<118&&e.acd<=0){e.sw=28;e.acd=62;}
       }
     }
     else if(e.t==='walker'){e.x+=(P.x<e.x?-0.8:0.8)*dif().sp*(e.big?0.78:1);}
@@ -2673,10 +2674,10 @@ function melOn(ch){var c=CHR[ch];if(!c)return false;var im=cimg(c.mk);return im.
 function charOn(ch){var c=CHR[ch];if(!c)return false;var im=cimg(c.k);return im.complete&&im.naturalWidth>0;}
 /* protagonista: sprites dibujados (caminar, saltar, disparar, agacharse) */
 function drawHero(x,y,face,moving,ax,ay,S,ch){
-  S=S||{};var c=CHR[ch||0],mm=CHM[c.k],fi,k=0.62,m;
+  S=S||{};var c=CHR[ch||0],mm=CHM[c.k],fi,k=0.62*mz(),m;
   if(S.mel&&melOn(ch||0)){
     var mf=CM2[c.k][(S.mel.u?MEL_UPC:MEL_JAB)[Math.max(0,Math.min(11,S.mel.t))]];
-    ctx.fillStyle='rgba(10,12,28,.38)';ctx.beginPath();ctx.ellipse(x,y+1,13,3,0,0,6.3);ctx.fill();
+    ctx.fillStyle='rgba(10,12,28,.38)';ctx.beginPath();ctx.ellipse(x,y+1,13*mz(),3*mz(),0,0,6.3);ctx.fill();
     ctx.save();ctx.imageSmoothingEnabled=true;ctx.translate(x,y);ctx.scale(face,1);
     ctx.drawImage(cimg(c.mk),mf[0],mf[1],mf[2],mf[3],-mf[4]*k,-(mf[3]+mf[5])*k,mf[2]*k,mf[3]*k);
     ctx.restore();ctx.imageSmoothingEnabled=false;return;
@@ -2687,7 +2688,7 @@ function drawHero(x,y,face,moving,ax,ay,S,ch){
   else if(moving)fi=c.walk[Math.floor(frame/5)%c.walk.length];
   else fi=c.idle;
   m=mm[fi];
-  ctx.fillStyle='rgba(10,12,28,.38)';ctx.beginPath();ctx.ellipse(x,y+1,13,3,0,0,6.3);ctx.fill();
+  ctx.fillStyle='rgba(10,12,28,.38)';ctx.beginPath();ctx.ellipse(x,y+1,13*mz(),3*mz(),0,0,6.3);ctx.fill();
   ctx.save();ctx.imageSmoothingEnabled=true;ctx.translate(x,y);ctx.scale(face,1);
   ctx.drawImage(cimg(c.k),m[0],m[1],m[2],m[3],-m[4]*k,-m[3]*k,m[2]*k,m[3]*k);
   ctx.restore();ctx.imageSmoothingEnabled=false;
@@ -2978,7 +2979,7 @@ function drawEnemy(e){
   if(e.t==='flag'){drawFlag(e,sx);return;}
   if(e.t==='boss'){
     drawBoss(e,sx,col);
-    var bo=(stageIdx===5)?(foeOn('cow')?-12:-26):(e.bk?(BDIM[e.bk].h+16-112+(e.bk==='bmo'?-8:0)):0);
+    var bo=((stageIdx===5)?(foeOn('cow')?-12:-26):(e.bk?(BDIM[e.bk].h+16-112+(e.bk==='bmo'?-8:0)):0))+(miniOn?-36:0);
     rr(sx-30,e.y-112+bo,60,7,3,'#fff',INK);
     ctx.fillStyle='#e07b7b';ctx.fillRect(sx-29,e.y-111+bo,58*(Math.max(0,e.hp)/e.max),5);
     ctx.font='bold 11px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText(e.tag,sx,e.y-118+bo);ctx.textAlign='left';
@@ -2987,7 +2988,7 @@ function drawEnemy(e){
   if(e.conv>0){ctx.globalAlpha=0.55+0.25*Math.sin(frame/5);}
   if(e.spr&&foeOn(e.spr))drawFoeSprite(e,sx);else ESPR[stageIdx][e.t](sx,e.y,col);
   if(e.conv>0){ctx.globalAlpha=1;ctx.strokeStyle='#6fb6e8';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx,e.y-e.h/2,e.w/2+6,e.h/2+6,0,0,6.3);ctx.stroke();ctx.fillStyle='#6fb6e8';ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('♥',sx,e.y-e.h-14);ctx.textAlign='left';}
-  if(e.sp&&e.max){var by2=e.y-e.h-20;rr(sx-26,by2,52,7,3,'#fff',INK);ctx.fillStyle='#e07b7b';ctx.fillRect(sx-25,by2+1,50*(Math.max(0,e.hp)/e.max),5);ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText(e.tag,sx,by2-4);ctx.textAlign='left';}
+  if(e.sp&&e.max){var by2=e.y-e.h*mz()-20;rr(sx-26,by2,52,7,3,'#fff',INK);ctx.fillStyle='#e07b7b';ctx.fillRect(sx-25,by2+1,50*(Math.max(0,e.hp)/e.max),5);ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText(e.tag,sx,by2-4);ctx.textAlign='left';}
   else{ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;
   ctx.fillText(e.conv>0?'¡Superado!':e.tag,sx,e.y-e.h-(e.t==='flyer'?12:6));ctx.textAlign='left';}
 }
@@ -3094,32 +3095,32 @@ var MINI={
 var MINI0B={dx:5700,lab:'SINDICATO',kinds:['walker','shooter','walker','walker','shooter'],cap:true,ni:'La sede del sindicato',ti:'Una asamblea en pleno conflicto. Los rompehuelgas quieren entrar: defendé la sala hasta poder salir.',no:'¡Asamblea sostenida!',to:'Salís con la vida completa y disparo triple. En esos años los sindicatos ganaron peso y los convenios colectivos se extendieron.'};
 var miniCap=false,miniSp=false;
 var SPC={
- 1:{spr:'carn',ks:1.5,w:42,h:80,name:'El carnero',tag:'El carnero (rompehuelgas)',hp:42,
+ 1:{spr:'carn',ks:2,w:56,h:102,name:'El carnero',tag:'El carnero (rompehuelgas)',hp:42,
   d:['Soy un carnero: así llamaban en la jerga obrera a quien ocupa el puesto de un compañero que está en huelga. También se los llama rompehuelgas o esquiroles.',
      'Las patronales los contrataban para que la producción no parara y la huelga perdiera fuerza. Los gremios los consideraban una traición a la clase trabajadora.',
      'En los frigoríficos de Berisso, Ensenada y el Gran Buenos Aires los conflictos fueron muy duros en las décadas del 30 y el 40. El 17 de octubre de 1945 miles de obreros de los frigoríficos marcharon hacia Buenos Aires.'],
   q:['¿Qué es un "carnero" en la historia obrera?','Un trabajador que reemplaza a quienes están en huelga','Un delegado que organiza la huelga','Un inspector del frigorífico']},
- 2:{spr:'cleg',ks:1.5,w:42,h:80,name:'El legislador conservador',tag:'El legislador conservador',hp:40,
+ 2:{spr:'cleg',ks:2,w:56,h:102,name:'El legislador conservador',tag:'El legislador conservador',hp:40,
   d:['Represento a quienes postergaron durante décadas el voto de las mujeres. Hubo proyectos y reclamos de sufragistas como Julieta Lanteri y Alicia Moreau de Justo, pero nunca llegaban a ser ley.',
      'En 1932 un proyecto consiguió media sanción en Diputados y el Senado no lo trató. Recién con la ley 13.010, sancionada en 1947, las mujeres obtuvieron los mismos derechos políticos que los varones.',
      'Votaron por primera vez en elecciones nacionales el 11 de noviembre de 1951. Eva Perón impulsó el reclamo y la campaña para que se anotaran en el padrón.'],
   q:['¿Qué ley estableció en 1947 el voto femenino?','La ley 13.010','La ley Sáenz Peña','La ley de residencia']},
- 3:{spr:'ccur',ks:1.5,w:42,h:80,name:'El curandero',tag:'El curandero',hp:40,
+ 3:{spr:'ccur',ks:2,w:56,h:102,name:'El curandero',tag:'El curandero',hp:40,
   d:['Soy un curandero. Cuando no había hospitales cerca ni plata para pagar un médico, mucha gente buscaba remedios milagrosos y yo vivía de eso.',
      'Hasta 1946 la atención de la salud dependía de la caridad, de las mutuales o del bolsillo de cada uno. Las enfermedades como el paludismo y la tuberculosis eran muy comunes.',
      'Ramón Carrillo, al frente de la Secretaría de Salud (1946) y luego del Ministerio (1949), impulsó un plan de hospitales y campañas sanitarias. En esos años aumentó mucho la cantidad de camas disponibles.'],
   q:['¿Quién fue el ministro de Salud Pública del peronismo?','Ramón Carrillo','Bernardo Houssay','René Favaloro']},
- 4:{spr:'crec',ks:1.5,w:42,h:80,name:'El rector del arancel',tag:'El rector del arancel',hp:40,
+ 4:{spr:'crec',ks:2,w:56,h:102,name:'El rector del arancel',tag:'El rector del arancel',hp:40,
   d:['Soy el rector del arancel: represento a una universidad que cobraba para estudiar y estaba casi cerrada para los hijos de obreros.',
      'En 1948 se creó la Universidad Obrera Nacional, que formaba técnicos para hijos de trabajadores y hoy es la Universidad Tecnológica Nacional.',
      'En noviembre de 1949 un decreto suprimió los aranceles universitarios, y la universidad pasó a ser gratuita. Esa decisión es el antecedente de la gratuidad universitaria que existe hoy.'],
   q:['¿Qué se suprimió en 1949 en las universidades?','Los aranceles: se volvieron gratuitas','Los exámenes de ingreso','Las carreras de ingeniería']},
- 5:{spr:'cdam',ks:1.5,w:42,h:80,name:'La dama de beneficencia',tag:'La dama de beneficencia',hp:40,
+ 5:{spr:'cdam',ks:2,w:56,h:102,name:'La dama de beneficencia',tag:'La dama de beneficencia',hp:40,
   d:['Soy una dama de la Sociedad de Beneficencia, una institución de mujeres de la elite creada en 1823 que administraba hospitales, asilos y escuelas con una lógica de caridad.',
      'Por tradición, la presidencia de la Sociedad le correspondía a la esposa del presidente. En 1946 no se la dieron a Eva Perón y el gobierno terminó interviniendo la institución.',
      'En 1948 nació la Fundación de Ayuda Social María Eva Duarte de Perón, que después se llamó Fundación Eva Perón. Entregaba ayuda como un derecho y no como un favor.'],
   q:['Antes de la Fundación, la ayuda social estaba en manos de…','La Sociedad de Beneficencia, de damas de la elite','Los sindicatos','El Banco Central']},
- 6:{spr:'cconv',ks:1.5,w:42,h:80,name:'El convencional opositor',tag:'El convencional opositor',hp:40,
+ 6:{spr:'cconv',ks:2,w:56,h:102,name:'El convencional opositor',tag:'El convencional opositor',hp:40,
   d:['Soy un convencional de la oposición. En 1949 se reunió una Convención para reformar la Constitución, la primera reforma desde 1860.',
      'La reforma incorporó derechos del trabajador, de la ancianidad, de la educación y la función social de la propiedad. También permitió la reelección del presidente.',
      'La Unión Cívica Radical, principal oposición, se retiró de la Convención por desacuerdos con el procedimiento. Los críticos cuestionaron la reelección y los defensores destacaron los derechos sociales.'],
