@@ -99,14 +99,14 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 108 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 109 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
 <div id="wrap">
   <canvas id="c" width="640" height="360"></canvas>
-  <button id="gear" type="button" aria-label="Opciones y pausa">&#9881;</button>
-  <button id="fsb" type="button" aria-label="Pantalla completa">&#9974;</button>
+  <button id="gear" type="button" tabindex="-1" aria-label="Opciones y pausa">&#9881;</button>
+  <button id="fsb" type="button" tabindex="-1" aria-label="Pantalla completa">&#9974;</button>
   <div id="ctl">
     <div class="grp">
       <div class="stick" id="stick"><span class="ar u">&#9650;</span><span class="ar d">&#9660;</span><span class="ar l">&#9664;</span><span class="ar r">&#9654;</span><div class="knob" id="knob"></div></div>
@@ -493,8 +493,8 @@ var beams=[],carrierT=300,announce=null;
 var DIFF={easy:{sp:0.8,hp:0.7,bsp:0.8,bomb:58,name:'Fácil'},normal:{sp:1,hp:1,bsp:1,bomb:44,name:'Normal'},hard:{sp:1.2,hp:1.5,bsp:1.2,bomb:34,name:'Difícil'}};
 var touchCap=false;try{touchCap=window.matchMedia('(hover:none),(pointer:coarse)').matches;}catch(e){}
 var NET={role:null,pc:null,dc:null,dr:null,open:false,gIn:{},sx:[],curOv:null,snap:null,saved:null,wait:false,gkey:'',gcl:false,fmsg:false,es:null,room:''};
-var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,mm:'mar',pl:1,gm:'kill'};
-try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}}}catch(e){}
+var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,mm:'niv',pl:1,gm:'kill',mv:2};
+try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}if(sv0.mv!==2){opt.mm='niv';opt.mv=2;}}}catch(e){}
 if(!(opt.ch>=0&&opt.ch<4))opt.ch=0;if(opt.mm!=='mar'&&opt.mm!=='niv'&&opt.mm!=='tem')opt.mm='mar';if(opt.pl!==2)opt.pl=1;if(opt.gm!=='soft')opt.gm='kill';
 var CORRIDO=/[?&]corrido/.test(location.search);if(CORRIDO)opt.sg=false;/* ?corrido=1: sin carteles ni preguntas, para probar el juego de corrido */
 function saveOpt(){var a0=opt.sg,b0=opt.pl;if(NET.saved){opt.sg=NET.saved.sg;opt.pl=NET.saved.pl;}try{localStorage.setItem('dpap_opts',JSON.stringify(opt));}catch(e){}opt.sg=a0;opt.pl=b0;}
@@ -2464,11 +2464,13 @@ ov.addEventListener('change',function(e){
   };
   fr.readAsArrayBuffer(f);
 });
-gear.addEventListener('click',function(e){e.preventDefault();openOptions();});
+gear.addEventListener('mousedown',function(e){e.preventDefault();});
+gear.addEventListener('click',function(e){e.preventDefault();gear.blur();openOptions();});
 (function(){var b=document.getElementById('fsb'),d=document.documentElement;
 function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
 function sync(){document.body.classList.toggle('fs',isFs()||document.body.dataset.fsx==='1');setTimeout(function(){window.dispatchEvent(new Event('resize'));},60);}
-b.addEventListener('click',function(e){e.preventDefault();
+b.addEventListener('mousedown',function(e){e.preventDefault();});
+b.addEventListener('click',function(e){e.preventDefault();b.blur();
  if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
  if(document.body.dataset.fsx==='1'){document.body.dataset.fsx='0';sync();return;}
  var rq=d.requestFullscreen||d.webkitRequestFullscreen;
