@@ -1239,12 +1239,12 @@ function drawGhostPanel(){
   rr(24,10,9,342,5,'#6b4fb0',null);
   rr(40,24,250,20,10,'#6b4fb0',null);
   ctx.fillStyle='#fff';ctx.font='bold 10px DM Sans, sans-serif';ctx.fillText('El fantasma del futuro · tenés que responder',50,38);
-  if(foeOn('gfut'))drawFoeFrame('gfut',(Math.floor(frame/20)%2)?5:4,570,104,1,false,1,0.8);else drawGhostFig(574,62,0.46,frame,1);
+  if(foeOn('gfut')){drawFoeFrame('gfut',(Math.floor(frame/20)%2)?5:4,548,280+Math.sin(frame/18)*4,1,false,1,1.5);}else drawGhostFig(574,62,0.46,frame,1);
   ctx.fillStyle=INK;ctx.font='bold 20px Playfair Display, Georgia, serif';ctx.fillText('Sentido común o falacia',40,68);
   ctx.fillStyle='#6b4fb0';ctx.fillRect(40,73,160,2);
   ctx.font='12px DM Sans, sans-serif';ctx.fillStyle='#4a3f66';
   ctx.fillText(opt.gm==='soft'?'Si fallás, perdés 5 corazones.':'Si fallás, el fantasma te lleva puesto.',40,90);
-  if(!z.lay)quizLayout(z,40,100,536);
+  if(!z.lay)quizLayout(z,40,100,foeOn('gfut')?440:536);
   z.age=Math.max(0,t-20);
   if(t>20)drawQuiz(z);
   var b={x:214,y:318,w:388,h:24};
