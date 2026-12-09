@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 118 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 119 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1448,7 +1448,7 @@ function sprKind(t){
 /* dibuja un cuadro de una hoja de sprites con los pies en (x,y); fl = destello al recibir un golpe */
 var MZ=1.7,MZoff=false;function mz(){return (miniOn&&!MZoff)?MZ:1;}
 function drawFoeFrame(k,fi,x,y,face,fl,al,ks){
-  if(k==='gor')face=-face;/* la hoja del gorila mira a la izquierda */
+  if(k==='gor'||k==='bmo')face=-face;/* las hojas del gorila y del mosquito miran a la izquierda */
   var m=FOEM[k][fi],kk=0.5*(ks||1)*mz(),w=m[2]*kk,h=m[3]*kk;
   ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.imageSmoothingEnabled=true;
   if(al!==undefined)ctx.globalAlpha=al;
