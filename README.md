@@ -1,4 +1,4 @@
-# De Plaza a Plaza
+# Peroncito y Evita contra el liberalismo
 
 Juego de historia argentina para el celular y la compu, al estilo de los clásicos de correr y disparar (tipo Contra o Metal Slug). Va del 17 de octubre de 1945 al bombardeo de Plaza de Mayo del 16 de junio de 1955.
 
