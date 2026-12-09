@@ -432,3 +432,36 @@ Cuadros, de izquierda a derecha:
 8: derrotado: desinflado, la sábana arrugada en el piso con la galera encima, sin sangre.
 
 FORMATO ESTRICTO: una sola fila horizontal de 8 cuadros iguales de 256 x 256 píxeles (imagen total 2048 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto fuera de la banda). Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y centrados a la misma altura en todos los cuadros. Mismo diseño, mismos colores y misma cara en los 8 cuadros.
+
+
+######################################################################
+#### H) TRAJES NUEVOS + METRALLETA (4 hojas con arma + 2 hojas de golpes)
+######################################################################
+# Plan: Peroncito CIVIL (el actual, camisa blanca) y MILITAR; Evita GALA (la actual) y OBRERA.
+# Hojas con metralleta: H1 (Peroncito civil), H2 (Peroncito militar), H3 (Evita gala), H4 (Evita obrera).
+# Hojas de golpes de los trajes nuevos: H5 (Peroncito militar, usar F1 con el traje militar), H6 (Evita obrera, usar F2 con el traje obrera).
+# Cada hoja: 16 cuadros de 256 x 256 (total 4096 x 256).
+
+PLANTILLA H (cambiar [PERSONAJE] por el bloque de H1 a H4):
+Usá las imágenes adjuntas como referencia de estilo y de personaje. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande. [PERSONAJE] Mismo tamaño y mismas proporciones que en la hoja de referencia. En TODOS los cuadros lleva una METRALLETA de la década de 1940 tipo Thompson (cargador de tambor redondo, caño corto, culata de madera, empuñadura delantera), bien visible, sostenida con las dos manos. Estilo de humor simpático, sin sangre ni violencia gráfica.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata con la metralleta apoyada en la cadera, apuntando hacia adelante.
+7: parado en reposo, con la metralleta baja.
+8: salto: subiendo, con la metralleta hacia adelante.
+9: salto: cayendo, con la metralleta hacia adelante.
+10 a 12: disparando hacia adelante (tres cuadros, con pequeño retroceso y un fogonazo chico en la boca del caño).
+13: agachado, con la metralleta hacia adelante.
+14: agachado disparando hacia adelante, con fogonazo.
+15: disparando derecho hacia ARRIBA: la metralleta casi vertical, brazos estirados hacia arriba, con fogonazo.
+16: disparando en diagonal hacia arriba y adelante (45 grados), con fogonazo.
+
+FORMATO ESTRICTO: una sola fila horizontal de 16 cuadros iguales de 256 x 256 píxeles (imagen total 4096 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto, sin efectos de movimiento). Todos miran hacia la DERECHA, de perfil o 3/4, con los pies apoyados en la misma altura en todos los cuadros (salvo los de salto) y centrados. Que no se corte ninguna parte del cuerpo ni del arma. Mismo traje, mismos colores y misma cara en los 16 cuadros.
+
+H1. [PERSONAJE] = Es EXACTAMENTE el mismo personaje de la hoja de referencia (Peroncito, versión civil): pelo oscuro peinado hacia atrás, sonrisa, camisa blanca arremangada, pantalón beige, cinturón marrón y zapatos marrones.
+H2. [PERSONAJE] = Es Peroncito con el mismo rostro, pelo oscuro peinado hacia atrás y sonrisa de la hoja de referencia, pero en versión MILITAR: uniforme de general argentino de 1945, saco verde oliva con botones dorados y cinturón, pantalón de montar beige, botas altas negras y gorra de plato con visera. Sin medallas exageradas.
+H3. [PERSONAJE] = Es EXACTAMENTE el mismo personaje de la hoja de referencia (Evita, versión de gala): rubia con rodete, tailleur azul verdoso, pollera hasta la rodilla, medias claras y zapatos oscuros de taco bajo. Las poses deben ser decididas y elegantes, sin mostrar nada indebido.
+H4. [PERSONAJE] = Es Evita con el mismo rostro de la hoja de referencia, en versión OBRERA: camisa blanca de mangas arremangadas, pollera oscura hasta la rodilla, zapatos bajos, y el pelo rubio recogido en un rodete sujeto con una hebilla roja bien visible. Las poses deben ser decididas, sin mostrar nada indebido.
+
+H5. Golpes de Peroncito militar: usar el prompt F1 reemplazando la descripción del traje por la de H2 y adjuntando la hoja H2 como referencia.
+H6. Patadas de Evita obrera: usar el prompt F2 reemplazando la descripción del traje por la de H4 y adjuntando la hoja H4 como referencia.
