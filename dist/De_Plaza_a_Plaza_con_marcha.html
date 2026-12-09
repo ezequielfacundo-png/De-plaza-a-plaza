@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 123 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 124 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -973,6 +973,7 @@ function quizHit(z,lx,ly){
 function quizChoose(z,i){
   if(!z||z.done||i<0||i>2||z.o[i].bad)return;
   if(z.o[i].ok){
+    if(state==='sign'&&!z.o[0].bad&&!z.o[1].bad&&!z.o[2].bad){forP(function(){P.hp=Math.min(10,P.hp+2);});toastTx='¡Respuesta correcta a la primera! +1 de vida';toastT=220;}
     z.done=true;z.msg=0;z.autoT=34;sfx('pick');
     var r=z.lay.r[i];z.fx=[];
     for(var k=0;k<22;k++)z.fx.push({x:r.x+r.w*Math.random(),y:r.y+r.h/2,vx:rnd(-2.2,2.2),vy:rnd(-3.4,-0.4),l:rint(18,30),s:rint(2,4),c:['#f3cf5e','#7fc47f','#6fb6e8','#f2a7a0'][k%4]});
