@@ -72,6 +72,13 @@ body.ctl-hide #ctl{display:none}
 }
 footer{max-width:960px;margin:10px auto;padding:10px 14px;background:var(--ink);color:var(--bone);font-size:12px;text-align:center;border-radius:8px}
 #ov{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;background:var(--bone);overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
+#fsb{position:absolute;top:44px;right:48px;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:var(--bone);color:var(--ink);font-size:17px;line-height:1;padding:0;opacity:.85;cursor:pointer;z-index:6}
+body.fs{background:#000}
+body.fs header,body.fs footer{display:none}
+body.fs #wrap{margin:0 auto;max-width:none;width:min(100vw, calc(100vh * var(--ar,1.7778)));width:min(100vw, calc(100dvh * var(--ar,1.7778)))}
+body.fs canvas{border-width:0;border-radius:0}
+body.fs #fsb{top:8px;right:8px}
+body.fs #gear{top:8px;right:48px}
 #card{width:100%;max-width:640px;margin:auto 0}
 #card h2{font-family:'Playfair Display',Georgia,serif;font-size:26px;margin:4px 0 8px;line-height:1.15}
 #card p,#card li{font-size:15px;line-height:1.5;text-align:justify;margin:6px 0}
@@ -91,13 +98,14 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 106 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 107 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
 <div id="wrap">
   <canvas id="c" width="640" height="360"></canvas>
   <button id="gear" type="button" aria-label="Opciones y pausa">&#9881;</button>
+  <button id="fsb" type="button" aria-label="Pantalla completa">&#9974;</button>
   <div id="ctl">
     <div class="grp">
       <div class="stick" id="stick"><span class="ar u">&#9650;</span><span class="ar d">&#9660;</span><span class="ar l">&#9664;</span><span class="ar r">&#9654;</span><div class="knob" id="knob"></div></div>
@@ -2455,6 +2463,16 @@ ov.addEventListener('change',function(e){
   fr.readAsArrayBuffer(f);
 });
 gear.addEventListener('click',function(e){e.preventDefault();openOptions();});
+(function(){var b=document.getElementById('fsb'),d=document.documentElement;
+function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function sync(){document.body.classList.toggle('fs',isFs()||document.body.dataset.fsx==='1');setTimeout(function(){window.dispatchEvent(new Event('resize'));},60);}
+b.addEventListener('click',function(e){e.preventDefault();
+ if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+ if(document.body.dataset.fsx==='1'){document.body.dataset.fsx='0';sync();return;}
+ var rq=d.requestFullscreen||d.webkitRequestFullscreen;
+ if(rq){try{var r=rq.call(d);if(r&&r.catch)r.catch(function(){document.body.dataset.fsx='1';sync();});}catch(x){document.body.dataset.fsx='1';sync();}}
+ else{document.body.dataset.fsx='1';sync();}});
+document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);})();
 ov.addEventListener('click',function(e){
   var t=e.target;while(t&&t!==ov&&!t.getAttribute('data-act'))t=t.parentNode;
   if(!t||t===ov)return;
