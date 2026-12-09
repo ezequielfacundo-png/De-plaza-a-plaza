@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 117 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 118 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1505,7 +1505,7 @@ var BDIM={bpa:{w:56,h:100,mx:30,my:60},bch:{w:86,h:74,mx:46,my:38},bpo:{w:60,h:9
 function bossSprKey(){var k=BSPR[stageIdx];return (k&&foeOn(k))?k:null;}
 function spawnBoss(){
   bossOn=true;sfx('alert');
-  var b={t:'boss',x:st.len-120,base:st.len-120,y:GY,w:64,h:84,hp:Math.round(st.bossHp*2*dif().hp),max:Math.round(st.bossHp*2*dif().hp),cd:70,ph:0,fl:0,tag:st.boss};
+  var b={t:'boss',x:st.len-120,base:st.len-120,y:GY,w:64,h:84,hp:Math.round(st.bossHp*3*dif().hp),max:Math.round(st.bossHp*3*dif().hp),cd:70,ph:0,fl:0,tag:st.boss};
   if(stageIdx===5){b.w=104;b.h=92;b.hd=0;}
   var bk=bossSprKey();if(bk){b.spr=bk;b.w=BDIM[bk].w;b.h=BDIM[bk].h;b.bk=bk;if(bk==='bmo')b.y=GY-6;}
   enemies.push(b);
@@ -1526,7 +1526,7 @@ function nearestFoe(x,y,rng){
 }
 function convert(e){
   if(e.t==='boss'&&e.tr>0)return;
-  if(e.t==='boss'||e.t==='flag'){e.hp-=2;e.fl=4;sfx('bosshit');if(e.hp<=0)killE(e);return;}
+  if(e.t==='boss'||e.t==='flag'){e.hp-=1;e.fl=4;sfx('bosshit');if(e.hp<=0)killE(e);return;}
   if(e.t==='carrier'){e.hp-=2;e.fl=4;if(e.hp<=0)killE(e);return;}
   if(e.conv)return;
   e.conv=420;e.fl=0;sfx('pick');
@@ -1901,7 +1901,7 @@ function updatePlay(){
         if(e.shield>0){expl.push({x:b.x,y:b.y,r:1,mr:9,c:'#ffffff'});sfx('hit');gone=true;break;}
         if(b.hit){if(b.hit.indexOf(e)>=0)continue;b.hit.push(e);}
         if(e.t==='carrier'&&b.k==='base'&&false){}
-        e.hp-=(b.dmg||1);e.fl=4;
+        e.hp-=(e.t==='boss'?1:(b.dmg||1));e.fl=4;
         if(e.hp<=0)killE(e);else sfx(e.t==='boss'?'bosshit':'hit');
         if(b.pierce>0){b.pierce--;}else{gone=true;break;}
       }
@@ -2417,7 +2417,9 @@ function guestTick(){
   if(frame%2===0){var m=(inp('left')?1:0)|(inp('right')?2:0)|(inp('jump')?4:0)|(inp('fire')?8:0)|(inp('up')?16:0)|(inp('down')?32:0);netSendU('i'+m);}
 }
 
-function showOv(html){card.innerHTML=html;ov.style.display='flex';ov.scrollTop=0;drawPreviews();
+function fitCard(){var z=Math.max(1,Math.min(innerWidth/720,innerHeight/470,2.8));card.style.zoom=z>1.04?z:'';}
+window.addEventListener('resize',fitCard);
+function showOv(html){card.innerHTML=html;fitCard();ov.style.display='flex';ov.scrollTop=0;drawPreviews();
   if(NET.role==='host'&&NET.open&&state!=='paused'&&/data-act="(next|retry|final|finalgo|finalskip|again)"/.test(html)){NET.curOv=html;netSendR({t:'ov',h:html});}}
 function hideOv(){ov.style.display='none';if(NET.role==='host'&&NET.open){NET.curOv=null;netSendR({t:'hov'});}}
 function showStageCard(){
