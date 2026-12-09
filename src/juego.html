@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 112 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 113 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1395,9 +1395,9 @@ function drawFoeFrame(k,fi,x,y,face,fl,al,ks){
 function drawFoeSprite(e,sx){
   var k=e.spr,face=(P&&P.x<e.x)?-1:1,fi;
   ctx.fillStyle='rgba(10,12,28,.34)';ctx.beginPath();ctx.ellipse(sx,GY+1,12,2.6,0,0,6.3);ctx.fill();
-  if(NEWK[k]){fi=Math.floor((frame+e.ph*5)/8)%4;}
-  else if(e.t==='flyer'&&k==='mosq'){fi=(e.dv>0)?4:Math.floor((frame+e.ph*3)/3)%4;face=(e.vx<0)?-1:1;}
-  else if(e.t==='flyer'){fi=Math.floor((frame+e.ph*3)/(k==='moth'?4:3))%6;face=(e.vx<0)?-1:1;}
+  if(NEWK[k]){fi=Math.floor((frame+e.ph*5)/8)%4;if(e.t==='flyer')face=(e.vx<0)?-1:1;}
+  else if(e.t==='flyer'&&k==='mosq'){fi=(e.dv>0)?4:Math.floor((frame+e.ph*3)/3)%4;face=(e.fd||((e.vx<0)?-1:1));}
+  else if(e.t==='flyer'){fi=Math.floor((frame+e.ph*3)/(k==='moth'?4:3))%6;face=(e.fd||((e.vx<0)?-1:1));}
   else if(e.t==='walker')fi=Math.floor((frame+e.ph*5)/6)%6;
   else fi=(e.cd<24)?(e.cd>12?6:7):0;
   if(e.sp&&e.t==='walker'){if(e.sw>0)fi=(e.sw>14)?6:7;}
@@ -1416,7 +1416,8 @@ function drawCowSprite(e,sx,y,fl){
 function mkEnemy(t,x){
   if(t==='jumper')t='walker';/* sin muñequitos saltarines */
   if(stageIdx===0&&!phase2&&!miniOn&&t==='flyer')t='walker';
-  if(((stageIdx===0&&phase2)||stageIdx===1||stageIdx===2||stageIdx===6||stageIdx>=10)&&(t==='jumper'||t==='flyer'))t=(t==='jumper')?'walker':'shooter';
+  var keepFly=(stageIdx>=10&&t==='flyer'&&NSPR[stageIdx]&&NSPR[stageIdx].flyer);
+  if(((stageIdx===0&&phase2)||stageIdx===1||stageIdx===2||stageIdx===6||stageIdx>=10)&&(t==='jumper'||t==='flyer')&&!keepFly)t=(t==='jumper')?'walker':'shooter';
   var e={t:t,x:x,y:GY,w:14,h:22,hp:3,vx:0,vy:0,cd:rint(40,100),ph:Math.random()*6.28,fl:0,tag:((stageIdx===0&&!phase2)?TAGS0B:TAGS[stageIdx])[t]};
   if(t==='jumper'){e.w=18;e.h=18;e.hp=4;}
   if(t==='flyer'){e.hp=2;e.w=20;e.h=12;e.y0=rnd(95,175);e.y=e.y0;e.vx=-1.2*dif().sp;}
@@ -1426,6 +1427,7 @@ function mkEnemy(t,x){
   }
   if((stageIdx===0||stageIdx===1||stageIdx===6)&&t==='walker'&&foeOn('cap')&&Math.random()<(stageIdx===6?0.2:(stageIdx===0?0.14:0.3))){e.spr='cap';e.ks=1.3;e.big=true;e.hp=7;e.w=32;e.h=58;e.tag=(stageIdx===6)?'Capataz del latifundio':'Rompehuelgas';}
   if(e.spr&&NEWK[e.spr]){e.ks=0.8;e.w=16;e.h=(t==='shooter')?40:38;}
+  if(e.spr&&NEWK[e.spr]&&t==='flyer'){var pl=(e.spr==='e15a');e.w=pl?36:26;e.h=pl?20:22;e.vx=-(pl?2.1:1.5)*dif().sp;e.y0=pl?rnd(70,125):rnd(95,160);e.y=e.y0;e.hp=2;}
   if(e.spr){e.ks=(e.ks||1)*1.22;e.w=Math.round(e.w*1.22);e.h=Math.round(e.h*1.22);}
   e.hp=Math.max(1,Math.round(e.hp*1.5*dif().hp));
   return e;
@@ -1886,8 +1888,10 @@ function updatePlay(){
         e.cd--;if(e.cd<=0){e.dv=26;var mdx=P.x-e.x,mdy=(P.y-20)-e.y,mdl=Math.hypot(mdx,mdy)||1;e.dvx=mdx/mdl*3.1;e.dvy=mdy/mdl*3.1;e.cd=rint(110,190);}
       }
       e.vx=(P.x<e.x)?-1:1;e.x=Math.max(10,Math.min(W-10,e.x));e.y=Math.max(40,Math.min(GY-6,e.y));
+      if(e.lx!==undefined){var fdx=e.x-e.lx;if(Math.abs(fdx)>0.25)e.fd=fdx>0?1:-1;}e.lx=e.x;
     }
-    else if(e.t==='flyer'){e.x+=e.vx;e.y=e.y0+Math.sin(frame/18+e.ph)*20;}
+    else if(e.t==='flyer'){e.x+=e.vx;e.y=e.y0+Math.sin(frame/18+e.ph)*(e.spr==='e15a'?10:20);
+      if(e.spr==='e15a'){e.cd--;if(e.cd<=0&&e.x>camX+24&&e.x<camX+W-24){ebullet(e.x,e.y-6,P.x,P.y-14,2.4*dif().bsp,0);e.cd=75;}}}
     else if(e.t==='shooter'){
       e.cd--;
       if(e.cd<=0&&e.x>camX+10&&e.x<camX+W-10){ebullet(e.x,e.y-(e.spr?30:18),P.x,P.y-14,2.1*dif().bsp,0);e.cd=115;}
@@ -2427,7 +2431,8 @@ function optionsHtml(){
      '<div style="margin-top:6px">Tamaño de los controles:<div class="chips">'+chip('sz:100','Normal',opt.sz===100)+chip('sz:70','Pequeño (70%)',opt.sz===70)+chip('sz:50','Mini (50%)',opt.sz===50)+'</div></div>'+
      '<div class="prev"><div class="stick"><span class="ar u">&#9650;</span><span class="ar d">&#9660;</span><span class="ar l">&#9664;</span><span class="ar r">&#9654;</span><div class="knob"></div></div><button class="btn jump" type="button">SALTAR</button><button class="btn fire" type="button">FUEGO</button></div>'+
      '<small>Así se ven los controles: palanca a la izquierda (arriba apunta, abajo agacha).</small></div>';
-  h+='<button class="go" data-act="optback">Volver</button>';
+  h+='<button class="go" data-act="optback">Volver al juego</button>';
+  if(state==='paused'&&!NET.role)h+=' <button class="go alt" data-act="tomenu">Volver al men&uacute; principal y elegir otra etapa</button>';
   return h;
 }
 function openOptions(){
@@ -2499,6 +2504,7 @@ function doAct(a){
   else if(a==='primer')showPrimer();
   else if(a==='install'){if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.then(function(){deferredInstall=null;showTitle();});}}
   else if(a==='again')showTitle();
+  else if(a==='tomenu'){saveOpt();stopMarcha();musicStop();fadeA=0;fadeD=0;fadeCb=null;POPE=null;miniOn=false;clearT=0;state='title';showTitle();}
   else if(a==='opts')openOptions();
   else if(a.indexOf('ch:')===0){opt.ch=parseInt(a.split(':')[1],10);saveOpt();if(PLY[0])PLY[0].ch=opt.ch;if(PLY[1])PLY[1].ch=opt.ch^1;var bs=card.querySelectorAll('.charbtn');for(var bi=0;bi<bs.length;bi++){bs[bi].classList.toggle('sel',bs[bi].getAttribute('data-act')===a);}}
   else if(a.indexOf('pl:')===0){opt.pl=(parseInt(a.split(':')[1],10)===2)?2:1;saveOpt();var cs=card.querySelectorAll('.chip[data-act^="pl:"]');for(var ci=0;ci<cs.length;ci++){cs[ci].classList.toggle('sel',cs[ci].getAttribute('data-act')===a);}}
@@ -3016,7 +3022,7 @@ var HL2=['¡Extra! Se firman convenios','Llega el aguinaldo','Más jubilados cob
 var HL3=['¡Extra! Votan las mujeres','Ley 13.010 aprobada','Evita habla en Plaza de Mayo'],FIG3=['npc2','npc5','fcan','npc3','npc2','npc6','npc5','fcan'];
 var HL4=['¡Extra! Nuevos hospitales','Campaña contra el paludismo','Nace el Ministerio de Salud'],FIG4=['npc3','npc1','fcan','npc3','npc5','npc4','npc2','fcan'];
 var HLN={10:['¡Extra! Los trenes son del país','Nuevos coches y boleterías','Ramales renovados'],11:['¡Extra! Casas para trabajadores','Créditos para la casa propia','Barrios nuevos'],12:['¡Extra! Vacaciones pagas','Hoteles para todos','Colonias de vacaciones'],13:['¡Extra! Se nacionaliza el Banco Central','Los teléfonos pasan al Estado','Independencia económica'],14:['¡Extra! Nuevo avión argentino','Crece la industria','Fábricas en todo el país'],15:['¡Extra! Derechos del Trabajador','Nueva Constitución','Más protección al trabajo'],16:['Evita está muy enferma','El país en duelo','Multitudes despiden a Evita'],17:['Tensión en Plaza de Mayo','Rumores de golpe','Piden calma']};
-var FIGN={};(function(){for(var q=10;q<=17;q++){var a='npc'+q,b='npc'+(q===17?10:q+1),c='npc'+(q===10?17:q-1);FIGN[q]=[a,b,'fcan',a,c,b,c,'fcan'];}})();
+var FIGN={};(function(){var O={10:['npc11','npc15'],11:['npc15','npc14'],12:['npc15','npc11'],13:['npc15','npc14'],14:['npc15','npc13'],15:['npc14','npc13'],16:['npc15','npc17'],17:['npc15','npc16']};for(var q=10;q<=17;q++){var a='npc'+q,b=O[q][0],c=O[q][1];FIGN[q]=[a,b,'fcan',a,c,b,c,'fcan'];}})();
 var HL7=['¡Extra! Se reforma la Constitución','Los recursos son de la Nación','Derechos del trabajador en la Constitución'],FIG7=['npc1','npc6','fcan','npc2','npc4','npc5','npc1','fcan'];
 var HL6=['¡Extra! Universidad gratuita','Nuevas escuelas técnicas','Reforma de la Constitución'],FIG6=['npc4','npc1','fcan','npc4','npc3','npc2','npc6','fcan'];
 var HL5=['¡Extra! Nace la Fundación','Derechos de la ancianidad','Juguetes para todos los chicos'],FIG5=['npc5','npc2','fcan','npc5','npc3','npc1','npc2','fcan'];
@@ -3545,9 +3551,9 @@ var NS=[
  card:{tag:'Conquista 12 de 15 · 1947-1952',title:'Fábricas argentinas y trabajo industrial',body:['El Primer Plan Quinquenal impulsó la industria nacional con créditos del Banco de Crédito Industrial, protección frente a productos importados y compras del Estado. Se crearon empresas y se fabricaron aviones como el Pulqui, el rastrojero y maquinaria. Creció el empleo industrial y los obreros ganaron peso en la economía.'],dato:'El modelo tuvo límites: dependía de importar maquinaria e insumos con divisas que escaseaban, y a partir de 1949-1952 una sequía y la falta de dólares forzaron un plan de austeridad. La industria creció, pero con tensiones.'}},
 {n:13,year:'1947-1955',name:'Derechos del Trabajador y Fundación en los barrios',short:'Derechos y barrios',sky:'#f3d9c3',far:'#eddfcb',bld:'#d8c3a8',gnd:'#e6d5b4',foe:'#c4a58f',len:12400,boss:'El señor del «que se arreglen solos»',bossHp:54,foes:['Indiferencia','Sin ayuda','Que se arreglen'],mix:['walker','walker','shooter','walker','shooter'],
  card:{tag:'Conquista 13 de 15 · 1947-1955',title:'Derechos del Trabajador y ayuda social',body:['El 24 de febrero de 1947 Perón proclamó los Derechos del Trabajador, que dos años después entraron a la Constitución. La Fundación Eva Perón, creada en 1948, llevó ayuda a los barrios con hogares, escuelas, policlínicos, ropa y juguetes. En 1946 el gobierno dejó de financiar a la Sociedad de Beneficencia, que se ocupaba de la asistencia social, y la tarea pasó a manos del Estado y la Fundación.'],dato:'La ayuda de la Fundación era directa y rápida, pero muchos la criticaron: para sus adversarios mezclaba la ayuda con la propaganda política; para sus defensores, convirtió un favor en un derecho.'}},
-{n:14,year:'1951-1952',name:'Luto y despedida de Eva Perón',short:'Luto',sky:'#c7d2dc',far:'#d8dde0',bld:'#cdc6bb',gnd:'#dcd6c6',foe:'#9fa4ab',len:11400,boss:'El cizañero',bossHp:50,foes:['Rumor','Cizaña','Odio'],mix:['walker','walker','shooter','walker','shooter'],
+{n:14,year:'1951-1952',name:'Luto y despedida de Eva Perón',short:'Luto',sky:'#c7d2dc',far:'#d8dde0',bld:'#cdc6bb',gnd:'#dcd6c6',foe:'#9fa4ab',len:11400,boss:'El cizañero',bossHp:50,foes:['Rumor','Cizaña','Odio'],mix:['walker','walker','flyer','shooter','flyer'],
  card:{tag:'Conquista 14 de 15 · 1951-1952',title:'La despedida de Evita',body:['En agosto de 1951 Evita renunció a la candidatura a vicepresidenta, en un acto multitudinario en la avenida 9 de Julio. Murió el 26 de julio de 1952, a los 33 años. Se decretó duelo nacional y miles de personas hicieron largas filas para despedirla durante días.'],dato:'La reacción fue muy distinta según el sector: para millones de personas fue una pérdida muy dolorosa y para sus adversarios fue un símbolo de lo que rechazaban. En 1955 su cuerpo fue ocultado y recién en 1971 regresó al país.'}},
-{n:15,year:'1953-1955',name:'Conflictos y conspiración (1953-1955)',short:'Camino al golpe',sky:'#c5c8cf',far:'#d6d6d9',bld:'#cbc4ba',gnd:'#d9d3c3',foe:'#a29d9b',len:12600,boss:'El almirante conspirador',bossHp:60,foes:['Conspiración','Sin diálogo','Violencia'],mix:['walker','walker','shooter','walker','shooter'],
+{n:15,year:'1953-1955',name:'Conflictos y conspiración (1953-1955)',short:'Camino al golpe',sky:'#c5c8cf',far:'#d6d6d9',bld:'#cbc4ba',gnd:'#d9d3c3',foe:'#a29d9b',len:12600,boss:'El almirante conspirador',bossHp:60,foes:['Conspiración','Sin diálogo','Violencia'],mix:['walker','flyer','shooter','flyer','walker','flyer'],
  card:{tag:'Conquista 15 de 15 · 1953-1955',title:'El camino al 16 de junio',body:['Desde 1954 creció el conflicto entre el gobierno y la Iglesia: se aprobó el divorcio vincular y se limitaron las clases de religión. En 1955 hubo una procesión de Corpus Christi, el 11 de junio, y una conspiración de sectores militares y civiles. Por todo eso se llegó al 16 de junio de 1955, cuando aviones navales bombardearon la Plaza de Mayo.'],dato:'En septiembre de 1955 un golpe militar derrocó a Perón. Los historiadores discuten cuánto pesó la economía, la Iglesia, el autoritarismo del gobierno y la oposición política en el camino a ese golpe.'}}
 ];
 var INF=[
@@ -3729,7 +3735,7 @@ for(var q=0;q<8;q++){var si=NI[q],S=NS[q];
  TAGS[si]=TGN[q];STY[si]=STYN[q];WTHEME[si]=WTN[q];FALL[si]=FLN[q];L1S[si]=1;
  DOCNS[si]=DNN[q];DOCHS[si]=DHN[q];
  BSPR[si]=BOSSN[q].k;ATK[BOSSN[q].k]=BOSSN[q].a;
- NSPR[si]={walker:EN2[q][0],shooter:EN2[q][1]};
+ NSPR[si]={walker:EN2[q][0],shooter:EN2[q][1]};if(q===6){NSPR[si]={walker:'e14a',shooter:'e14a',flyer:'e14b'};}if(q===7){NSPR[si]={walker:'e15b',shooter:'e15b',flyer:'e15a'};}
  if(BGK[q])BGIMG[si]={full:true,f:1,dy:0,dw:640,dh:360,src:IMGS2[BGK[q]]};
 }
 for(var k=7;k<10;k++)if(!NPCS[k])NPCS[k]=NPCS[0];
