@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 89 (pantalla previa con Evita y lecturas recomendadas)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 90 (teclado: m&aacute;s teclas de disparo)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -703,7 +703,7 @@ function inp(k){
   if(k==='left')return keys.ArrowLeft||keys.KeyA||touch.left||gp.left;
   if(k==='right')return keys.ArrowRight||keys.KeyD||touch.right||gp.right;
   if(k==='jump')return keys.Space||keys.KeyX||keys.KeyK||touch.jump||gp.jump||keys.ArrowUp||keys.KeyW||gp.up;
-  if(k==='fire')return keys.KeyZ||keys.KeyJ||keys.KeyC||touch.fire||gp.fire;
+  if(k==='fire')return keys.KeyZ||keys.KeyJ||keys.KeyC||keys.KeyF||keys.KeyN||keys.ControlLeft||keys.ControlRight||keys.ShiftLeft||keys.ShiftRight||touch.fire||gp.fire;
   if(k==='up')return keys.ArrowUp||keys.KeyW||touch.up||gp.up;
   if(k==='down')return keys.ArrowDown||keys.KeyS||touch.down||gp.down;
   return false;
@@ -1768,7 +1768,7 @@ function showTitle(){
   var h='<span class="tag">Historia Argentina Reciente · 1945-1955</span><h2>Peroncito y Evita contra el liberalismo</h2>'+
   '<p>Empieza con una Plaza de Mayo llena de trabajadores el 17 de octubre de 1945 y termina con otra Plaza de Mayo, bombardeada, el 16 de junio de 1955. En el medio, diez años que cambiaron la Argentina.</p>'+
   '<p>En las siete etapas avanzás, saltás y enfrentás <b>obstáculos sociales</b> y personajes de la época: despidos, salarios bajos, exclusión, enfermedad y barreras de clase. Podés disparar o pelear a golpes. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
-  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X, botones superiores o gatillos para disparar, Y para cambiar entre arma y golpe, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z o J para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces) y rayo peronizador (un haz azul continuo: los obstáculos que toca dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
+  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X, botones superiores o gatillos para disparar, Y para cambiar entre arma y golpe, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z, J, C, F, Ctrl o Shift para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces) y rayo peronizador (un haz azul continuo: los obstáculos que toca dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
   '<div style="margin-top:6px"><b>Elegí tu personaje</b></div>'+charHtml()+
   '<div class="note"><b>Instalarlo como app (gratis):</b> en Android con Chrome, tocá el menú ⋮ y «Instalar app» (o el botón «Instalar en el celu» si aparece). En iPhone, abrilo en Safari, tocá Compartir y «Agregar a inicio». Una vez instalado funciona sin internet.</div>'+
   '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
@@ -3763,25 +3763,26 @@ if(TESTM){
   tb.onclick=function(ev){ev.stopPropagation();testSkip();};document.body.appendChild(tb);
   setInterval(function(){tb.style.display=(state==='sign'||state==='talk')?'block':'none';},150);
 }
+function kc(e){var c=e.code;if(c&&c!=='Unidentified')return c;var k=e.key||'';if(k===' ')return 'Space';if(k.length===1){var u=k.toUpperCase();if(u>='A'&&u<='Z')return 'Key'+u;if(u>='0'&&u<='9')return 'Digit'+u;}return k==='Control'?'ControlLeft':k==='Shift'?'ShiftLeft':k;}
 window.addEventListener('keydown',function(e){
-  if(TESTM&&e.code==='Escape'&&!e.repeat&&(state==='sign'||state==='talk')){testSkip();return;}
-  if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat){
+  if(TESTM&&kc(e)==='Escape'&&!e.repeat&&(state==='sign'||state==='talk')){testSkip();return;}
+  if((kc(e)==='KeyP'||kc(e)==='Escape')&&!e.repeat){
     if(state==='play'||state==='final')openOptions();
     else if(state==='paused')closeOptions();
   }
-  if((state==='sign'||state==='talk')&&(e.code==='Enter'||e.code==='NumpadEnter')&&!e.repeat){trySkipSign();}
+  if((state==='sign'||state==='talk')&&(kc(e)==='Enter'||kc(e)==='NumpadEnter')&&!e.repeat){trySkipSign();}
   if((state==='sign'||state==='talk')&&qActive()&&!e.repeat){
-    if(e.code==='ArrowUp'||e.code==='KeyW')qMove(-1);
-    else if(e.code==='ArrowDown'||e.code==='KeyS')qMove(1);
-    else if(e.code==='Digit1'||e.code==='Numpad1')qPick(0);
-    else if(e.code==='Digit2'||e.code==='Numpad2')qPick(1);
-    else if(e.code==='Digit3'||e.code==='Numpad3')qPick(2);
+    if(kc(e)==='ArrowUp'||kc(e)==='KeyW')qMove(-1);
+    else if(kc(e)==='ArrowDown'||kc(e)==='KeyS')qMove(1);
+    else if(kc(e)==='Digit1'||kc(e)==='Numpad1')qPick(0);
+    else if(kc(e)==='Digit2'||kc(e)==='Numpad2')qPick(1);
+    else if(kc(e)==='Digit3'||kc(e)==='Numpad3')qPick(2);
   }
-  if(e.code==='KeyV'&&!e.repeat&&(state==='play'||state==='final'))toggleMelee();
-  keys[e.code]=true;
-  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.code)>=0&&ov.style.display==='none')e.preventDefault();
+  if(kc(e)==='KeyV'&&!e.repeat&&(state==='play'||state==='final'))toggleMelee();
+  keys[kc(e)]=true;
+  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(kc(e))>=0&&ov.style.display==='none')e.preventDefault();
 });
-window.addEventListener('keyup',function(e){keys[e.code]=false;});
+window.addEventListener('keyup',function(e){keys[kc(e)]=false;});
 window.addEventListener('blur',function(){keys={};});
 function bind(id,k){
   var el=document.getElementById(id);
