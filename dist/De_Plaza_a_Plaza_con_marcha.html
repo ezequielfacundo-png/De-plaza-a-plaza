@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 121 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 122 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1814,7 +1814,7 @@ function drawHz(){
 var drawEnemy0=null;
 function drawEnemyFx(e){
   var sx=e.x-camX,ty,face=(P&&P.x<e.x)?-1:1;
-  if(e.shield>0){ctx.save();ctx.translate(sx+face*26,e.y-64);ctx.fillStyle='#c8333b';ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,27,Math.PI*1.1,Math.PI*1.9);ctx.lineTo(0,-2);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(0,34);ctx.stroke();ctx.restore();}
+  if(e.shield>0){ctx.save();ctx.translate(sx+face*30,e.y-e.h*0.55);ctx.rotate(face*Math.PI/2);ctx.fillStyle='#c8333b';ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,27,Math.PI*1.1,Math.PI*1.9);ctx.lineTo(0,-2);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(0,34);ctx.stroke();ctx.restore();ctx.save();ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';var shw=ctx.measureText('¡Paraguas! Tus tiros rebotan').width+10;rr(sx-shw/2,e.y-e.h-26,shw,15,6,'rgba(255,248,230,.92)',INK);ctx.fillStyle=INK;ctx.fillText('¡Paraguas! Tus tiros rebotan',sx,e.y-e.h-15);ctx.restore();}
   if(e.tel>0&&Math.floor(frame/4)%2===0){ty=e.y-(e.t==='flag'?150:Math.max(e.h||60,70)+34)*(miniOn&&e.t!=='flag'?1.25:1);
     ctx.fillStyle='#c8333b';ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(sx,ty,11,0,6.3);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 15px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('!',sx,ty+5);ctx.textAlign='left';}
 }
