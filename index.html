@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 86 (etapa 5 enriquecida: Fundaci&oacute;n, documentos, bultos de ayuda, figurantes)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 87 (etapa 6 enriquecida: universidad, documentos, pilas de libros, figurantes)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2172,7 +2172,7 @@ function darkGrade(k){
 /* figurantes de fondo (nivel 1): gente que hace cosas detras del recorrido */
 var FIGK=['fdes','ftac','fcan'];
 function drawFigurantes(){
-  if((stageIdx===1||stageIdx===2||stageIdx===3||stageIdx===5)&&st){drawFig2();return;}
+  if(stageIdx>0&&stageIdx<6&&st){drawFig2();return;}
   if(stageIdx!==0||phase2||!st)return;
   var n=Math.floor((st.len-1400)/330),i,x,k,sx,fi,u,face,wx,t;
   for(i=0;i<=n;i++){
@@ -2191,7 +2191,7 @@ function drawFigurantes(){
   }
 }
 /* ===== nivel 1: vida de fondo, lluvia, charcos, cercos, documentos y palomas ===== */
-var L1S={0:1,1:1,2:1,3:1,5:1},L1={pud:[],fen:[],doc:[],pig:[],n:0},toastT=0,toastTx='';
+var L1S={0:1,1:1,2:1,3:1,4:1,5:1},L1={pud:[],fen:[],doc:[],pig:[],n:0},toastT=0,toastTx='';
 var DOCN=['Boleta del voto cantado','Recibo de sueldo de 1936','Volante sindical','Ficha de conventillo','Diario de octubre de 1945'];
 var DOCH=[
  ['En los años 30 el voto era secreto y obligatorio por la ley Sáenz Peña, pero el fraude lo vació de sentido: padrones con muertos, urnas robadas y votantes presionados.','Los conservadores lo llamaron «fraude patriótico» y lo justificaban como defensa del orden. Es el trasfondo de la Década Infame (1930-1943).'],
@@ -2232,7 +2232,15 @@ var DOCH6=[
  ['La Fundación abrió hogares de tránsito para familias que se quedaban sin casa por un tiempo y hogares para ancianos, con comida, cama y atención.','Eran lugares pensados para que nadie quedara en la calle.'],
  ['En 1949 se inauguró la Ciudad Infantil, una pequeña ciudad en escala de chicos pensada para cuidar y educar a los más pequeños.','Fue una de las obras más conocidas de la Fundación Eva Perón.']
 ];
-var DOCNS=[DOCN,DOCN2,DOCN3,DOCN4,null,DOCN6],DOCHS=[DOCH,DOCH2,DOCH3,DOCH4,null,DOCH6];
+var DOCN5=['Aranceles universitarios','Gratuidad universitaria (1949)','Universidad Obrera Nacional','Constitución de 1949','Escuelas técnicas y aprendizaje'];
+var DOCH5=[
+ ['Antes de 1949 estudiar en la universidad costaba plata: había que pagar aranceles. Para los hijos de familias trabajadoras, llegar a un título era muy difícil.','La universidad era, en la práctica, un lugar para pocos.'],
+ ['En 1949 un decreto del gobierno de Perón suprimió los aranceles universitarios. Desde entonces estudiar en la universidad pública no se pagó.','Con los años aumentó mucho la cantidad de estudiantes, incluidos hijos de familias obreras.'],
+ ['En 1948 se creó por ley la Universidad Obrera Nacional, pensada para que los trabajadores pudieran estudiar y formarse como técnicos e ingenieros.','Más tarde se convirtió en la Universidad Tecnológica Nacional.'],
+ ['La Constitución de 1949 incorporó derechos del trabajador, de la familia, de la ancianidad y de la educación y la cultura, además de la función social de la propiedad.','Fue derogada en 1956 por un gobierno de facto.'],
+ ['Se ampliaron las escuelas técnicas y los cursos de aprendizaje para jóvenes trabajadores, para que pudieran aprender un oficio y mejorar sus oportunidades.','La idea era que la educación fuera un camino de ascenso social para todos.']
+];
+var DOCNS=[DOCN,DOCN2,DOCN3,DOCN4,DOCN5,DOCN6],DOCHS=[DOCH,DOCH2,DOCH3,DOCH4,DOCH5,DOCH6];
 function docN(i){return DOCNS[stageIdx][i];}
 function docH(i){return DOCHS[stageIdx][i];}
 function awayL1(x,r0){
@@ -2247,6 +2255,14 @@ function awayL1(x,r0){
 function initL1(){
   L1={pud:[],fen:[],doc:[],pig:[],n:0};toastT=0;
   if(!L1S[stageIdx]||!st||!st.info)return;
+  if(stageIdx===4){
+    var n6=st.len,i6,f6;
+    [0.1,0.21,0.33,0.46,0.58,0.72].forEach(function(q){L1.fen.push({x:awayL1(n6*q,150),w:36,h:34,hp:4,alive:true,t:0});});
+    var dq6=[[0.08,0],[0.25,1],[0.42,0],[0.6,1],[0.8,0]];
+    for(i6=0;i6<5;i6++)L1.doc.push({x:awayL1(n6*dq6[i6][0],110),y:dq6[i6][1]?GY-72:GY-22,i:i6,got:false});
+    for(f6=800,i6=0;f6<n6-1300;f6+=450,i6++)L1.pig.push({x:f6+((i6*37)%80),y:GY-3,fly:false,vx:0,vy:0,ph:i6*1.7,dir:(i6%2)?1:-1,t:0});
+    return;
+  }
   if(stageIdx===5){
     var n5=st.len,i5,f5;
     [0.07,0.15,0.24,0.33,0.43,0.53,0.63,0.72,0.82].forEach(function(q){L1.fen.push({x:awayL1(n5*q,150),w:38,h:34,hp:4,alive:true,t:0});});
@@ -2333,11 +2349,12 @@ function drawOil(sx,pd,i){
 var HL2=['¡Extra! Se firman convenios','Llega el aguinaldo','Más jubilados cobran'],FIG2=['npc1','fcan','npc5','npc2','npc6','npc1','npc4','fcan'];
 var HL3=['¡Extra! Votan las mujeres','Ley 13.010 aprobada','Evita habla en Plaza de Mayo'],FIG3=['npc2','npc5','fcan','npc3','npc2','npc6','npc5','fcan'];
 var HL4=['¡Extra! Nuevos hospitales','Campaña contra el paludismo','Nace el Ministerio de Salud'],FIG4=['npc3','npc1','fcan','npc3','npc5','npc4','npc2','fcan'];
+var HL6=['¡Extra! Universidad gratuita','Nuevas escuelas técnicas','Reforma de la Constitución'],FIG6=['npc4','npc1','fcan','npc4','npc3','npc2','npc6','fcan'];
 var HL5=['¡Extra! Nace la Fundación','Derechos de la ancianidad','Juguetes para todos los chicos'],FIG5=['npc5','npc2','fcan','npc5','npc3','npc1','npc2','fcan'];
 function drawFig2(){
   var n=Math.floor((st.len-1400)/300),i,x,k,sx,fi,u,face,wx,sp,rg,old;
   for(i=0;i<=n;i++){
-    var FL=(stageIdx===5)?FIG5:(stageIdx===3)?FIG4:(stageIdx===2)?FIG3:FIG2;k=FL[i%FL.length];if(!foeOn(k))continue;
+    var FL=(stageIdx===4)?FIG6:(stageIdx===5)?FIG5:(stageIdx===3)?FIG4:(stageIdx===2)?FIG3:FIG2;k=FL[i%FL.length];if(!foeOn(k))continue;
     x=560+i*300+((i*61)%80);face=(i%2)?1:-1;wx=x;old=(k==='npc5');
     if(k==='fcan'){fi=Math.floor((frame+i*9)/9)%6;}
     else{sp=old?0.14:0.26;rg=old?160:300;u=((frame*sp+i*97)%(rg*2));if(u<rg){wx=x+u;face=1;}else{wx=x+rg*2-u;face=-1;}fi=Math.floor((frame*(old?0.6:1)+i*5)/7)%6;}
@@ -2345,7 +2362,7 @@ function drawFig2(){
     ctx.fillStyle='rgba(10,12,28,.30)';ctx.beginPath();ctx.ellipse(sx,GY-3,11,2.4,0,0,6.3);ctx.fill();
     drawFoeFrame(k,fi,sx,GY-4,face,false,0.93,1.25);
     if(k==='fcan'&&sx>30&&sx<W-30&&((frame+i*97)%520)<170){
-      var HLx=(stageIdx===5)?HL5:(stageIdx===3)?HL4:(stageIdx===2)?HL3:HL2,ht=HLx[(Math.floor((frame+i*97)/520)+i)%3];
+      var HLx=(stageIdx===4)?HL6:(stageIdx===5)?HL5:(stageIdx===3)?HL4:(stageIdx===2)?HL3:HL2,ht=HLx[(Math.floor((frame+i*97)/520)+i)%3];
       ctx.font='bold 9px DM Sans, sans-serif';var hw2=ctx.measureText(ht).width+14;rr(sx-hw2/2,GY-96,hw2,16,6,'#fffaf0',INK);
       ctx.fillStyle=INK;ctx.textAlign='center';ctx.fillText(ht,sx,GY-84.5);ctx.textAlign='left';}
   }
@@ -2394,7 +2411,18 @@ function drawBultos(sx,f){
   ctx.fillStyle='#c9302c';ctx.beginPath();var hx=sx,hy=GY-h+(h-bh)*0.5;ctx.moveTo(hx,hy+4);ctx.bezierCurveTo(hx-8,hy-2,hx-3,hy-7,hx,hy-2);ctx.bezierCurveTo(hx+3,hy-7,hx+8,hy-2,hx,hy+4);ctx.fill();
   if(f.t>0){ctx.globalAlpha=0.5;ctx.fillStyle='#fff';ctx.fillRect(sx-hw,GY-h,f.w,h);ctx.globalAlpha=1;}
 }
+function drawLibros(sx,f){
+  var hw=f.w/2,cols=['#9c3b34','#2f6a8f','#3f7d4e','#c9962c'],i,y=GY,bh=Math.round(f.h/4),bw;
+  ctx.fillStyle='rgba(10,12,28,.3)';ctx.beginPath();ctx.ellipse(sx,GY+1,hw+4,2.4,0,0,6.3);ctx.fill();
+  ctx.lineWidth=1.1;ctx.strokeStyle=INK;
+  for(i=0;i<4;i++){bw=f.w-(i%2?6:0)-(i===3?8:0);y-=bh;
+    ctx.fillStyle=cols[i];ctx.fillRect(sx-bw/2+(i%2?2:-1),y,bw,bh);ctx.strokeRect(sx-bw/2+(i%2?2:-1)+.5,y+.5,bw-1,bh-1);
+    ctx.fillStyle='rgba(255,240,200,.85)';ctx.fillRect(sx-bw/2+(i%2?2:-1)+bw-5,y+2,3,bh-4);
+    ctx.fillStyle='rgba(255,224,150,.9)';ctx.fillRect(sx-bw/2+(i%2?2:-1)+4,y+bh/2-1,bw-14,2);}
+  if(f.t>0){ctx.globalAlpha=0.5;ctx.fillStyle='#fff';ctx.fillRect(sx-hw,GY-f.h,f.w,f.h);ctx.globalAlpha=1;}
+}
 function drawFence(sx,f){
+  if(stageIdx===4){drawLibros(sx,f);return;}
   if(stageIdx===5){drawBultos(sx,f);return;}
   if(stageIdx===3){drawStretcher(sx,f);return;}
   if(stageIdx===2){drawStanchion(sx,f);return;}
@@ -2450,7 +2478,7 @@ function drawL1(){
   for(i=0;i<L1.doc.length;i++){var d=L1.doc[i];if(d.got)continue;sx=d.x-camX;if(sx<-30||sx>W+30)continue;drawDocItem(sx,d);}
 }
 function drawRain(){
-  if((stageIdx===1||stageIdx===2||stageIdx===3||stageIdx===5)&&!miniOn&&st){drawLife2();return;}
+  if(stageIdx>0&&stageIdx<6&&!miniOn&&st){drawLife2();return;}
   if(stageIdx!==0||miniOn||!st)return;
   var rin=phase2?Math.max(0,1-(camX-phaseX)/1500):1;if(rin<=0.02)return;
   var n=Math.round(70*rin),k,x,y,t;
