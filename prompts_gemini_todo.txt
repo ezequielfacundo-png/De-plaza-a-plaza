@@ -470,3 +470,5 @@ H6. Patadas de Evita obrera: usar el prompt F2 reemplazando la descripción del 
 [INTEGRADO v92] H1-H4 (metralleta Thompson) ya integradas: hojas de 16 cuadros; CHR 0=Peroncito civil,1=Evita gala,2=Peroncito militar,3=Evita obrera. Pendiente: H5 (golpes militar) y H6 (patadas obrera); mientras tanto usan los golpes del traje base.
 
 [INTEGRADO v96] H5 (golpes Peroncito militar) y H6 (patadas Evita obrera) integradas como atlases m2/m3 (CM2). Todos los trajes tienen ya su arma y sus golpes.
+
+[PENDIENTE v101+] Sprites de Gemini: "fantasma del futuro" (3 cabezas inventadas: gerente con galera y monoculo, influencer con gorra y megafono, banquero con sobre de dolares; 8 cuadros) y "anciano de sotana blanca" (aliado que gira con los brazos, una vez por nivel). El fantasma hoy se dibuja con formas de codigo.
