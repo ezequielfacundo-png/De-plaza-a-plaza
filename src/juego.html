@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 122 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 123 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2992,7 +2992,8 @@ function awayL1(x,r0){
   }
   return Math.round(x);
 }
-function initL1(){
+function initL1(){initL1a();L1.doc=[];} /* v123: sin documentos recolectables (cartas); quedan solo los carteles de preguntas */
+function initL1a(){
   L1={pud:[],fen:[],doc:[],pig:[],n:0};toastT=0;
   if(!L1S[stageIdx]||!st||!st.info)return;
   if(stageIdx===6||stageIdx>=10){
@@ -4226,7 +4227,7 @@ function drawHUD(){
     var pr=Math.min(1,camX/(st.len-W));
     ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillRect(10,30,100,5);ctx.fillStyle=st.foe;ctx.fillRect(10,30,100*pr,5);
     ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.strokeRect(10,30,100,5);
-    if(L1S[stageIdx]&&!miniOn){ctx.font='bold 10px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('▤ Documentos '+L1.n+'/5',11,50);ctx.fillStyle='#f6f1e4';ctx.fillText('▤ Documentos '+L1.n+'/5',10,49);}
+    
     if(toastT>0){ctx.globalAlpha=Math.min(1,toastT/20);ctx.font='bold 11px DM Sans, sans-serif';var tw3=ctx.measureText(toastTx).width+22;rr(W/2-tw3/2,76,tw3,22,8,'#fff3c4',INK);ctx.fillStyle=INK;ctx.textAlign='center';ctx.fillText(toastTx,W/2,91);ctx.textAlign='left';ctx.globalAlpha=1;}
   }
 }
