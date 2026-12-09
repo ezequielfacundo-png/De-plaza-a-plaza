@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 82 (Fantasma Liberal, Doctor Cobrador y mosquitos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 83 (etapa 3 enriquecida: documentos, cola, figurantes, palomas)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1203,7 +1203,7 @@ function meleeP(){
       if(e.hp<=0)killE(e);else sfx(e.t==='boss'?'bosshit':'hit');
     }}
   for(i=ebullets.length-1;i>=0;i--){if(hit(bx,{x:ebullets[i].x-3,y:ebullets[i].y-3,w:6,h:6})){expl.push({x:ebullets[i].x,y:ebullets[i].y,r:1,mr:8,c:'#fff3c4'});ebullets.splice(i,1);n++;}}
-  if(stageIdx<2&&!miniOn&&L1.fen)for(i=0;i<L1.fen.length;i++){var fe=L1.fen[i];if(fe.alive&&hit(bx,{x:fe.x-fe.w/2,y:GY-fe.h,w:fe.w,h:fe.h})){fe.hp-=3;fe.t=6;n++;sfx('hit');if(fe.hp<=0)breakFence(fe);}}
+  if(stageIdx<3&&!miniOn&&L1.fen)for(i=0;i<L1.fen.length;i++){var fe=L1.fen[i];if(fe.alive&&hit(bx,{x:fe.x-fe.w/2,y:GY-fe.h,w:fe.w,h:fe.h})){fe.hp-=3;fe.t=6;n++;sfx('hit');if(fe.hp<=0)breakFence(fe);}}
   if(!n)sfx('shoot');
 }
 function mSeg(x1,y1,x2,y2,w,col){
@@ -1328,7 +1328,7 @@ function moveP(minX,maxX){
   if(l){P.vx=-spd;P.face=-1;P.moving=true;}
   if(r){P.vx=spd;P.face=1;P.moving=true;}
   P.x+=P.vx;
-  if(stageIdx<2&&!miniOn)fenceBlock();
+  if(stageIdx<3&&!miniOn)fenceBlock();
   if(P.x<minX)P.x=minX;if(P.x>maxX)P.x=maxX;
   var jmp=inp('jump');
   if(jmp&&!P.jh&&P.onGround){P.vy=-9.4;P.onGround=false;sfx('jump');}
@@ -1339,7 +1339,7 @@ function moveP(minX,maxX){
       if(P.x>p.x-4&&P.x<p.x+p.w+4&&prev<=p.y&&P.y>=p.y){P.y=p.y;P.vy=0;P.onGround=true;}
     }
   }
-  if(P.vy>=0&&stageIdx<2&&!miniOn)for(var fi2=0;fi2<L1.fen.length;fi2++){var ff=L1.fen[fi2];if(ff.alive&&P.x>ff.x-ff.w/2-4&&P.x<ff.x+ff.w/2+4&&prev<=GY-ff.h&&P.y>=GY-ff.h){P.y=GY-ff.h;P.vy=0;P.onGround=true;}}
+  if(P.vy>=0&&stageIdx<3&&!miniOn)for(var fi2=0;fi2<L1.fen.length;fi2++){var ff=L1.fen[fi2];if(ff.alive&&P.x>ff.x-ff.w/2-4&&P.x<ff.x+ff.w/2+4&&prev<=GY-ff.h&&P.y>=GY-ff.h){P.y=GY-ff.h;P.vy=0;P.onGround=true;}}
   if(P.y>=GY){P.y=GY;P.vy=0;P.onGround=true;}
   if(P.cd>0)P.cd--;
   if(P.shootT>0)P.shootT--;
@@ -1399,7 +1399,7 @@ function updatePlay(){
         if(b.pierce>0){b.pierce--;}else{gone=true;break;}
       }
     }
-    if(!gone&&stageIdx<2&&!miniOn){for(j=0;j<L1.fen.length;j++){var fe=L1.fen[j];if(fe.alive&&hit(bb,{x:fe.x-fe.w/2,y:GY-fe.h,w:fe.w,h:fe.h})){fe.hp-=(b.dmg||1);fe.t=6;sfx('hit');if(fe.hp<=0)breakFence(fe);if(b.pierce>0){b.pierce--;}else gone=true;break;}}}
+    if(!gone&&stageIdx<3&&!miniOn){for(j=0;j<L1.fen.length;j++){var fe=L1.fen[j];if(fe.alive&&hit(bb,{x:fe.x-fe.w/2,y:GY-fe.h,w:fe.w,h:fe.h})){fe.hp-=(b.dmg||1);fe.t=6;sfx('hit');if(fe.hp<=0)breakFence(fe);if(b.pierce>0){b.pierce--;}else gone=true;break;}}}
     if(gone)bullets.splice(i,1);
   }
   /* rayos */
@@ -2164,7 +2164,7 @@ function darkGrade(k){
 /* figurantes de fondo (nivel 1): gente que hace cosas detras del recorrido */
 var FIGK=['fdes','ftac','fcan'];
 function drawFigurantes(){
-  if(stageIdx===1&&st){drawFig2();return;}
+  if((stageIdx===1||stageIdx===2)&&st){drawFig2();return;}
   if(stageIdx!==0||phase2||!st)return;
   var n=Math.floor((st.len-1400)/330),i,x,k,sx,fi,u,face,wx,t;
   for(i=0;i<=n;i++){
@@ -2200,8 +2200,17 @@ var DOCH2=[
  ['Antes de 1944 la jubilación alcanzaba a pocos. Las cajas de previsión por actividad la extendieron a trabajadores de la industria, el comercio y otros sectores.','Para muchas familias significó no depender solo de los hijos o de la caridad en la vejez.'],
  ['En 1948 Eva Perón impulsó la Declaración de los Derechos de la Ancianidad: asistencia, vivienda, alimentación, trabajo y respeto para los mayores.','Más tarde esos derechos se incluyeron en la Constitución de 1949. La Fundación abrió hogares de ancianos en varias provincias.']
 ];
-function docN(i){return stageIdx===1?DOCN2[i]:DOCN[i];}
-function docH(i){return stageIdx===1?DOCH2[i]:DOCH[i];}
+var DOCN3=['Voto de Julieta Lanteri (1911)','Ley Sáenz Peña (1912)','Proyecto de voto femenino (1932)','Ley 13.010 (1947)','Libreta cívica y elecciones de 1951'];
+var DOCH3=[
+ ['En 1911 la médica Julieta Lanteri logró anotarse en el padrón y votó en una elección municipal de Buenos Aires. Fue un caso excepcional y después se lo impidieron.','Mostró que muchas mujeres ya reclamaban participar de la vida política, aunque la ley no se lo permitía.'],
+ ['La ley Sáenz Peña (1912) estableció el voto secreto y obligatorio, pero solo para los varones. Las mujeres quedaron afuera.','Durante décadas se siguió discutiendo si las mujeres debían votar, mientras ellas se organizaban en grupos y partidos para pedirlo.'],
+ ['En 1932 Diputados aprobó un proyecto de voto femenino, pero el Senado nunca lo trató y quedó sin efecto.','Entre 1919 y 1946 se presentaron muchísimos proyectos, y casi ninguno llegó a ser ley. Mujeres como Alicia Moreau de Justo siguieron luchando por el sufragio.'],
+ ['La ley 13.010 se sancionó en septiembre de 1947 y reconoció a las mujeres los mismos derechos políticos que a los varones.','Evita tuvo un papel central en el reclamo: habló en la concentración de Plaza de Mayo del 23 de septiembre de 1947, cuando se promulgó la ley.'],
+ ['Para votar, las mujeres recibieron su libreta cívica, un documento propio. Muchas se enrolaron por primera vez.','En las elecciones de noviembre de 1951 votaron por primera vez a nivel nacional, y llegaron al Congreso mujeres elegidas como diputadas y senadoras.']
+];
+var DOCNS=[DOCN,DOCN2,DOCN3],DOCHS=[DOCH,DOCH2,DOCH3];
+function docN(i){return DOCNS[stageIdx][i];}
+function docH(i){return DOCHS[stageIdx][i];}
 function awayL1(x,r0){
   var k=0,i,bad=true;
   while(bad&&k<8){bad=false;
@@ -2213,7 +2222,15 @@ function awayL1(x,r0){
 }
 function initL1(){
   L1={pud:[],fen:[],doc:[],pig:[],n:0};toastT=0;
-  if(stageIdx>1||!st||!st.info)return;
+  if(stageIdx>2||!st||!st.info)return;
+  if(stageIdx===2){
+    var n3=st.len,i3,f3;
+    [0.12,0.24,0.36,0.5,0.62,0.74].forEach(function(q){L1.fen.push({x:awayL1(n3*q,150),w:40,h:34,hp:4,alive:true,t:0});});
+    var dq3=[[0.09,0],[0.26,1],[0.43,0],[0.6,1],[0.78,0]];
+    for(i3=0;i3<5;i3++)L1.doc.push({x:awayL1(n3*dq3[i3][0],110),y:dq3[i3][1]?GY-72:GY-22,i:i3,got:false});
+    for(f3=800,i3=0;f3<n3-1300;f3+=450,i3++)L1.pig.push({x:f3+((i3*37)%80),y:GY-3,fly:false,vx:0,vy:0,ph:i3*1.7,dir:(i3%2)?1:-1,t:0});
+    return;
+  }
   if(stageIdx===1){
     var n2=st.len,i2,f2;
     [0.17,0.4,0.55,0.68].forEach(function(q){L1.pud.push({x:Math.round(n2*q),w:74});});
@@ -2242,7 +2259,7 @@ function breakFence(f){
 }
 function updateL1(){
   if(toastT>0)toastT--;
-  if(stageIdx>1||miniOn||!L1.doc)return;
+  if(stageIdx>2||miniOn||!L1.doc)return;
   var i,d,g,f;
   for(i=0;i<L1.doc.length;i++){d=L1.doc[i];if(d.got)continue;
     if(hit({x:d.x-10,y:d.y-12,w:20,h:24},pbox())){d.got=true;L1.n++;sfx('pick');toastTx='Documento '+L1.n+'/5 · '+docN(d.i);toastT=200;
@@ -2274,10 +2291,11 @@ function drawOil(sx,pd,i){
   ctx.fillStyle='rgba(235,200,120,.22)';ctx.beginPath();ctx.ellipse(sx-pd.w*0.22,GY+3,pd.w*0.1,1.1,0,0,6.3);ctx.fill();
 }
 var HL2=['¡Extra! Se firman convenios','Llega el aguinaldo','Más jubilados cobran'],FIG2=['npc1','fcan','npc5','npc2','npc6','npc1','npc4','fcan'];
+var HL3=['¡Extra! Votan las mujeres','Ley 13.010 aprobada','Evita habla en Plaza de Mayo'],FIG3=['npc2','npc5','fcan','npc3','npc2','npc6','npc5','fcan'];
 function drawFig2(){
   var n=Math.floor((st.len-1400)/300),i,x,k,sx,fi,u,face,wx,sp,rg,old;
   for(i=0;i<=n;i++){
-    k=FIG2[i%FIG2.length];if(!foeOn(k))continue;
+    var FL=(stageIdx===2)?FIG3:FIG2;k=FL[i%FL.length];if(!foeOn(k))continue;
     x=560+i*300+((i*61)%80);face=(i%2)?1:-1;wx=x;old=(k==='npc5');
     if(k==='fcan'){fi=Math.floor((frame+i*9)/9)%6;}
     else{sp=old?0.14:0.26;rg=old?160:300;u=((frame*sp+i*97)%(rg*2));if(u<rg){wx=x+u;face=1;}else{wx=x+rg*2-u;face=-1;}fi=Math.floor((frame*(old?0.6:1)+i*5)/7)%6;}
@@ -2285,7 +2303,7 @@ function drawFig2(){
     ctx.fillStyle='rgba(10,12,28,.30)';ctx.beginPath();ctx.ellipse(sx,GY-3,11,2.4,0,0,6.3);ctx.fill();
     drawFoeFrame(k,fi,sx,GY-4,face,false,0.93,1.25);
     if(k==='fcan'&&sx>30&&sx<W-30&&((frame+i*97)%520)<170){
-      var ht=HL2[(Math.floor((frame+i*97)/520)+i)%3];
+      var HLx=(stageIdx===2)?HL3:HL2,ht=HLx[(Math.floor((frame+i*97)/520)+i)%3];
       ctx.font='bold 9px DM Sans, sans-serif';var hw2=ctx.measureText(ht).width+14;rr(sx-hw2/2,GY-96,hw2,16,6,'#fffaf0',INK);
       ctx.fillStyle=INK;ctx.textAlign='center';ctx.fillText(ht,sx,GY-84.5);ctx.textAlign='left';}
   }
@@ -2300,7 +2318,20 @@ function drawLife2(){
       ctx.beginPath();ctx.moveTo(x-5,y-fl);ctx.quadraticCurveTo(x-2,y-2,x,y);ctx.quadraticCurveTo(x+2,y-2,x+5,y-fl);ctx.stroke();}
   }
 }
+function drawStanchion(sx,f){
+  var h=f.h,hw=f.w/2,ty=GY-h+4,q,px;
+  ctx.fillStyle='rgba(10,12,28,.3)';ctx.beginPath();ctx.ellipse(sx,GY+1,hw+6,2.4,0,0,6.3);ctx.fill();
+  ctx.strokeStyle=INK;ctx.lineWidth=4.6;ctx.beginPath();ctx.moveTo(sx-hw,ty+2);ctx.quadraticCurveTo(sx,ty+17,sx+hw,ty+2);ctx.stroke();
+  ctx.strokeStyle='#b3262f';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx-hw,ty+2);ctx.quadraticCurveTo(sx,ty+17,sx+hw,ty+2);ctx.stroke();
+  for(q=-1;q<=1;q+=2){px=sx+q*hw;
+    ctx.fillStyle='#8a6a2a';ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(px,GY-1,6,2.6,0,0,6.3);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#d6a93c';ctx.fillRect(px-2,ty,4,h-4);ctx.strokeRect(px-1.5,ty+.5,3,h-5);
+    ctx.beginPath();ctx.arc(px,ty-1,3.8,0,6.3);ctx.fill();ctx.stroke();
+    ctx.fillStyle='rgba(255,246,200,.7)';ctx.fillRect(px-1,ty+3,1,h-12);}
+  if(f.t>0){ctx.globalAlpha=0.5;ctx.fillStyle='#fff';ctx.fillRect(sx-hw-4,ty-5,f.w+8,h);ctx.globalAlpha=1;}
+}
 function drawFence(sx,f){
+  if(stageIdx===2){drawStanchion(sx,f);return;}
   if(stageIdx===1){drawCrates(sx,f);return;}
   var h=f.h,hw=f.w/2;
   ctx.fillStyle='rgba(10,12,28,.3)';ctx.beginPath();ctx.ellipse(sx,GY+1,hw+4,2.4,0,0,6.3);ctx.fill();
@@ -2339,7 +2370,7 @@ function drawDocItem(sx,d){
   if(Math.floor(frame/18+d.i)%3===0){ctx.fillStyle='#fff';ctx.fillRect(sx+9,y-11,2,2);ctx.fillRect(sx+8,y-10,4,1);}
 }
 function drawL1(){
-  if(stageIdx>1||miniOn||!L1.doc)return;
+  if(stageIdx>2||miniOn||!L1.doc)return;
   var i,sx,pa=(phase2&&stageIdx===0)?Math.max(0,1-(camX-phaseX)/700):1;
   if(pa>0){for(i=0;i<L1.pud.length;i++){var pd=L1.pud[i];sx=pd.x-camX;if(sx<-100||sx>W+100)continue;
     if(stageIdx===1){drawOil(sx,pd,i);continue;}
@@ -2353,7 +2384,7 @@ function drawL1(){
   for(i=0;i<L1.doc.length;i++){var d=L1.doc[i];if(d.got)continue;sx=d.x-camX;if(sx<-30||sx>W+30)continue;drawDocItem(sx,d);}
 }
 function drawRain(){
-  if(stageIdx===1&&!miniOn&&st){drawLife2();return;}
+  if((stageIdx===1||stageIdx===2)&&!miniOn&&st){drawLife2();return;}
   if(stageIdx!==0||miniOn||!st)return;
   var rin=phase2?Math.max(0,1-(camX-phaseX)/1500):1;if(rin<=0.02)return;
   var n=Math.round(70*rin),k,x,y,t;
@@ -3097,7 +3128,7 @@ function drawHUD(){
     var pr=Math.min(1,camX/(st.len-W));
     ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillRect(10,30,100,5);ctx.fillStyle=st.foe;ctx.fillRect(10,30,100*pr,5);
     ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.strokeRect(10,30,100,5);
-    if(stageIdx<2&&!miniOn){ctx.font='bold 10px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('▤ Documentos '+L1.n+'/5',11,50);ctx.fillStyle='#f6f1e4';ctx.fillText('▤ Documentos '+L1.n+'/5',10,49);}
+    if(stageIdx<3&&!miniOn){ctx.font='bold 10px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('▤ Documentos '+L1.n+'/5',11,50);ctx.fillStyle='#f6f1e4';ctx.fillText('▤ Documentos '+L1.n+'/5',10,49);}
     if(toastT>0){ctx.globalAlpha=Math.min(1,toastT/20);ctx.font='bold 11px DM Sans, sans-serif';var tw3=ctx.measureText(toastTx).width+22;rr(W/2-tw3/2,76,tw3,22,8,'#fff3c4',INK);ctx.fillStyle=INK;ctx.textAlign='center';ctx.fillText(toastTx,W/2,91);ctx.textAlign='left';ctx.globalAlpha=1;}
   }
 }
