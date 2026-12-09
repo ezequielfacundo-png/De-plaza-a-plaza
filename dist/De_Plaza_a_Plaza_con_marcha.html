@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 99 (2 jugadores en la misma pantalla)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 100 (2 jugadores, tambi&eacute;n online)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -479,11 +479,12 @@ var WTHEME=[['aguinaldo','vacaciones'],['aguinaldo','jubilatorio'],['rayo','vaca
 var beams=[],carrierT=300,announce=null;
 var DIFF={easy:{sp:0.8,hp:0.7,bsp:0.8,bomb:58,name:'Fácil'},normal:{sp:1,hp:1,bsp:1,bomb:44,name:'Normal'},hard:{sp:1.2,hp:1.5,bsp:1.2,bomb:34,name:'Difícil'}};
 var touchCap=false;try{touchCap=window.matchMedia('(hover:none),(pointer:coarse)').matches;}catch(e){}
+var NET={role:null,pc:null,dc:null,dr:null,open:false,gIn:{},sx:[],curOv:null,snap:null,saved:null,wait:false,gkey:'',gcl:false,fmsg:false,es:null,room:''};
 var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,mm:'mar',pl:1};
 try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}}}catch(e){}
 if(!(opt.ch>=0&&opt.ch<4))opt.ch=0;if(opt.mm!=='mar'&&opt.mm!=='niv'&&opt.mm!=='tem')opt.mm='mar';if(opt.pl!==2)opt.pl=1;
 var CORRIDO=/[?&]corrido/.test(location.search);if(CORRIDO)opt.sg=false;/* ?corrido=1: sin carteles ni preguntas, para probar el juego de corrido */
-function saveOpt(){try{localStorage.setItem('dpap_opts',JSON.stringify(opt));}catch(e){}}
+function saveOpt(){var a0=opt.sg,b0=opt.pl;if(NET.saved){opt.sg=NET.saved.sg;opt.pl=NET.saved.pl;}try{localStorage.setItem('dpap_opts',JSON.stringify(opt));}catch(e){}opt.sg=a0;opt.pl=b0;}
 function applyOpt(){
   var b=document.body;
   b.classList.remove('ctl-show','ctl-hide');b.classList.add(opt.ctl==='show'?'ctl-show':'ctl-hide');
@@ -531,7 +532,8 @@ function noise(dur,vol,ftype,freq,when,dest){
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
   src.connect(f);f.connect(g);g.connect(dest||sfxG);src.start(t,Math.random()*0.5);src.stop(t+dur+0.02);
 }
-function sfx(n){
+function sfx(n){if(NET.role==='host'&&NET.open&&NET.sx.indexOf(n)<0&&NET.sx.length<24)NET.sx.push(n);sfx0(n);}
+function sfx0(n){
   if(!AC||!opt.sfx)return;
   switch(n){
     case 'shoot':tone(980,0.07,'square',0.16,300);break;
@@ -691,7 +693,7 @@ function setP(i){PI=i;P=PLY[i];}
 function chOf(){return (P&&P.ch!==undefined)?P.ch:opt.ch;}
 function initPlayers(x){
   var a=newPlayer(x);a.ch=opt.ch;PLY=[a];
-  if(opt.pl===2&&state!=='final'){var b=newPlayer(x+34);b.ch=opt.ch^1;PLY.push(b);}
+  if((opt.pl===2||(NET.role==='host'&&NET.open))&&state!=='final'){var b=newPlayer(x+34);b.ch=opt.ch^1;PLY.push(b);}
   PI=0;P=PLY[0];miP=0;
 }
 function isOut(q){return !!(q.dead||q.out);}
@@ -750,7 +752,8 @@ function pollPad(){
 }
 function inp(k){
   var K=keys;
-  if(PLY.length===2){
+  if(NET.role==='host'&&NET.open&&PLY.length===2&&PI===1){var g=NET.gIn;return !!g[k];}
+  if(PLY.length===2&&!NET.role){
     if(PI===0){
       if(k==='left')return K.ArrowLeft||touch.left||gp.left;
       if(k==='right')return K.ArrowRight||touch.right||gp.right;
@@ -1262,9 +1265,9 @@ function convert(e){
   if(Math.random()<0.15)pickups.push({k:Math.random()<0.5?'heal':'spread',x:e.x,y:Math.min(e.y-8,GY-10),life:600});
 }
 var melee=false,mBtnTx='';
-function mLabel(){var q=PLY[0],m=q&&q.melee;return m?(isEv(q.ch)?'PATADA':'PUÑO'):'ARMA';}
-function toggleMelee(k){var q=PLY[k||0];if(!q)return;q.melee=!q.melee;sfx('pick');updModeBtn();}
-function updModeBtn(){var b=document.getElementById('bM'),t=mLabel();if(!b)return;if(mBtnTx!==t){mBtnTx=t;b.textContent=t;}b.classList.toggle('on',!!(PLY[0]&&PLY[0].melee));}
+function mLabel(){var q=PLY[(NET.role==='guest')?1:0],m=q&&q.melee;return m?(isEv(q.ch)?'PATADA':'PUÑO'):'ARMA';}
+function toggleMelee(k){if(NET.role==='guest'&&NET.open){netSendR({t:'mel'});return;}var q=PLY[k||0];if(!q)return;q.melee=!q.melee;sfx('pick');updModeBtn();}
+function updModeBtn(){var b=document.getElementById('bM'),t=mLabel();if(!b)return;if(mBtnTx!==t){mBtnTx=t;b.textContent=t;}var q0=PLY[(NET.role==='guest')?1:0];b.classList.toggle('on',!!(q0&&q0.melee));}
 function meleeP(){
   var kick=isEv(chOf()),i,e,n=0,up=false,w;
   if(frame-(P.mLast||-99)>50)P.mc=0;up=(P.mc===1);P.mc=up?0:1;P.mLast=frame;P.mU=up?1:0;w=(kick?(up?56:50):42)*mz();
@@ -1951,8 +1954,195 @@ function drawPreviews(){
   }
   ctx=o;
 }
-function showOv(html){card.innerHTML=html;ov.style.display='flex';ov.scrollTop=0;drawPreviews();}
-function hideOv(){ov.style.display='none';}
+
+/* ============ ONLINE: 2 celulares (WebRTC, gratis, sin servidor propio) ============ */
+function netSendU(o){try{if(NET.dc&&NET.dc.readyState==='open')NET.dc.send(typeof o==='string'?o:JSON.stringify(o));}catch(e){}}
+function netSendR(o){try{if(NET.dr&&NET.dr.readyState==='open')NET.dr.send(JSON.stringify(o));}catch(e){}}
+function b64u8(u){var s2='',i;for(i=0;i<u.length;i++)s2+=String.fromCharCode(u[i]);return btoa(s2);}
+function u8b64(b){var s2=atob(b),u=new Uint8Array(s2.length),i;for(i=0;i<s2.length;i++)u[i]=s2.charCodeAt(i);return u;}
+async function netPack(txt){
+  var u=new TextEncoder().encode(txt);
+  if(typeof CompressionStream!=='undefined'){try{var cs=new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'));var buf=new Uint8Array(await new Response(cs).arrayBuffer());return 'z'+b64u8(buf);}catch(e){}}
+  return 'r'+b64u8(u);
+}
+async function netUnpack(c){
+  c=String(c).replace(/\s+/g,'');var m=c.charAt(0),b=c.slice(1),u=u8b64(b);
+  if(m==='z'){var ds=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));u=new Uint8Array(await new Response(ds).arrayBuffer());}
+  return new TextDecoder().decode(u);
+}
+function netMkPc(){
+  var pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+  pc.onconnectionstatechange=function(){var q=pc.connectionState;if(q==='failed'||q==='closed'||q==='disconnected')netLost();};
+  return pc;
+}
+function netGather(pc){return new Promise(function(res){if(pc.iceGatheringState==='complete')return res();var t=setTimeout(res,5000);pc.addEventListener('icegatheringstatechange',function(){if(pc.iceGatheringState==='complete'){clearTimeout(t);res();}});});}
+function netChan(ch){
+  ch.onopen=function(){if(NET.dc&&NET.dr&&NET.dc.readyState==='open'&&NET.dr.readyState==='open'&&!NET.open)netOpened();};
+  ch.onclose=function(){netLost();};
+  ch.onmessage=function(ev){netMsg(ch.label,ev.data);};
+}
+function netMsg(lb,d){
+  if(typeof d!=='string')return;
+  if(lb==='u'){
+    if(NET.role==='host'&&d.charAt(0)==='i'){var m=parseInt(d.slice(1),10)||0;NET.gIn={left:!!(m&1),right:!!(m&2),jump:!!(m&4),fire:!!(m&8),up:!!(m&16),down:!!(m&32)};}
+    else if(NET.role==='guest'&&d.charAt(0)==='{'){try{NET.snap=JSON.parse(d);}catch(e){}}
+    return;
+  }
+  var o;try{o=JSON.parse(d);}catch(e){return;}
+  if(NET.role==='host'){
+    if(o.t==='mel'&&state==='play')toggleMelee(1);
+    else if(o.t==='act'&&NETFWD.test(o.a)&&ov.style.display!=='none')doAct(o.a);
+  }else if(NET.role==='guest'){
+    if(o.t==='ov')showOv(o.h);
+    else if(o.t==='hov')hideOv();
+  }
+}
+function netOpened(){
+  NET.open=true;NET.gIn={};
+  if(NET.es){try{NET.es.close();}catch(e){}NET.es=null;}
+  if(NET.role==='host'){NET.saved={sg:opt.sg,pl:opt.pl};opt.sg=false;opt.pl=2;sfx0('pick');showTitle();toastTx='Conectado: tu amigo ya está en la sala';toastT=200;}
+  else{state='title';showOv('<span class="tag">Online</span><h2>¡Conectado!</h2><p>Esperando a que el anfitrión empiece la partida. Vas a jugar con la otra mitad de la dupla: manejás tu personaje con los botones de tu pantalla o con el teclado.</p>');}
+}
+function netLost(){
+  if(!NET.role)return;
+  var was=NET.role,wasOpen=NET.open;
+  try{if(NET.es)NET.es.close();}catch(e){}try{if(NET.pc)NET.pc.close();}catch(e){}
+  NET.es=null;NET.pc=null;NET.dc=null;NET.dr=null;NET.open=false;NET.role=null;NET.gIn={};NET.snap=null;NET.wait=false;
+  if(NET.saved){opt.sg=NET.saved.sg;opt.pl=NET.saved.pl;NET.saved=null;}
+  if(was==='guest'){state='title';showOv('<span class="tag">Online</span><h2>Se cortó la conexión</h2><p>'+(wasOpen?'Se perdió la conexión con el anfitrión.':'No se pudo conectar.')+'</p><button class="go" data-act="again">Volver al inicio</button>');}
+  else if(wasOpen){toastTx='Se cortó la conexión con tu amigo';toastT=240;}
+}
+var NETAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function netRoomCode(){var c='',i;for(i=0;i<5;i++)c+=NETAB.charAt(Math.floor(Math.random()*NETAB.length));return c;}
+async function netPub(topic,msg){var r=await fetch('https://ntfy.sh/'+topic,{method:'POST',body:msg});if(!r.ok)throw new Error('servicio de salas no disponible');}
+function netSub(topic,cb){
+  var es=new EventSource('https://ntfy.sh/'+topic+'/sse?since=10m');
+  es.onmessage=function(ev){try{var j=JSON.parse(ev.data);if(j.event==='message'&&j.message)cb(j.message);}catch(x){}};
+  NET.es=es;
+}
+function netCard(h){showOv('<span class="tag">Jugar online · 2 celulares</span>'+h);}
+function netMenu(msg){
+  netCancel();
+  netCard('<h2>Dos jugadores, cada uno en su celu</h2><p>Uno crea la sala (es el <b>anfitrión</b>) y el otro entra con el código. Funciona mejor si están en el mismo Wi-Fi. Es gratis y no hay que instalar nada. Online se juega sin carteles ni preguntas, y la escena final de 1955 la juega el anfitrión.</p>'+(msg?'<p><b>'+msg+'</b></p>':'')+
+   '<button class="go" data-act="net:host">Crear sala</button> <button class="go alt" data-act="net:joinui">Entrar a una sala</button>'+
+   '<div class="note">¿No conecta con el código de sala? Probá con códigos largos, que se mandan por WhatsApp: <button class="chip" data-act="net:manhost">Soy anfitrión</button> <button class="chip" data-act="net:manjoin">Soy invitado</button></div>'+
+   '<button class="go alt" data-act="net:back">Volver</button>');
+}
+function netCancel(){
+  try{if(NET.es)NET.es.close();}catch(e){}try{if(NET.pc&&!NET.open)NET.pc.close();}catch(e){}
+  if(!NET.open){NET.es=null;NET.pc=null;NET.dc=null;NET.dr=null;NET.role=null;}
+}
+async function netHostStart(manual){
+  netCancel();NET.role='host';netCard('<h2>Creando la sala…</h2>');
+  try{
+    var pc=netMkPc();NET.pc=pc;
+    NET.dc=pc.createDataChannel('u',{ordered:false,maxRetransmits:0});NET.dr=pc.createDataChannel('r');netChan(NET.dc);netChan(NET.dr);
+    var of=await pc.createOffer();await pc.setLocalDescription(of);await netGather(pc);
+    var code='O'+await netPack(JSON.stringify({t:pc.localDescription.type,s:pc.localDescription.sdp}));
+    if(manual){
+      netCard('<h2>Código del anfitrión</h2><p>1) Copiá este código y mandáselo a tu amigo (por WhatsApp, por ejemplo).</p><textarea id="netOut" readonly rows="4" style="width:100%;font-size:11px">'+code+'</textarea><button class="chip" data-act="net:copy">Copiar</button>'+
+       '<p>2) Cuando tu amigo te devuelva su código, pegalo acá:</p><textarea id="netIn" rows="4" style="width:100%;font-size:11px"></textarea><button class="go" data-act="net:manok">Conectar</button> <button class="go alt" data-act="net:menu">Cancelar</button>');
+    }else{
+      NET.room=netRoomCode();var topic='dpap-'+NET.room;
+      await netPub(topic,code);
+      netSub(topic,async function(m){if(m.charAt(0)==='A'&&NET.pc===pc&&!NET.open){try{var o=JSON.parse(await netUnpack(m.slice(1)));await pc.setRemoteDescription({type:o.t,sdp:o.s});}catch(e){}}});
+      netCard('<h2>Sala creada</h2><p>Decile a tu amigo que toque <b>Entrar a una sala</b> y escriba este código:</p><div style="font-size:44px;font-weight:800;letter-spacing:.2em;text-align:center;margin:10px 0">'+NET.room+'</div><p>Esperando que entre…</p><button class="go alt" data-act="net:menu">Cancelar</button>');
+    }
+  }catch(e){NET.role=null;netMenu('No se pudo crear la sala ('+(e&&e.message?e.message:'error')+'). Probá con códigos largos.');}
+}
+async function netGuestAnswer(offerStr,topic){
+  var o=JSON.parse(await netUnpack(offerStr.slice(1)));
+  var pc=netMkPc();NET.pc=pc;NET.role='guest';
+  pc.ondatachannel=function(e){if(e.channel.label==='u')NET.dc=e.channel;else NET.dr=e.channel;netChan(e.channel);};
+  await pc.setRemoteDescription({type:o.t,sdp:o.s});
+  var an=await pc.createAnswer();await pc.setLocalDescription(an);await netGather(pc);
+  return 'A'+await netPack(JSON.stringify({t:pc.localDescription.type,s:pc.localDescription.sdp}));
+}
+async function netJoin(code){
+  code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(code.length!==5){netMenu('El código de sala tiene 5 letras o números.');return;}
+  netCancel();netCard('<h2>Buscando la sala '+code+'…</h2><button class="go alt" data-act="net:menu">Cancelar</button>');
+  var topic='dpap-'+code,done=false,tmo=setTimeout(function(){if(!done&&!NET.open){netCancel();netMenu('No encontré la sala '+code+'. Revisá el código o probá con códigos largos.');}},15000);
+  try{
+    netSub(topic,async function(m){
+      if(done||m.charAt(0)!=='O')return;done=true;clearTimeout(tmo);
+      try{var ans=await netGuestAnswer(m);await netPub(topic,ans);netCard('<h2>Conectando…</h2>');}
+      catch(e){netCancel();netMenu('No se pudo conectar ('+(e&&e.message?e.message:'error')+').');}
+    });
+  }catch(e){netMenu('No se pudo usar el servicio de salas. Probá con códigos largos.');}
+}
+function netAct(a){
+  var k=a.slice(4);
+  if(k==='menu')netMenu();
+  else if(k==='back'){netCancel();if(state==='paused')closeOptions();else showTitle();}
+  else if(k==='host')netHostStart(false);
+  else if(k==='manhost')netHostStart(true);
+  else if(k==='joinui')netCard('<h2>Entrar a una sala</h2><p>Escribí el código de 5 letras o números que ves en el celu del anfitrión.</p><input id="netCode" maxlength="5" autocapitalize="characters" style="font-size:36px;width:100%;text-align:center;letter-spacing:.2em;text-transform:uppercase"><button class="go" data-act="net:join">Entrar</button> <button class="go alt" data-act="net:menu">Volver</button>');
+  else if(k==='join')netJoin((document.getElementById('netCode')||{}).value);
+  else if(k==='manjoin')netCard('<h2>Soy invitado</h2><p>1) Pegá acá el código que te mandó el anfitrión:</p><textarea id="netIn" rows="4" style="width:100%;font-size:11px"></textarea><button class="go" data-act="net:manans">Generar mi código</button> <button class="go alt" data-act="net:menu">Volver</button>');
+  else if(k==='manans'){
+    var v=(document.getElementById('netIn')||{}).value||'';
+    netCancel();netGuestAnswer(String(v).replace(/\s+/g,'')).then(function(ans){
+      netCard('<h2>Tu código</h2><p>2) Copiá este código y mandáselo al anfitrión. Cuando lo pegue, se conectan solos.</p><textarea id="netOut" readonly rows="4" style="width:100%;font-size:11px">'+ans+'</textarea><button class="chip" data-act="net:copy">Copiar</button>');
+    }).catch(function(e){netMenu('El código no sirvió ('+(e&&e.message?e.message:'error')+').');});
+  }
+  else if(k==='manok'){
+    var w=(document.getElementById('netIn')||{}).value||'';
+    netUnpack(String(w).replace(/\s+/g,'').slice(1)).then(function(t){var o=JSON.parse(t);return NET.pc.setRemoteDescription({type:o.t,sdp:o.s});}).catch(function(){netMenu('El código no sirvió. Probá de nuevo.');});
+  }
+  else if(k==='copy'){var el=document.getElementById('netOut');if(el){el.select();try{navigator.clipboard.writeText(el.value);}catch(e){try{document.execCommand('copy');}catch(x){}}}}
+}
+/* --- serializacion de la partida (anfitrion -> invitado) --- */
+function netSer(v,d){
+  var t=typeof v;
+  if(t==='number')return Math.round(v*100)/100;
+  if(t==='string'||t==='boolean'||v===null||v===undefined)return v;
+  if(t!=='object'||d>4)return undefined;
+  if(Array.isArray(v)){var a=[],i;for(i=0;i<v.length&&i<200;i++){var x=netSer(v[i],d+1);a.push(x===undefined?null:x);}return a;}
+  var pr=Object.getPrototypeOf(v);if(pr!==Object.prototype&&pr!==null)return undefined;
+  var o={},k;for(k in v){if(k==='hit')continue;var y=netSer(v[k],d+1);if(y!==undefined)o[k]=y;}
+  return o;
+}
+function netSnap(){
+  if(state==='title'||state==='final'||stageIdx===9)return '{"t":"s","st":"'+(state==='final'||stageIdx===9?'final':'title')+'","si":'+stageIdx+',"x":'+JSON.stringify(NET.sx.splice(0))+'}';
+  var q={t:'s',st:state,si:stageIdx,cx:camX,mo:miniOn?1:0,mp:miP,bo:bossOn?1:0,go:gateOn?1:0,gx:gateX,cl:clearT,bt:bannerT,an:announce,tt:toastT,tx:toastTx,p2:phase2?1:0,pt:phaseT,px:phaseX,dd:doorDone?1:0,
+    p:PLY,e:enemies,b:bullets,eb:ebullets,hz:hz,pk:pickups,ex:expl.slice(-60),bm:beams,co:corpses,pl:plats,al:allies,L:L1,ss:signSeen,x:NET.sx.splice(0)};
+  return JSON.stringify(netSer(q,0));
+}
+function hostTick(){
+  if((state==='sign'||state==='talk')&&frame%45===0)trySkipSign();
+  if(frame%2===0)netSendU(netSnap());
+}
+function netApply(s){
+  var hs=s.st,k,i;
+  if(s.x)for(i=0;i<s.x.length;i++)sfx0(s.x[i]);
+  if(hs==='final'||hs==='title'||s.si===9){
+    state='title';st=null;camX=0;NET.wait=false;
+    if(hs==='final'&&!NET.fmsg){NET.fmsg=true;showOv('<span class="tag">Online</span><h2>Escena final</h2><p>La escena del 16 de junio de 1955 se juega de a uno: la juega el anfitrión. Mirá su pantalla.</p>');}
+    if(hs!=='final')NET.fmsg=false;
+    return;
+  }
+  NET.fmsg=false;
+  NET.wait=(hs==='sign'||hs==='talk'||hs==='paused');
+  state=NET.wait?'paused':hs;prevState='play';
+  stageIdx=s.si;st=STAGES[s.si]||STAGES[0];if(s.mo)st=Object.assign({},st,{len:W+1,info:[]});
+  camX=s.cx;miniOn=!!s.mo;miP=s.mp||0;bossOn=!!s.bo;gateOn=!!s.go;gateX=s.gx;clearT=s.cl;bannerT=s.bt;announce=s.an;toastT=s.tt;toastTx=s.tx;
+  phase2=!!s.p2;phaseT=s.pt;phaseX=s.px;doorDone=!!s.dd;
+  PLY=s.p;if(PLY.length)setP(Math.min(miniOn?miP:0,PLY.length-1));
+  enemies=s.e;bullets=s.b;ebullets=s.eb;hz=s.hz;pickups=s.pk;expl=s.ex;beams=s.bm;corpses=s.co;plats=s.pl;allies=s.al;L1=s.L;signSeen=s.ss;
+  var key=stageIdx+':'+(state==='over'?'o':'p');
+  if(state==='play'&&NET.gkey!==String(stageIdx)){NET.gkey=String(stageIdx);NET.gcl=false;ensureAudio();stopMarcha();if(!(opt.mm==='mar'&&songSrc&&mus.on))musicStop();musicStart();}
+  if(s.cl>0&&!NET.gcl){NET.gcl=true;musicStop();playMarcha();}
+  if(s.cl===0&&state==='play')NET.gcl=false;
+}
+function guestTick(){
+  var sn=NET.snap;if(sn){NET.snap=null;netApply(sn);}
+  if(frame%2===0){var m=(inp('left')?1:0)|(inp('right')?2:0)|(inp('jump')?4:0)|(inp('fire')?8:0)|(inp('up')?16:0)|(inp('down')?32:0);netSendU('i'+m);}
+}
+
+function showOv(html){card.innerHTML=html;ov.style.display='flex';ov.scrollTop=0;drawPreviews();
+  if(NET.role==='host'&&NET.open&&state!=='paused'&&/data-act="(next|retry|final|finalgo|finalskip|again)"/.test(html)){NET.curOv=html;netSendR({t:'ov',h:html});}}
+function hideOv(){ov.style.display='none';if(NET.role==='host'&&NET.open){NET.curOv=null;netSendR({t:'hov'});}}
 function showStageCard(){
   var c=st.card,last=(nextStage()===undefined);
   state='over';
@@ -1995,7 +2185,7 @@ function showTitle(){
   '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X, botones superiores o gatillos para disparar, Y para cambiar entre arma y golpe, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z, J, C, F, Ctrl o Shift para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces) y rayo peronizador (un haz azul continuo: los obstáculos que toca dejan de atacarte).<br><b>Ayuda:</b> los panes recuperan vida y las estrellas dan disparo triple. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
   '<div style="margin-top:6px"><b>Elegí tu personaje</b></div>'+charHtml()+plHtml()+
   '<div class="note"><b>Instalarlo como app (gratis):</b> en Android con Chrome, tocá el menú ⋮ y «Instalar app» (o el botón «Instalar en el celu» si aparece). En iPhone, abrilo en Safari, tocá Compartir y «Agregar a inicio». Una vez instalado funciona sin internet.</div>'+
-  '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
+  '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button> <button class="go alt" data-act="net:menu">Jugar online (2 celulares)</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
   '<div class="chips"><span style="font-size:12px;align-self:center">Ir directo a:</span>'+
   '<button class="chip" data-act="stage:1">Etapa 2</button><button class="chip" data-act="stage:2">Etapa 3</button><button class="chip" data-act="stage:3">Etapa 4</button><button class="chip" data-act="stage:5">Etapa 5</button><button class="chip" data-act="stage:4">Etapa 6</button><button class="chip" data-act="stage:6">Etapa 7</button><button class="chip" data-act="final">16/6/1955</button></div>';
   showOv(h);
@@ -2081,6 +2271,12 @@ ov.addEventListener('click',function(e){
   var t=e.target;while(t&&t!==ov&&!t.getAttribute('data-act'))t=t.parentNode;
   if(!t||t===ov)return;
   var a=t.getAttribute('data-act');
+  if(NET.role==='guest'&&NET.open&&NETFWD.test(a)){netSendR({t:'act',a:a});return;}
+  doAct(a);
+});
+var NETFWD=/^(next|retry|final|finalgo|finalskip|again)$/;
+function doAct(a){
+  if(a.indexOf('net:')===0){netAct(a);return;}
   if(a==='next')startStage(nextStage());
   else if(a==='retry')startStage(stageIdx);
   else if(a==='final')showFinalWarn();
@@ -2100,7 +2296,7 @@ ov.addEventListener('click',function(e){
   else if(a.indexOf('diff:')===0){opt.diff=a.split(':')[1];saveOpt();refreshOptions();}
   else if(a.indexOf('ctl:')===0){opt.ctl=a.split(':')[1];applyOpt();saveOpt();refreshOptions();}
   else if(a.indexOf('stage:')===0)startStage(parseInt(a.split(':')[1],10));
-});
+}
 
 /* ---------- dibujo ---------- */
 function stg(){return st||STAGES[0];}
@@ -3961,7 +4157,7 @@ function render(){
   ctx.setTransform(SC,0,0,SC,0,0);ctx.imageSmoothingEnabled=false;
   ctx.clearRect(0,0,W,H);
   var rs=(state==='paused'||state==='sign'||state==='talk')?prevState:state;
-  var wantGear=(state==='play'||state==='final');
+  var wantGear=(state==='play'||state==='final')&&NET.role!=='guest';
   if(wantGear!==gearOn){gearOn=wantGear;gear.style.display=gearOn?'block':'none';}
   if(state==='title'){camX=0;st=null;drawBG();drawFigure(120,GY,1,false,1,0);drawReflect();drawLight();return;}
   if(rs==='final'||(rs==='over'&&stageIdx===9)){
@@ -3998,16 +4194,19 @@ function render(){
   if(state==='sign')drawSignPanel();
   if(state==='talk')drawTalkPanel();
   ctx.restore();
+  if(NET.role==='guest'&&NET.wait){ctx.fillStyle='rgba(15,18,36,.6)';ctx.fillRect(W/2-130,H-44,260,24);ctx.fillStyle='#f6f1e4';ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('El anfitrión pausó o está leyendo…',W/2,H-27);ctx.textAlign='left';}
 }
 
 /* ---------- bucle ---------- */
 function step(){
   frame++;pollPad();
+  if(NET.role==='guest'&&NET.open){guestTick();return;}
   if(bannerT>0)bannerT--;
   if(state==='play')updatePlay();
   else if(state==='final')updateFinal();
   else if(state==='sign'&&signCur){tickPanels();}
   else if(state==='talk'&&talkCur){tickPanels();}
+  if(NET.role==='host'&&NET.open)hostTick();
 }
 var last=0,acc=0;
 function loop(t){
@@ -4048,7 +4247,7 @@ window.addEventListener('keydown',function(e){
     else if(kc(e)==='Digit2'||kc(e)==='Numpad2')qPick(1);
     else if(kc(e)==='Digit3'||kc(e)==='Numpad3')qPick(2);
   }
-  if(!e.repeat&&(state==='play'||state==='final')){var kv=kc(e);if(PLY.length===2){if(kv==='KeyV')toggleMelee(1);else if(kv==='KeyN'||kv==='Comma')toggleMelee(0);}else if(kv==='KeyV')toggleMelee(0);}
+  if(!e.repeat&&(state==='play'||state==='final')){var kv=kc(e);if(PLY.length===2&&!NET.role){if(kv==='KeyV')toggleMelee(1);else if(kv==='KeyN'||kv==='Comma')toggleMelee(0);}else if(kv==='KeyV')toggleMelee(0);}
   keys[kc(e)]=true;
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(kc(e))>=0&&ov.style.display==='none')e.preventDefault();
 });
@@ -4093,7 +4292,7 @@ try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){wind
 applyOpt();
 showTitle();
 requestAnimationFrame(loop);
-window.__game={get PLY(){return PLY;},opt:opt,audio:function(){return {AC:AC,master:master,mus:mus};},openOptions:openOptions,startStage:startStage,startFinal:startFinal,get state(){return state;},get P(){return P;},get enemies(){return enemies;},get camX(){return camX;}};
+window.__game={get PLY(){return PLY;},NET:NET,netAct:netAct,opt:opt,audio:function(){return {AC:AC,master:master,mus:mus};},openOptions:openOptions,startStage:startStage,startFinal:startFinal,get state(){return state;},get P(){return P;},get enemies(){return enemies;},get camX(){return camX;}};
 })();
 </script>
 </body>
