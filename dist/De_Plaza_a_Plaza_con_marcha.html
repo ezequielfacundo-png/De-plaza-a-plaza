@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 84 (etapa 4 enriquecida: documentos de salud, camillas, figurantes, palomas)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 85 (el mosquito jefe de la etapa 4 se presenta con su explicaci&oacute;n)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1169,6 +1169,14 @@ function spawnBoss(){
   if(stageIdx===5){b.w=104;b.h=92;b.hd=0;}
   var bk=bossSprKey();if(bk){b.spr=bk;b.w=BDIM[bk].w;b.h=BDIM[bk].h;b.bk=bk;if(bk==='bmo')b.y=GY-6;}
   enemies.push(b);
+  if(stageIdx===3&&b.bk==='bmo'){
+    b.tag='El mosquito del paludismo';SPRN['El paludismo']='bmo';
+    var pq=['¿Cómo se combatió el paludismo en esos años?','Con campañas de fumigación y control de mosquitos','Prohibiendo viajar al norte','Esperando que desapareciera solo'],
+        pd=['Soy el mosquito del paludismo. Con mi picadura transmito una enfermedad que enfermaba a miles de personas, sobre todo en el norte del país.',
+            'Con Ramón Carrillo y el Ministerio de Salud Pública se hicieron campañas masivas de fumigación y control de los mosquitos. Los casos bajaron de cientos de miles a muy pocos.',
+            'El peronismo mostró que una epidemia se podía vencer con planificación del Estado, y no dejando la salud librada a la suerte de cada uno.'];
+    prevState='play';state='talk';talkCur={c:{n:'El paludismo',d:pd,q:opt.sg?pq:null},line:0,t:0,qz:opt.sg?mkQuiz(pq):null,lines:null,full:false,ready:false,tr:0,face:1};
+  }
 }
 function nearestFoe(x,y,rng){
   var best=null,bd=rng*rng;
