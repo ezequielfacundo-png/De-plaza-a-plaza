@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 115 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 116 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2107,7 +2107,7 @@ function updateFinal(){
   if(shake>0)shake-=0.5;
   var i,j,b,p;
   if(!P.dead)moveP(14,W-14);
-  else{deathT++;if(deathT===200){endFinal('dead');return;}}
+  else{deathT++;}
   /* primera bomba sobre el trolebús */
   if(finalT===45){bombs.push({x:trolley.x+trolley.w/2,y:30,vy:1,vx:0});}
   /* aviones: cada vez más */
@@ -2193,6 +2193,9 @@ function drawDeadPlayer(){
   person(0,0,P.face,false,null,null,PL[(chOf()||0)&1]||PL[0]);ctx.restore();
   ctx.fillStyle='#8f1d22';ctx.fillRect(P.x-3,GY-12,6,3);
 }
+function finalContinue(){if(state==='final'&&P&&P.dead&&deathT>120&&NET.role!=='guest')endFinal('dead');}
+window.addEventListener('pointerdown',function(){finalContinue();},true);
+window.addEventListener('keydown',function(e){if((e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')&&!e.repeat&&state==='final'&&P&&P.dead&&deathT>120){e.preventDefault();finalContinue();}},true);
 function endFinal(mode){
   state='over';
   var ini=mode==='skip'?'Elegiste no jugar este nivel. Esto es lo que pasó.':'Tu personaje murió en el bombardeo, como murieron cientos de personas reales ese día. El nivel no se podía ganar.';
@@ -2201,9 +2204,10 @@ function endFinal(mode){
   '<h2>'+(mode==='skip'?'Qué pasó el 16 de junio de 1955':'Este nivel no se podía ganar')+'</h2>'+
   '<p>'+ini+cnt+'</p>'+
   '<div class="peach"><b>Qué pasó</b><br>El 16 de junio de 1955, desde las 12:40, aviones de la Armada y de la Fuerza Aérea bombardearon y ametrallaron la Casa de Gobierno y la Plaza de Mayo. Era un día frío y nublado, y había mucha gente en la zona, entre ella trabajadores y chicos de escuela. Los aviones llevaban pintada la consigna «Cristo Vence». Perón no estaba en la Casa Rosada.</div>'+
-  '<div class="dato"><b>Las cifras</b><br>Murieron más de 300 personas civiles (el registro más citado habla de 308 muertos identificados, y hubo otros que no pudieron identificarse) y hubo cientos de heridos. Buenos Aires nunca había sido bombardeada por su propio país.</div>'+
+  '<div class="dato"><b>Las cifras</b><br>Según el Archivo Nacional de la Memoria murieron 308 personas civiles identificadas, y hubo otras que no pudieron identificarse. Otras fuentes hablan de entre 300 y unos 380 muertos, y de cientos de heridos (según la fuente, entre 700 y más de mil). Buenos Aires nunca había sido bombardeada por su propio país.</div>'+
   '<p>Quienes organizaron el ataque formaban un frente antiperonista heterogéneo: sectores de la Armada y de la Aeronáutica, civiles opositores de distintos partidos, nacionalistas católicos y liberales. El intento fracasó ese día. Esa noche se incendiaron varias iglesias del centro porteño, hecho por el que se acusó a grupos peronistas. Tres meses después, el 16 de septiembre de 1955, un nuevo golpe, la autodenominada Revolución Libertadora, derrocó a Perón con participación del Ejército. El peronismo fue proscripto durante muchos años.</p>'+
-  '<p>Durante mucho tiempo el bombardeo se recordó poco. En 2005 el Estado inició una investigación oficial y en 2008 se inauguró un monumento a las víctimas.</p>'+
+  '<div style="background:#fbe3e1;border:3px solid #b3262f;border-radius:10px;padding:10px 14px;color:#5d0f15;margin:10px 0"><b>Hubo cientos de muertos y nadie pagó.</b> Ninguno de los que bombardearon la Plaza de Mayo rindió cuentas ante la Justicia: no se armó ninguna causa en su momento. Varios de los pilotos y tripulantes que huyeron del país serían acusados, décadas después, por delitos de lesa humanidad cometidos durante la última dictadura.</div>'+
+  '<p>Durante mucho tiempo el bombardeo se recordó poco. En 2008 se inauguró el primer monumento oficial a las víctimas y, en 2023, el Estado pidió que el hecho se investigue como delito de lesa humanidad y que se realice un juicio por la verdad.</p>'+
   '<div class="note"><b>Lo que este juego no muestra.</b> Se centró en las conquistas sociales del primer peronismo, pero el período también tuvo aspectos muy discutidos que hay que investigar: restricciones a la prensa y a la oposición (por ejemplo la expropiación del diario <i>La Prensa</i> en 1951), presos y perseguidos políticos, la propaganda y el culto a la figura de Perón y Evita, la crisis económica de 1952 y el conflicto con la Iglesia en 1954-1955. Esa misma noche del 16 de junio, grupos peronistas quemaron iglesias en el centro de Buenos Aires. Y del lado opositor hubo quienes denunciaban falta de libertades y quienes recurrieron a la violencia para derrocar a un gobierno elegido en las urnas.</div>'+
   '<h2 style="font-size:20px">Para pensar (en tu carpeta, individual)</h2>'+
   '<ol><li>¿Qué conquistas de las que viste siguen vigentes hoy en tu vida?</li>'+
@@ -4198,13 +4202,15 @@ function drawShots(){
 function heartsOf(q){var h='';if(opt.inf&&stageIdx!==6)return '♥ ∞';for(var i=0;i<10;i++)h+=(i<q.hp?'♥':'♡');return h;}
 function drawHUD(){
   var two=PLY.length===2;
+  if(stageIdx===9){rr(4,3,246,46,10,'rgba(18,16,28,.72)',null);rr(W-206,5,200,22,8,'rgba(18,16,28,.72)',null);}
   ctx.font='bold 17px DM Sans, sans-serif';ctx.fillStyle='#c25a5a';ctx.fillText((two?'1 ':'')+heartsOf(PLY[0]),10,22);
   if(two){var h2='2 '+heartsOf(PLY[1]);ctx.lineWidth=3;ctx.strokeStyle='rgba(246,241,228,.9)';ctx.strokeText(h2,10,80);ctx.fillStyle='#3f6fb8';ctx.fillText(h2,10,80);}
   ctx.font='bold 11px DM Sans, sans-serif';ctx.fillStyle=INK;
   if(stageIdx===9){
+    ctx.fillStyle='#f6f1e4';
     ctx.textAlign='center';ctx.font='bold 20px Playfair Display, Georgia, serif';ctx.fillText(clockStr()+' hs',185,24);
-    ctx.font='bold 10px DM Sans, sans-serif';ctx.fillText('16 de junio de 1955',185,38);
-    ctx.textAlign='right';ctx.font='bold 11px DM Sans, sans-serif';ctx.fillText('Personas alcanzadas: '+hitCivs+' / 40',W-10,20);ctx.textAlign='left';
+    ctx.font='bold 10px DM Sans, sans-serif';ctx.fillText('16 de junio de 1955',185,40);
+    ctx.textAlign='right';ctx.font='bold 11px DM Sans, sans-serif';ctx.fillText('Personas alcanzadas: '+hitCivs+' / 40',W-14,20);ctx.textAlign='left';
   }else{
     ctx.textAlign='right';ctx.save();ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Etapa '+st.n+' · '+(st.short||st.name),W-9,19);ctx.fillStyle='#f6f1e4';ctx.fillText('Etapa '+st.n+' · '+(st.short||st.name),W-10,18);ctx.restore();
     if(P.spread>0)ctx.fillText('★ disparo triple',W-10,32);
@@ -4685,9 +4691,20 @@ function render(){
     if(P&&P.dead){
       if(deathT<8){ctx.fillStyle='rgba(255,236,230,'+((8-deathT)/8*.85)+')';ctx.fillRect(0,0,W,H);}
       var da=Math.min(.9,deathT/150);ctx.fillStyle='rgba(32,10,14,'+da+')';ctx.fillRect(0,0,W,H);
-      if(deathT>60){ctx.globalAlpha=Math.min(1,(deathT-60)/40);ctx.fillStyle='#f3e9e2';ctx.textAlign='center';
-        ctx.font='bold 26px Playfair Display, Georgia, serif';ctx.fillText('16 de junio de 1955',W/2,H/2-6);
-        ctx.font='14px DM Sans, sans-serif';ctx.fillText('Plaza de Mayo',W/2,H/2+16);ctx.textAlign='left';ctx.globalAlpha=1;}
+      if(deathT>40){ctx.globalAlpha=Math.min(1,(deathT-40)/40);ctx.fillStyle='#f3e9e2';ctx.textAlign='center';
+        var cx=W/2,mw=Math.min(560,W-60),yy=Math.max(44,H/2-128);
+        ctx.font='bold 26px Playfair Display, Georgia, serif';ctx.fillText('16 de junio de 1955',cx,yy);
+        ctx.font='14px DM Sans, sans-serif';ctx.fillText('Plaza de Mayo, 12:40 hs',cx,yy+22);
+        yy+=56;ctx.font='bold 19px Playfair Display, Georgia, serif';ctx.fillStyle='#ffd9cf';
+        ctx.fillText('308 muertos identificados oficialmente',cx,yy);
+        ctx.font='13px DM Sans, sans-serif';ctx.fillStyle='#f3e9e2';
+        ctx.fillText('Otras fuentes hablan de hasta unos 380, y de cientos de heridos.',cx,yy+20);
+        yy+=56;ctx.font='15px DM Sans, sans-serif';
+        var ft=['Hubo cientos de muertos y nadie pagó por eso. Ninguno de los responsables del bombardeo rindió cuentas ante la Justicia: no se armó ninguna causa en su momento.'],wl=[],cu='',ww=ft[0].split(' ');
+        for(var q=0;q<ww.length;q++){var tt=cu?cu+' '+ww[q]:ww[q];if(ctx.measureText(tt).width>mw&&cu){wl.push(cu);cu=ww[q];}else cu=tt;}wl.push(cu);
+        for(q=0;q<wl.length;q++)ctx.fillText(wl[q],cx,yy+q*21);
+        if(deathT>120){var bx=cx-110,by=Math.min(H-52,yy+wl.length*21+16);rr(bx,by,220,30,10,'#e8c36a','#1b1f3a');ctx.fillStyle='#1b1f3a';ctx.font='bold 13px DM Sans, sans-serif';ctx.fillText('Continuar \u25b6   (Enter o toque)',cx,by+20);}
+        ctx.textAlign='left';ctx.globalAlpha=1;}
     }else drawBanner('Plaza de Mayo · 12:40 hs',['16 de junio de 1955','No hay forma de ganar: intentá proteger a la gente']);
     return;
   }
