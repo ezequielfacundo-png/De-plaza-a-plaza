@@ -465,3 +465,6 @@ H4. [PERSONAJE] = Es Evita con el mismo rostro de la hoja de referencia, en vers
 
 H5. Golpes de Peroncito militar: usar el prompt F1 reemplazando la descripción del traje por la de H2 y adjuntando la hoja H2 como referencia.
 H6. Patadas de Evita obrera: usar el prompt F2 reemplazando la descripción del traje por la de H4 y adjuntando la hoja H4 como referencia.
+
+
+[INTEGRADO v92] H1-H4 (metralleta Thompson) ya integradas: hojas de 16 cuadros; CHR 0=Peroncito civil,1=Evita gala,2=Peroncito militar,3=Evita obrera. Pendiente: H5 (golpes militar) y H6 (patadas obrera); mientras tanto usan los golpes del traje base.
