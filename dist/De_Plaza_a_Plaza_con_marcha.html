@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 93 (niveles m&aacute;s largos, jefes m&aacute;s duros, amanecer y atardecer)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 94 (16 versiones de la marcha, m&aacute;s vida)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -479,9 +479,9 @@ var WTHEME=[['aguinaldo','vacaciones'],['aguinaldo','jubilatorio'],['rayo','vaca
 var beams=[],carrierT=300,announce=null;
 var DIFF={easy:{sp:0.8,hp:0.7,bsp:0.8,bomb:58,name:'Fácil'},normal:{sp:1,hp:1,bsp:1,bomb:44,name:'Normal'},hard:{sp:1.2,hp:1.5,bsp:1.2,bomb:34,name:'Difícil'}};
 var touchCap=false;try{touchCap=window.matchMedia('(hover:none),(pointer:coarse)').matches;}catch(e){}
-var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true};
+var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,mm:'mar'};
 try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}}}catch(e){}
-if(!(opt.ch>=0&&opt.ch<4))opt.ch=0;
+if(!(opt.ch>=0&&opt.ch<4))opt.ch=0;if(opt.mm!=='mar'&&opt.mm!=='niv'&&opt.mm!=='tem')opt.mm='mar';
 var CORRIDO=/[?&]corrido/.test(location.search);if(CORRIDO)opt.sg=false;/* ?corrido=1: sin carteles ni preguntas, para probar el juego de corrido */
 function saveOpt(){try{localStorage.setItem('dpap_opts',JSON.stringify(opt));}catch(e){}}
 function applyOpt(){
@@ -587,7 +587,32 @@ function loadSong(n,cb){
     }).catch(function(){cb(false);});
   }catch(e){cb(false);}
 }
-function stopSong(){if(songSrc){try{songSrc.stop();}catch(e){}songSrc=null;}}
+function stopSong(){if(songSrc){try{songSrc.onended=null;songSrc.stop();}catch(e){}songSrc=null;}}
+/* versiones de la Marcha Peronista (audio/marchas/m01..m16.mp3): de corrido por todo el juego o una por nivel */
+var MARN=['Hugo del Carril','Francisco Canaro','Carnavalito','Cumbia villera','Heavy metal','Milonga','Piano','Bossa nova','Guitarra','Jazz','Tango','Oriental','Héctor Maure','Rock','Orquesta del Teatro Colón','Murga'];
+var LVM=[1,2,6,11,15,13,16],mP={},mIdx=1;
+function loadMar(i){
+  if(mP[i])return mP[i];
+  mP[i]=new Promise(function(ok,no){
+    if(location.protocol==='file:'){no();return;}
+    fetch('audio/marchas/m'+(i<10?'0':'')+i+'.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){AC.decodeAudioData(b,ok,no);}).catch(no);
+  });
+  mP[i].catch(function(){});return mP[i];
+}
+function startMar(i,loop){
+  loadMar(i).then(function(ab){
+    if(!mus.on||!AC)return;
+    stopSong();if(mus.timer){clearInterval(mus.timer);mus.timer=null;}
+    var d=ab.getChannelData(0),sum=0,c=0,k;
+    for(k=0;k<d.length;k+=97){sum+=d[k]*d[k];c++;}
+    var rms=Math.sqrt(sum/Math.max(1,c))||0.1,gv=Math.max(0.3,Math.min(2.2,0.075/rms))*0.8;
+    var src=AC.createBufferSource(),g=AC.createGain();
+    src.buffer=ab;src.loop=!!loop;g.gain.setValueAtTime(0.0001,AC.currentTime);g.gain.linearRampToValueAtTime(gv,AC.currentTime+1.5);
+    src.connect(g);g.connect(musG);src.start();songSrc=src;mIdx=i;
+    if(!loop)src.onended=function(){if(songSrc===src&&mus.on){songSrc=null;startMar((i%MARN.length)+1,false);}};
+  }).catch(function(){});
+  if(i<MARN.length&&!loop)loadMar(i+1);
+}
 function startSong(n,ab){
   stopSong();
   var d=ab.getChannelData(0),sum=0,c=0,i;
@@ -602,6 +627,11 @@ function musicStart(){
   if(!AC||!opt.mus||mus.on)return;
   mus.on=true;
   var n=curLevelN();
+  if(opt.mm!=='tem'&&location.protocol!=='file:'){
+    mus.step=0;mus.next=AC.currentTime+0.12;mus.timer=setInterval(musTick,30);
+    if(opt.mm==='niv')startMar(LVM[Math.max(0,Math.min(6,n-1))],true);else startMar(mIdx||1,false);
+    return;
+  }
   if(n>=1&&songBuf[n]){startSong(n,songBuf[n]);return;}
   mus.step=0;mus.next=AC.currentTime+0.12;mus.timer=setInterval(musTick,30);
   if(n>=1&&songBuf[n]===undefined)loadSong(n,function(ab){
@@ -655,7 +685,7 @@ document.addEventListener('visibilitychange',function(){
 });
 
 
-function newPlayer(x){return {x:x,y:GY,vx:0,vy:0,face:1,hp:5,inv:0,cd:0,spread:0,wp:'base',wt:0,onGround:true,jh:false,aimx:1,aimy:0,moving:false,duck:false};}
+function newPlayer(x){return {x:x,y:GY,vx:0,vy:0,face:1,hp:10,inv:0,cd:0,spread:0,wp:'base',wt:0,onGround:true,jh:false,aimx:1,aimy:0,moving:false,duck:false};}
 
 /* joystick / control de consola (Gamepad API): stick o cruceta, A/B saltar, X/gatillos disparar, Y arma/golpe, Start pausa */
 var gp={left:false,right:false,jump:false,fire:false,up:false,down:false,start:false},gpWas=false,gpUpWas=false,gpDnWas=false,gpJWas=false,gpMWas=false;
@@ -712,7 +742,7 @@ function inp(k){
 /* ---------- etapas 1 a 5 ---------- */
 function startStage(i){
   beams=[];carrierT=300;announce=null;
-  hideOv();ensureAudio();stopMarcha();musicStop();
+  hideOv();ensureAudio();stopMarcha();if(!(opt.mm==='mar'&&songSrc&&mus.on))musicStop();
   stageIdx=i;st=STAGES[i];musicStart();state='play';phase2=(i!==0);phaseT=0;phaseX=0;zoomZ=1;
   miniOn=false;doorDone=false;miniSave=null;doorDownPrev=false;
   P=newPlayer(60);enemies=[];bullets=[];ebullets=[];pickups=[];expl=[];plats=[];spawns=[];
@@ -1157,7 +1187,7 @@ function mkEnemy(t,x){
   }
   if((stageIdx===0||stageIdx===1||stageIdx===6)&&t==='walker'&&foeOn('cap')&&Math.random()<(stageIdx===6?0.2:(stageIdx===0?0.14:0.3))){e.spr='cap';e.ks=1.3;e.big=true;e.hp=7;e.w=32;e.h=58;e.tag=(stageIdx===6)?'Capataz del latifundio':'Rompehuelgas';}
   if(e.spr){e.ks=(e.ks||1)*1.22;e.w=Math.round(e.w*1.22);e.h=Math.round(e.h*1.22);}
-  e.hp=Math.max(1,Math.round(e.hp*dif().hp));
+  e.hp=Math.max(1,Math.round(e.hp*1.5*dif().hp));
   return e;
 }
 var BSPR={0:'bpa',1:'bch',2:'bpo',3:'bmo',4:'bcn',6:'bpr'};
@@ -1507,9 +1537,9 @@ function updatePlay(){
     if(k.life<=0){pickups.splice(i,1);continue;}
     if(hit({x:k.x-8,y:k.y-8,w:16,h:16},pbox())){
       sfx('pick');
-      if(k.k==='heal'){P.hp=Math.min(5,P.hp+1);}
+      if(k.k==='heal'){P.hp=Math.min(10,P.hp+2);}
       else if(k.k==='spread'){P.spread=600;}
-      else if(WEAPONS[k.k]){P.wp=(k.k==='sanitario')?'cruz':k.k;P.wt=1000;if(k.k==='sanitario')P.hp=Math.min(5,P.hp+2);announce={w:WEAPONS[k.k],t:260};}
+      else if(WEAPONS[k.k]){P.wp=(k.k==='sanitario')?'cruz':k.k;P.wt=1000;if(k.k==='sanitario')P.hp=Math.min(10,P.hp+4);announce={w:WEAPONS[k.k],t:260};}
       pickups.splice(i,1);
     }
   }
@@ -1520,7 +1550,7 @@ function updatePlay(){
     if(al.t>0)al.t--;
     if(!al.done&&state==='play'&&Math.abs(P.x-al.x)<34){
       al.done=true;sfx('pick');
-      if(NPCS[al.i][al.k].ally){P.hp=5;P.spread=900;}
+      if(NPCS[al.i][al.k].ally){P.hp=10;P.spread=900;}
       openTalk(al);break;
     }
   }
@@ -1790,6 +1820,7 @@ function optionsHtml(){
      '<label style="margin-top:8px"><input type="checkbox" id="oSfx"'+(opt.sfx?' checked':'')+'> Efectos (disparos, explosiones)</label>'+
      '<div style="margin-top:4px">Volumen de los efectos: <span id="oVsv">'+opt.vs+'</span>%<input type="range" id="oVs" min="0" max="100" step="5" value="'+opt.vs+'"></div>'+
      '<small>Si no se escucha nada en el celular, revisá que no esté en silencio y subí el volumen.</small></div>';
+  h+='<div class="opt"><b>Música de fondo</b><div class="chips">'+chip('mm:mar','Marchas de corrido',opt.mm==='mar')+chip('mm:niv','Una marcha por nivel',opt.mm==='niv')+chip('mm:tem','Temas de siempre',opt.mm==='tem')+'</div><small>16 versiones de la Marcha Peronista (Hugo del Carril, Canaro, tango, milonga, murga, rock y más). Funciona con el juego publicado.</small></div>';
   h+='<div class="opt"><b>Música al vencer a un jefe</b><small>Al derrotar a un jefe suena la Marcha Peronista. Si el juego está publicado con la carpeta audio/ (archivo marcha.mp3), suena sola. Acá podés cargar otra grabación (mp3, m4a o wav): queda guardada en este navegador y tiene prioridad. Sin ningún archivo, suena una fanfarria de reemplazo.</small>'+
      '<input type="file" id="oMarcha" accept="audio/*" style="margin-top:8px;max-width:100%">'+
      '<small id="oMarchaSt" style="margin-top:6px"></small>'+
@@ -1819,7 +1850,7 @@ ov.addEventListener('input',function(e){
   var id=e.target.id;
   if(id==='oOp'){opt.op=parseInt(e.target.value,10);document.getElementById('oOpv').textContent=opt.op;applyOpt();saveOpt();}
   else if(id==='oSz'){opt.sz=parseInt(e.target.value,10);document.getElementById('oSzv').textContent=opt.sz;applyOpt();saveOpt();}
-  else if(id==='oInf'){opt.inf=e.target.checked;if(P&&opt.inf)P.hp=5;saveOpt();}
+  else if(id==='oInf'){opt.inf=e.target.checked;if(P&&opt.inf)P.hp=10;saveOpt();}
   else if(id==='oSg'){opt.sg=e.target.checked;if(CORRIDO)return;saveOpt();}
   else if(id==='oAuto'){opt.auto=e.target.checked;saveOpt();}
   else if(id==='oMus'){opt.mus=e.target.checked;applyVol();if(!opt.mus){musicStop();stopMarcha();}saveOpt();}
@@ -1861,6 +1892,7 @@ ov.addEventListener('click',function(e){
   else if(a==='marchatest'){ensureAudio();if(marchaTest){stopMarcha();}else{playMarcha();marchaTest=true;}}
   else if(a==='marchadel'){marchaBuf=null;marchaName='';idbDel('marcha');stopMarcha();refreshMarchaStatus();}
   else if(a.indexOf('sz:')===0){opt.sz=parseInt(a.split(':')[1],10);applyOpt();saveOpt();refreshOptions();}
+  else if(a.indexOf('mm:')===0){opt.mm=a.split(':')[1];saveOpt();if(state==='paused'||state==='play'){musicStop();}refreshOptions();}
   else if(a.indexOf('diff:')===0){opt.diff=a.split(':')[1];saveOpt();refreshOptions();}
   else if(a.indexOf('ctl:')===0){opt.ctl=a.split(':')[1];applyOpt();saveOpt();refreshOptions();}
   else if(a.indexOf('stage:')===0)startStage(parseInt(a.split(':')[1],10));
@@ -2339,7 +2371,7 @@ function updateL1(){
   for(i=0;i<L1.doc.length;i++){d=L1.doc[i];if(d.got)continue;
     if(hit({x:d.x-10,y:d.y-12,w:20,h:24},pbox())){d.got=true;L1.n++;sfx('pick');toastTx='Documento '+L1.n+'/5 · '+docN(d.i);toastT=200;
       {prevState='play';state='talk';talkCur={c:{n:docN(d.i),d:docH(d.i),q:null,doc:true},line:0,t:0,qz:null,lines:null,full:false,ready:false,tr:0,face:1};}
-      if(L1.n===5){P.hp=Math.min(5,P.hp+2);toastTx='¡Reuniste los 5 documentos! +2 de vida';toastT=240;}}
+      if(L1.n===5){P.hp=Math.min(10,P.hp+4);toastTx='¡Reuniste los 5 documentos! +2 de vida';toastT=240;}}
   }
   for(i=0;i<L1.pig.length;i++){g=L1.pig[i];
     if(!g.fly){if(Math.abs(P.x-g.x)<60){g.fly=true;g.vx=(g.x<P.x?-1:1)*rnd(1.2,2);g.vy=rnd(-2.6,-1.8);g.dir=g.vx>0?1:-1;}}
@@ -3240,7 +3272,7 @@ function drawShots(){
     ctx.strokeStyle='#e0a47e';ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;}
 }
 function drawHUD(){
-  var hs='';if(opt.inf&&stageIdx!==6)hs='♥ ∞';else for(var i=0;i<5;i++)hs+=(i<P.hp?'♥':'♡');
+  var hs='';if(opt.inf&&stageIdx!==6)hs='♥ ∞';else for(var i=0;i<10;i++)hs+=(i<P.hp?'♥':'♡');
   ctx.font='bold 17px DM Sans, sans-serif';ctx.fillStyle='#c25a5a';ctx.fillText(hs,10,22);
   ctx.font='bold 11px DM Sans, sans-serif';ctx.fillStyle=INK;
   if(stageIdx===9){
@@ -3355,7 +3387,7 @@ function startMini(){
 function endMini(win){
   var v=miniSave;st=v.st;enemies=v.enemies;bullets=[];ebullets=[];pickups=v.pickups;expl=[];plats=v.plats;spawns=v.spawns;gates=v.gates;gateOn=v.gateOn;gateX=v.gateX;waveN=v.waveN;carrierT=v.carrierT;bossOn=v.bossOn;allies=v.allies;beams=[];
   camX=v.camX;P.x=doorX()+36;P.y=GY;P.vy=0;miniOn=false;miniSave=null;doorDone=true;sfx('pick');
-  if(win){P.hp=5;P.spread=900;announce={w:{name:curMini().no,txt:curMini().to,col:'#e8c86a'},t:300};}
+  if(win){P.hp=10;P.spread=900;announce={w:{name:curMini().no,txt:curMini().to,col:'#e8c86a'},t:300};}
 }
 function miniTick(){
   var live=0,i;
