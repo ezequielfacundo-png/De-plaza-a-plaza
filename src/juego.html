@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 87 (etapa 6 enriquecida: universidad, documentos, pilas de libros, figurantes)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 88 (etapa 7 enriquecida: Constituci&oacute;n de 1949, documentos, figurantes)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2172,7 +2172,7 @@ function darkGrade(k){
 /* figurantes de fondo (nivel 1): gente que hace cosas detras del recorrido */
 var FIGK=['fdes','ftac','fcan'];
 function drawFigurantes(){
-  if(stageIdx>0&&stageIdx<6&&st){drawFig2();return;}
+  if(stageIdx>0&&stageIdx<7&&st){drawFig2();return;}
   if(stageIdx!==0||phase2||!st)return;
   var n=Math.floor((st.len-1400)/330),i,x,k,sx,fi,u,face,wx,t;
   for(i=0;i<=n;i++){
@@ -2191,7 +2191,7 @@ function drawFigurantes(){
   }
 }
 /* ===== nivel 1: vida de fondo, lluvia, charcos, cercos, documentos y palomas ===== */
-var L1S={0:1,1:1,2:1,3:1,4:1,5:1},L1={pud:[],fen:[],doc:[],pig:[],n:0},toastT=0,toastTx='';
+var L1S={0:1,1:1,2:1,3:1,4:1,5:1,6:1},L1={pud:[],fen:[],doc:[],pig:[],n:0},toastT=0,toastTx='';
 var DOCN=['Boleta del voto cantado','Recibo de sueldo de 1936','Volante sindical','Ficha de conventillo','Diario de octubre de 1945'];
 var DOCH=[
  ['En los años 30 el voto era secreto y obligatorio por la ley Sáenz Peña, pero el fraude lo vació de sentido: padrones con muertos, urnas robadas y votantes presionados.','Los conservadores lo llamaron «fraude patriótico» y lo justificaban como defensa del orden. Es el trasfondo de la Década Infame (1930-1943).'],
@@ -2240,7 +2240,15 @@ var DOCH5=[
  ['La Constitución de 1949 incorporó derechos del trabajador, de la familia, de la ancianidad y de la educación y la cultura, además de la función social de la propiedad.','Fue derogada en 1956 por un gobierno de facto.'],
  ['Se ampliaron las escuelas técnicas y los cursos de aprendizaje para jóvenes trabajadores, para que pudieran aprender un oficio y mejorar sus oportunidades.','La idea era que la educación fuera un camino de ascenso social para todos.']
 ];
-var DOCNS=[DOCN,DOCN2,DOCN3,DOCN4,DOCN5,DOCN6],DOCHS=[DOCH,DOCH2,DOCH3,DOCH4,DOCH5,DOCH6];
+var DOCN7=['Convención Constituyente (1949)','Preámbulo: justicia social','Función social de la propiedad','Recursos naturales y servicios públicos','Derogación de 1956'];
+var DOCH7=[
+ ['En 1949 una Convención Constituyente reformó la Constitución de 1853. El jurista Arturo Sampay fue una de las figuras centrales de esa reforma, que se sancionó en marzo de ese año.','Era la primera gran reforma de la Constitución en casi un siglo.'],
+ ['El preámbulo de 1949 ratificó la decisión de construir una Nación socialmente justa, económicamente libre y políticamente soberana.','Esas tres ideas resumían el proyecto del peronismo: justicia social, independencia económica y soberanía política.'],
+ ['El artículo 38 estableció que la propiedad privada tiene una función social y que está sujeta a las obligaciones que fije la ley en bien de la comunidad.','Es decir: se puede tener propiedad, pero no usarla solo para el beneficio propio y en contra del interés general.'],
+ ['El artículo 40 declaró que los minerales, el petróleo, el gas, las caídas de agua y otras fuentes de energía son propiedad de la Nación. Los servicios públicos debían pertenecer al Estado.','También se incorporaron los derechos del trabajador, de la familia, de la ancianidad y de la educación y la cultura.'],
+ ['El 27 de abril de 1956 el gobierno de facto de Aramburu dejó sin efecto la reforma por una proclama y volvió a la Constitución de 1853.','En 1957 se agregó el artículo 14 bis, que reconoció derechos del trabajo y de la seguridad social.']
+];
+var DOCNS=[DOCN,DOCN2,DOCN3,DOCN4,DOCN5,DOCN6,DOCN7],DOCHS=[DOCH,DOCH2,DOCH3,DOCH4,DOCH5,DOCH6,DOCH7];
 function docN(i){return DOCNS[stageIdx][i];}
 function docH(i){return DOCHS[stageIdx][i];}
 function awayL1(x,r0){
@@ -2255,6 +2263,13 @@ function awayL1(x,r0){
 function initL1(){
   L1={pud:[],fen:[],doc:[],pig:[],n:0};toastT=0;
   if(!L1S[stageIdx]||!st||!st.info)return;
+  if(stageIdx===6){
+    var n7=st.len,i7,f7;
+    [0.1,0.2,0.31,0.43,0.55,0.67,0.8].forEach(function(q){L1.fen.push({x:awayL1(n7*q,150),w:40,h:32,hp:4,alive:true,t:0});});
+    var dq7=[[0.07,0],[0.24,1],[0.41,0],[0.6,1],[0.79,0]];
+    for(i7=0;i7<5;i7++)L1.doc.push({x:awayL1(n7*dq7[i7][0],110),y:dq7[i7][1]?GY-72:GY-22,i:i7,got:false});
+    return;
+  }
   if(stageIdx===4){
     var n6=st.len,i6,f6;
     [0.1,0.21,0.33,0.46,0.58,0.72].forEach(function(q){L1.fen.push({x:awayL1(n6*q,150),w:36,h:34,hp:4,alive:true,t:0});});
@@ -2349,12 +2364,13 @@ function drawOil(sx,pd,i){
 var HL2=['¡Extra! Se firman convenios','Llega el aguinaldo','Más jubilados cobran'],FIG2=['npc1','fcan','npc5','npc2','npc6','npc1','npc4','fcan'];
 var HL3=['¡Extra! Votan las mujeres','Ley 13.010 aprobada','Evita habla en Plaza de Mayo'],FIG3=['npc2','npc5','fcan','npc3','npc2','npc6','npc5','fcan'];
 var HL4=['¡Extra! Nuevos hospitales','Campaña contra el paludismo','Nace el Ministerio de Salud'],FIG4=['npc3','npc1','fcan','npc3','npc5','npc4','npc2','fcan'];
+var HL7=['¡Extra! Se reforma la Constitución','Los recursos son de la Nación','Derechos del trabajador en la Constitución'],FIG7=['npc1','npc6','fcan','npc2','npc4','npc5','npc1','fcan'];
 var HL6=['¡Extra! Universidad gratuita','Nuevas escuelas técnicas','Reforma de la Constitución'],FIG6=['npc4','npc1','fcan','npc4','npc3','npc2','npc6','fcan'];
 var HL5=['¡Extra! Nace la Fundación','Derechos de la ancianidad','Juguetes para todos los chicos'],FIG5=['npc5','npc2','fcan','npc5','npc3','npc1','npc2','fcan'];
 function drawFig2(){
   var n=Math.floor((st.len-1400)/300),i,x,k,sx,fi,u,face,wx,sp,rg,old;
   for(i=0;i<=n;i++){
-    var FL=(stageIdx===4)?FIG6:(stageIdx===5)?FIG5:(stageIdx===3)?FIG4:(stageIdx===2)?FIG3:FIG2;k=FL[i%FL.length];if(!foeOn(k))continue;
+    var FL=(stageIdx===6)?FIG7:(stageIdx===4)?FIG6:(stageIdx===5)?FIG5:(stageIdx===3)?FIG4:(stageIdx===2)?FIG3:FIG2;k=FL[i%FL.length];if(!foeOn(k))continue;
     x=560+i*300+((i*61)%80);face=(i%2)?1:-1;wx=x;old=(k==='npc5');
     if(k==='fcan'){fi=Math.floor((frame+i*9)/9)%6;}
     else{sp=old?0.14:0.26;rg=old?160:300;u=((frame*sp+i*97)%(rg*2));if(u<rg){wx=x+u;face=1;}else{wx=x+rg*2-u;face=-1;}fi=Math.floor((frame*(old?0.6:1)+i*5)/7)%6;}
@@ -2362,7 +2378,7 @@ function drawFig2(){
     ctx.fillStyle='rgba(10,12,28,.30)';ctx.beginPath();ctx.ellipse(sx,GY-3,11,2.4,0,0,6.3);ctx.fill();
     drawFoeFrame(k,fi,sx,GY-4,face,false,0.93,1.25);
     if(k==='fcan'&&sx>30&&sx<W-30&&((frame+i*97)%520)<170){
-      var HLx=(stageIdx===4)?HL6:(stageIdx===5)?HL5:(stageIdx===3)?HL4:(stageIdx===2)?HL3:HL2,ht=HLx[(Math.floor((frame+i*97)/520)+i)%3];
+      var HLx=(stageIdx===6)?HL7:(stageIdx===4)?HL6:(stageIdx===5)?HL5:(stageIdx===3)?HL4:(stageIdx===2)?HL3:HL2,ht=HLx[(Math.floor((frame+i*97)/520)+i)%3];
       ctx.font='bold 9px DM Sans, sans-serif';var hw2=ctx.measureText(ht).width+14;rr(sx-hw2/2,GY-96,hw2,16,6,'#fffaf0',INK);
       ctx.fillStyle=INK;ctx.textAlign='center';ctx.fillText(ht,sx,GY-84.5);ctx.textAlign='left';}
   }
