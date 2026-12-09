@@ -88,7 +88,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 97 (ataques especiales de cada jefe)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 98 (ataques especiales de cada jefe, embestida m&aacute;s corta)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1389,7 +1389,7 @@ function runAtk(e,id){
   switch(id){
   case 'van':e.van=70;break;
   case 'lib':for(i=0;i<5;i++)eb(o.x,o.y,f*(1.6+i*0.55)*bs,-4-i*0.5,{kd:'lib',g:0.22,bn:3,r:5,life:280});break;
-  case 'embest':e.cdir=f;e.chg=48;break;
+  case 'embest':e.cdir=f;e.chg=36;break;
   case 'brick':for(i=0;i<3;i++)eb(o.x,o.y-6,f*(2+i*0.9)*bs,-5.5-i*0.4,{kd:'brick',g:0.2,r:5});break;
   case 'exp':for(i=-1;i<=1;i++){v=aimV(o.x,o.y,2.5*bs,i*0.22);eb(o.x,o.y,v[0],v[1],{kd:'exp',r:6});}break;
   case 'sello':hz.push({k:'drop',x:Math.max(aL,Math.min(aR,P.x)),y:14,vy:0,t:55,w:44,h:34,sp:'sello',shock:true});break;
@@ -1618,7 +1618,7 @@ function updatePlay(){
     if(e.t==='carrier'){e.x+=e.vx;e.y=e.y0+Math.sin(frame/22+e.ph)*14;}
     else if(e.t==='walker'&&e.sp){
       var dd=Math.abs(P.x-e.x);
-      if(e.chg>0){e.chg--;e.x+=e.cdir*6;e.x=Math.max(camX+16,Math.min(camX+W-16,e.x));}
+      if(e.chg>0){e.chg--;e.x+=e.cdir*5.2;e.x=Math.max(camX+16,Math.min(camX+W-16,e.x));}
       else if(e.sw>0){
         e.sw--;
         if(e.sw===12){
