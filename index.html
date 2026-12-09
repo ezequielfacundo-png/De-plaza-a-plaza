@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 109 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 110 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -470,6 +470,10 @@ var NPCS=[
 ];
 var ALLIES=NPCS.map(function(c){return c[2];});
 var allies=[];
+var fadeA=0,fadeD=0,fadeCb=null;
+function fadeThen(fn){if(fadeD!==0)return;fadeD=1;fadeCb=fn;}
+function fadeTick(){if(fadeD===1){fadeA+=1/14;if(fadeA>=1){fadeA=1;var f=fadeCb;fadeCb=null;fadeD=-1;if(f)f();}}else if(fadeD===-1){fadeA-=1/22;if(fadeA<=0){fadeA=0;fadeD=0;}}}
+function drawFade(){var a=fadeA;if(clearT>0&&clearT<45)a=Math.max(a,(45-clearT)/45*0.5);if(a>0.004){ctx.fillStyle='rgba(8,8,14,'+Math.min(1,a)+')';ctx.fillRect(0,0,W,H);}}
 var gates=[],gateOn=false,gateX=0,waveN=0,waveT=0,gateT=0;
 var signSeen=[],parts=[],splats=[],tracers=[],shake=0,deathT=0,CARPET=3300;
 var state='title';
@@ -801,7 +805,7 @@ function startStage(i){
   stageIdx=i;st=STAGES[i];musicStart();state='play';phase2=(i!==0);phaseT=0;phaseX=0;zoomZ=1;
   miniOn=false;doorDone=false;miniSave=null;doorDownPrev=false;
   initPlayers(60);enemies=[];bullets=[];ebullets=[];hz=[];pickups=[];expl=[];plats=[];spawns=[];
-  camX=0;bossOn=false;clearT=0;bannerT=170;
+  camX=0;bossOn=false;clearT=0;bannerT=170;fadeA=1;fadeD=-1;fadeCb=null;
   for(var x=420;x<st.len-520;x+=rint(380,560)){plats.push({x:x,y:GY-rint(58,80),w:rint(90,130)});}
   for(var sx=520;sx<st.len-330;sx+=rint(105,170)){spawns.push({x:sx,t:pick(st.mix),done:false});if(Math.random()<0.28)spawns.push({x:sx+rint(40,70),t:pick(st.mix),done:false});}
   initL1();ghostReset();
@@ -1786,7 +1790,7 @@ function moveP(minX,maxX){
 function updatePlay(){
   updateL1();
   if(miniOn){setP(miP);miniTick();}
-  else if(doorActive()){var dd=false,dk;for(dk=0;dk<PLY.length;dk++){if(!actv(dk))continue;setP(dk);if(inp('down')){dd=true;if(P.onGround&&Math.abs(P.x-doorX())<34){miP=dk;startMini();break;}}}doorDownPrev=dd;}
+  else if(doorActive()){var dd=false,dk;for(dk=0;dk<PLY.length;dk++){if(!actv(dk))continue;setP(dk);if(inp('down')){dd=true;if(P.onGround&&Math.abs(P.x-doorX())<34){miP=dk;fadeThen(startMini);break;}}}doorDownPrev=dd;}
   forP(function(){moveP(camX+12,gateOn?camX+W-14:st.len-12);});
   camX=Math.max(camX,Math.min(leadX()-250,st.len-W,gateOn?gateX:1e9));
   /* tramos bloqueados: hay que despejar una oleada para seguir */
@@ -3829,7 +3833,7 @@ function drawAllies(){
   for(var i=0;i<allies.length;i++){var a=allies[i],A=NPCS[a.i][a.k],sx=a.x-camX;
     if(sx<-60||sx>W+60)continue;
     var wave=a.done?Math.sin(frame/6)*2:0;
-    var nk='npc'+a.i,nSp=IMGS2[nk]&&FOEM[nk]&&foeOn(nk),sk2=nSp?null:SPRN[A.n];
+    var nk='npc'+a.i;if(!(IMGS2[nk]&&FOEM[nk]))nk='npc'+(((a.i+3)%6)+1);var nSp=IMGS2[nk]&&FOEM[nk]&&foeOn(nk),sk2=nSp?null:SPRN[A.n];
     if(nSp){drawFoeFrame(nk,4*a.k+(Math.floor((frame+a.k*7)/10)%4),sx,GY,P&&P.x<a.x?-1:1,false,undefined,1.22);sk2=nk;}
     else if(sk2&&foeOn(sk2))drawFoeFrame(sk2,(a.done&&Math.floor(frame/20)%2)?7:0,sx,GY,P&&P.x<a.x?-1:1,false,undefined,1.22);
     else person(sx,GY,P&&P.x<a.x?-1:1,false,null,null,A.o);
@@ -4252,7 +4256,7 @@ function miniTick(){
       miniFlag=true;var hp=Math.round(16*dif().hp);
       var fa=foeOn('fant');enemies.push({t:'flag',x:W/2,y:fa?190:110,w:fa?64:54,h:fa?118:34,hp:hp,max:hp,vx:2,vy:0,cd:50,ph:0,fl:0,tag:'Fantasma liberal',fa:fa,spr:fa?'fant':undefined,ks:1.4});sfx('alert');
       announce={w:{name:'¡El fantasma liberal!',txt:'El fantasma del libre mercado, con capa inglesa, flota y tira monedas. Derribalo para recuperar las urnas.',col:'#c8102e'},t:260};
-    }else{miniDoneT++;if(miniDoneT>70)endMini(true);}
+    }else{miniDoneT++;if(miniDoneT>70&&fadeD===0)fadeThen(function(){endMini(true);});}
   }
 }
 var MIMG={};
@@ -4617,7 +4621,8 @@ function render(){
   if(gateOn&&state!=='over'){rr(W/2-190,44,380,26,8,'#fff3c4',INK);ctx.fillStyle=INK;ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('¡Tramo bloqueado! Vencé a los obstáculos para seguir',W/2,61);ctx.textAlign='left';}
   drawAnnounce();
   drawBanner('Etapa '+st.n+' · '+st.year,[st.name,'Buscá a tu aliado y vencé al jefe final']);
-  if(clearT>0){ctx.font='bold 26px Playfair Display, Georgia, serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText('¡Conquista desbloqueada!',W/2,H/2);ctx.textAlign='left';}
+  drawFade();
+  if(clearT>0){ctx.font='bold 26px Playfair Display, Georgia, serif';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(20,18,30,.8)';ctx.strokeText('¡Conquista desbloqueada!',W/2,H/2);ctx.fillStyle='#f6f1e4';ctx.fillText('¡Conquista desbloqueada!',W/2,H/2);ctx.textAlign='left';}
   ctx.save();ctx.translate((W-640)/2,0);
   if(state==='sign')drawSignPanel();
   if(state==='talk')drawTalkPanel();
@@ -4631,6 +4636,7 @@ function step(){
   frame++;pollPad();
   if(NET.role==='guest'&&NET.open){guestTick();return;}
   if(bannerT>0)bannerT--;
+  fadeTick();
   if(state==='play')updatePlay();
   else if(state==='final')updateFinal();
   else if(state==='ghost'){tickPanels();}
