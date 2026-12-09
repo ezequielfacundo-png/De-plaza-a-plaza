@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 111 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 112 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2823,12 +2823,12 @@ function darkGrade(k){
 /* figurantes de fondo (nivel 1): gente que hace cosas detras del recorrido */
 var FIGK=['fdes','ftac','fcan'];
 function drawFigurantes(){
-  if(stageIdx>0&&stageIdx<7&&st){drawFig2();return;}
+  if(((stageIdx>0&&stageIdx<7)||stageIdx>=10||(stageIdx===0&&phase2))&&st){drawFig2();return;}
   if(stageIdx!==0||phase2||!st)return;
-  var n=Math.floor((st.len-1400)/330),i,x,k,sx,fi,u,face,wx,t;
+  var n=Math.floor((st.len-1400)/230),i,x,k,sx,fi,u,face,wx,t;
   for(i=0;i<=n;i++){
     k=FIGK[i%3];if(!foeOn(k))continue;
-    x=620+i*330+((i*53)%90);face=(i%2)?1:-1;wx=x;fi=0;
+    x=620+i*230+((i*53)%90);face=(i%2)?1:-1;wx=x;fi=0;
     if(k==='fdes'){u=((frame*0.28+i*97)%520);if(u<260){wx=x+u;face=1;}else{wx=x+520-u;face=-1;}fi=Math.floor((frame+i*5)/7)%6;}
     else if(k==='fcan'){fi=Math.floor((frame+i*9)/9)%6;}
     else{face=1;fi=Math.floor((frame+i*4)/6)%6;}
@@ -3015,21 +3015,26 @@ function drawOil(sx,pd,i){
 var HL2=['¡Extra! Se firman convenios','Llega el aguinaldo','Más jubilados cobran'],FIG2=['npc1','fcan','npc5','npc2','npc6','npc1','npc4','fcan'];
 var HL3=['¡Extra! Votan las mujeres','Ley 13.010 aprobada','Evita habla en Plaza de Mayo'],FIG3=['npc2','npc5','fcan','npc3','npc2','npc6','npc5','fcan'];
 var HL4=['¡Extra! Nuevos hospitales','Campaña contra el paludismo','Nace el Ministerio de Salud'],FIG4=['npc3','npc1','fcan','npc3','npc5','npc4','npc2','fcan'];
+var HLN={10:['¡Extra! Los trenes son del país','Nuevos coches y boleterías','Ramales renovados'],11:['¡Extra! Casas para trabajadores','Créditos para la casa propia','Barrios nuevos'],12:['¡Extra! Vacaciones pagas','Hoteles para todos','Colonias de vacaciones'],13:['¡Extra! Se nacionaliza el Banco Central','Los teléfonos pasan al Estado','Independencia económica'],14:['¡Extra! Nuevo avión argentino','Crece la industria','Fábricas en todo el país'],15:['¡Extra! Derechos del Trabajador','Nueva Constitución','Más protección al trabajo'],16:['Evita está muy enferma','El país en duelo','Multitudes despiden a Evita'],17:['Tensión en Plaza de Mayo','Rumores de golpe','Piden calma']};
+var FIGN={};(function(){for(var q=10;q<=17;q++){var a='npc'+q,b='npc'+(q===17?10:q+1),c='npc'+(q===10?17:q-1);FIGN[q]=[a,b,'fcan',a,c,b,c,'fcan'];}})();
 var HL7=['¡Extra! Se reforma la Constitución','Los recursos son de la Nación','Derechos del trabajador en la Constitución'],FIG7=['npc1','npc6','fcan','npc2','npc4','npc5','npc1','fcan'];
 var HL6=['¡Extra! Universidad gratuita','Nuevas escuelas técnicas','Reforma de la Constitución'],FIG6=['npc4','npc1','fcan','npc4','npc3','npc2','npc6','fcan'];
 var HL5=['¡Extra! Nace la Fundación','Derechos de la ancianidad','Juguetes para todos los chicos'],FIG5=['npc5','npc2','fcan','npc5','npc3','npc1','npc2','fcan'];
 function drawFig2(){
-  var n=Math.floor((st.len-1400)/300),i,x,k,sx,fi,u,face,wx,sp,rg,old;
+  var n=Math.floor((st.len-1400)/190),i,x,k,sx,fi,u,face,wx,sp,rg,old,md,ch;
   for(i=0;i<=n;i++){
-    var FL=(stageIdx===6)?FIG7:(stageIdx===4)?FIG6:(stageIdx===5)?FIG5:(stageIdx===3)?FIG4:(stageIdx===2)?FIG3:FIG2;k=FL[i%FL.length];if(!foeOn(k))continue;
-    x=560+i*300+((i*61)%80);face=(i%2)?1:-1;wx=x;old=(k==='npc5');
+    var FL=(stageIdx>=10)?FIGN[stageIdx]:(stageIdx===6)?FIG7:(stageIdx===4)?FIG6:(stageIdx===5)?FIG5:(stageIdx===3)?FIG4:(stageIdx===2)?FIG3:FIG2;k=FL[i%FL.length];if(!foeOn(k))continue;
+    x=560+i*190+((i*61)%80);face=(i%2)?1:-1;wx=x;old=(k==='npc5');
     if(k==='fcan'){fi=Math.floor((frame+i*9)/9)%6;}
-    else{sp=old?0.14:0.26;rg=old?160:300;u=((frame*sp+i*97)%(rg*2));if(u<rg){wx=x+u;face=1;}else{wx=x+rg*2-u;face=-1;}fi=Math.floor((frame*(old?0.6:1)+i*5)/7)%6;}
+    else{md=(i+(i>>2))%4;ch=(i+Math.floor(i/3))%3;
+      if(md<2){sp=md?0.15:0.27;rg=md?150:300;u=((frame*sp+i*97)%(rg*2));if(u<rg){wx=x+u;face=1;}else{wx=x+rg*2-u;face=-1;}fi=4*ch+(Math.floor((frame*(md?0.7:1)+i*5)/9)%2);}
+      else if(md===2){fi=4*ch+(Math.floor((frame+i*13)/50)%2);}
+      else{fi=4*ch+2+(Math.floor((frame+i*11)/14)%2);}}
     sx=wx-camX;if(sx<-90||sx>W+90)continue;
     ctx.fillStyle='rgba(10,12,28,.30)';ctx.beginPath();ctx.ellipse(sx,GY-3,11,2.4,0,0,6.3);ctx.fill();
     drawFoeFrame(k,fi,sx,GY-4,face,false,0.93,1.25);
     if(k==='fcan'&&sx>30&&sx<W-30&&((frame+i*97)%520)<170){
-      var HLx=(stageIdx===6)?HL7:(stageIdx===4)?HL6:(stageIdx===5)?HL5:(stageIdx===3)?HL4:(stageIdx===2)?HL3:HL2,ht=HLx[(Math.floor((frame+i*97)/520)+i)%3];
+      var HLx=(stageIdx>=10)?HLN[stageIdx]:(stageIdx===6)?HL7:(stageIdx===4)?HL6:(stageIdx===5)?HL5:(stageIdx===3)?HL4:(stageIdx===2)?HL3:HL2,ht=HLx[(Math.floor((frame+i*97)/520)+i)%3];
       ctx.font='bold 9px DM Sans, sans-serif';var hw2=ctx.measureText(ht).width+14;rr(sx-hw2/2,GY-96,hw2,16,6,'#fffaf0',INK);
       ctx.fillStyle=INK;ctx.textAlign='center';ctx.fillText(ht,sx,GY-84.5);ctx.textAlign='left';}
   }
