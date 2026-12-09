@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 120 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 121 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1963,7 +1963,7 @@ function updatePlay(){
       if(e.spr==='e15a'){e.cd--;if(e.cd<=0&&e.x>camX+24&&e.x<camX+W-24){ebullet(e.x,e.y-6,P.x,P.y-14,2.4*dif().bsp,0);e.cd=75;}}}
     else if(e.t==='shooter'){
       e.cd--;
-      if(e.cd<=0&&e.x>camX+10&&e.x<camX+W-10){ebullet(e.x,e.y-(e.spr?30:18),P.x,P.y-14,2.1*dif().bsp,0);e.cd=115;}
+      if(e.cd<=0&&e.x>camX+10&&e.x<camX+W-10){if(stageIdx===5&&e.spr==='dam'){ebullet(e.x,e.y-30,P.x,P.y-40,2.2*dif().bsp,0);var dq=ebullets[ebullets.length-1];dq.f='dung';dq.r=5;dq.vy-=0.9;}else ebullet(e.x,e.y-(e.spr?30:18),P.x,P.y-14,2.1*dif().bsp,0);e.cd=115;}
     }
     else if(e.t==='flag'){
       e.ph++;var fm=(e.ph%300)<190,fa=!!e.fa;if(e.thr>0)e.thr--;
@@ -1988,7 +1988,7 @@ function updatePlay(){
   }
   /* balas enemigas */
   for(i=ebullets.length-1;i>=0;i--){b=ebullets[i];nearP(b.x);
-    if(b.kd||b.f&&b.g!==undefined){if(updEB(b)){ebullets.splice(i,1);continue;}}else{b.x+=b.vx;b.y+=b.vy;}
+    if(b.kd||b.f&&b.g!==undefined){if(updEB(b)){ebullets.splice(i,1);continue;}}else{b.x+=b.vx;b.y+=b.vy;if(b.f==='dung')b.vy+=0.045;}
     if(b.x<camX-30||b.x>camX+W+30||(b.y<-20&&!(b.vy>0))||b.y>GY+10){ebullets.splice(i,1);continue;}
     var br=b.r||3;
     var bh=false;forP(function(){if(!bh&&hit({x:b.x-br,y:b.y-br,w:br*2,h:br*2},pbox())){bh=true;hurtP();}});if(bh){ebullets.splice(i,1);}
@@ -4175,6 +4175,7 @@ function drawShots(){
   ctx.fillStyle='#d98c8c';
   for(i=0;i<ebullets.length;i++){var q=ebullets[i];
     if(q.kd){drawEB(q);continue;}
+    if(q.f==='dung'){var dx0=q.x-camX,dy0=q.y;ctx.save();ctx.translate(dx0,dy0);ctx.rotate(frame/5+i);ctx.fillStyle='#5a3a1c';ctx.strokeStyle=INK;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(0,1.5,6.2,4.2,0,0,6.3);ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(-0.5,-2,4.4,3,0,0,6.3);ctx.fillStyle='#6d4a26';ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(0.5,-4.6,2.6,1.8,0,0,6.3);ctx.fillStyle='#7d5730';ctx.fill();ctx.stroke();ctx.fillStyle='#3b2511';ctx.fillRect(-3,0,1.6,1.4);ctx.fillRect(2,-1.5,1.4,1.4);ctx.restore();ctx.fillStyle='#d98c8c';continue;}
     if(q.f==='gr'){var gx=q.x-camX;ctx.fillStyle='#5b6b2e';ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(gx,q.y,4.2,5,Math.sin(frame/3)*0.5,0,6.3);ctx.fill();ctx.stroke();ctx.fillStyle='#3d4a1e';ctx.fillRect(gx-1.5,q.y-7,3,2.5);ctx.fillStyle='#d9d36a';ctx.fillRect(gx-2,q.y-1,1.4,1.4);ctx.fillStyle='#d98c8c';continue;}
     if(q.f){var fx=q.x-camX,fy=q.y;ctx.save();ctx.translate(fx,fy);ctx.rotate(Math.sin(frame/4+i)*0.15);
       ctx.fillStyle=INK;ctx.fillRect(-9,-8,1.6,17);
