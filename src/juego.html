@@ -56,6 +56,7 @@ body.ctl-hide #ctl{display:none}
 .btn.mode{--bg:var(--lav);width:54px;height:54px;font-size:calc(11px*var(--ctl-sc,1))}
 .btn.pope{--bg:#fff3c4;width:54px;height:54px;font-size:calc(9px*var(--ctl-sc,1))}
 .btn.pope.off{opacity:.35}
+.btn.pope.hid{display:none}
 .btn.aim{--bg:var(--lav)}
 .btn.duck{--bg:var(--sky)}
 @media (orientation:landscape) and (max-height:520px){
@@ -98,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 107 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 108 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -111,7 +112,7 @@ noscript{display:block;padding:20px;text-align:center}
       <div class="stick" id="stick"><span class="ar u">&#9650;</span><span class="ar d">&#9660;</span><span class="ar l">&#9664;</span><span class="ar r">&#9654;</span><div class="knob" id="knob"></div></div>
     </div>
     <div class="grp">
-      <button class="btn pope" id="bP" type="button">ANCIANO</button>
+      <button class="btn pope hid" id="bP" type="button">ANCIANO</button>
       <button class="btn mode" id="bM" type="button">ARMA</button>
       <button class="btn jump" id="bJ" type="button">SALTAR</button>
       <button class="btn fire" id="bF" type="button">FUEGO</button>
@@ -795,7 +796,7 @@ function inp(k){
 
 /* ---------- etapas 1 a 5 ---------- */
 function startStage(i){
-  beams=[];POPE=null;popeUsed=false;carrierT=300;announce=null;
+  beams=[];POPE=null;popeUsed=false;popeAnn=false;carrierT=300;announce=null;
   hideOv();ensureAudio();stopMarcha();if(!(opt.mm==='mar'&&songSrc&&mus.on))musicStop();
   stageIdx=i;st=STAGES[i];musicStart();state='play';phase2=(i!==0);phaseT=0;phaseX=0;zoomZ=1;
   miniOn=false;doorDone=false;miniSave=null;doorDownPrev=false;
@@ -1124,9 +1125,11 @@ var FQ={
 };
 function ghostReset(){GH={k:0,o:null,used:[],qz:null,t:0,fail:0,dn:0,ready:false};ghostMsg='';}
 var POPE=null,popeUsed=false,popeH=[false,false];
+function popeReady(){return !!(st&&L1S[stageIdx]&&L1&&L1.n>=5);}
+var popeAnn=false;
 function callPope(){
   if(NET.role==='guest'&&NET.open){netSendR({t:'pope'});return;}
-  if(state!=='play'||popeUsed||POPE||miniOn||stageIdx===9||!st)return;
+  if(state!=='play'||popeUsed||POPE||miniOn||stageIdx===9||!st||!popeReady())return;
   popeUsed=true;POPE={x:camX+W/2,t:0,d:1,px:camX+W/2};sfx('bomb');
   toastTx='¡El anciano de sotana blanca entra a girar!';toastT=120;
   for(var q=0;q<10;q++)expl.push({x:camX+W/2+rnd(-30,30),y:GY-rnd(4,60),r:1,mr:12,c:'#fffbe0'});
@@ -1155,10 +1158,9 @@ function drawPope(){
   else{ctx.fillStyle='#f6f1e3';ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.arc(sx,GY-70,10,0,6.3);ctx.fill();ctx.stroke();ctx.fillRect(sx-18,GY-60,36,58);ctx.strokeRect(sx-18,GY-60,36,58);}
 }
 function drawPopeHud(){
-  var b=document.getElementById('bP');if(b){var off=popeUsed||!!POPE;if(b._o!==off){b._o=off;b.classList.toggle('off',off);}}
-  if(popeUsed||POPE||state!=='play'||miniOn||stageIdx===9)return;
-  if(foeOn('papa'))drawFoeFrame('papa',7,22-(W-640)/2,220,1,false,0.95,0.42);
-  ctx.fillStyle=INK;ctx.font='bold 9px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('B',22-(W-640)/2,232);ctx.textAlign='left';
+  var b=document.getElementById('bP'),rd=popeReady()&&stageIdx!==9;
+  if(b){var off=popeUsed||!!POPE,hid=!rd;if(b._o!==off){b._o=off;b.classList.toggle('off',off);}if(b._h!==hid){b._h=hid;b.classList.toggle('hid',hid);}}
+  if(rd&&!popeAnn&&!popeUsed&&state==='play'&&!miniOn){popeAnn=true;toastTx='¡5 documentos! Ya podés llamar al anciano: botón ANCIANO (tecla B). Una vez por etapa.';toastT=260;sfx('alert');}
 }
 function ghostSpawn(){GH.o={x:camX+W+50,y:90,t:0,a:0};GH.k++;sfx('alert');toastTx='¡Viene el fantasma del futuro!';toastT=160;}
 function ghostTick(){
