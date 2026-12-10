@@ -106,7 +106,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 151 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 152 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -504,8 +504,8 @@ var beams=[],carrierT=300,announce=null;
 var DIFF={easy:{sp:0.8,hp:0.7,bsp:0.8,bomb:58,name:'Fácil'},normal:{sp:1,hp:1,bsp:1,bomb:44,name:'Normal'},hard:{sp:1.2,hp:1.5,bsp:1.2,bomb:34,name:'Difícil'}};
 var touchCap=false;try{touchCap=window.matchMedia('(hover:none),(pointer:coarse)').matches;}catch(e){}
 var NET={role:null,pc:null,dc:null,dr:null,open:false,gIn:{},sx:[],curOv:null,snap:null,saved:null,wait:false,gkey:'',gcl:false,fmsg:false,es:null,room:''};
-var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,mm:'niv',pl:1,gm:'kill',mv:2};
-try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}if(sv0.mv!==2){opt.mm='niv';opt.mv=2;}}}catch(e){}
+var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,mm:'niv',pl:1,gm:'kill',mv:3};
+try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}if(sv0.mv!==3){opt.mm='niv';opt.mv=3;}}}catch(e){}
 if(!(opt.ch>=0&&opt.ch<4))opt.ch=0;if(opt.mm!=='mar'&&opt.mm!=='niv'&&opt.mm!=='tem')opt.mm='mar';if(opt.pl!==2)opt.pl=1;if(opt.gm!=='soft')opt.gm='kill';
 var CORRIDO=/[?&]corrido/.test(location.search);if(CORRIDO)opt.sg=false;/* ?corrido=1: sin carteles ni preguntas, para probar el juego de corrido */
 function saveOpt(){var a0=opt.sg,b0=opt.pl;if(NET.saved){opt.sg=NET.saved.sg;opt.pl=NET.saved.pl;}try{localStorage.setItem('dpap_opts',JSON.stringify(opt));}catch(e){}opt.sg=a0;opt.pl=b0;}
@@ -617,7 +617,7 @@ function stopSong(){if(songSrc){try{songSrc.onended=null;songSrc.stop();}catch(e
 /* versiones de la Marcha Peronista (audio/marchas/m01..m16.mp3): de corrido por todo el juego o una por nivel */
 var MARN={1:'Hugo del Carril',2:'Francisco Canaro',3:'Carnavalito',4:'Cumbia villera (Nicolás Daniel Báez)',5:'Heavy metal (Fatigados)',6:'Milonga',7:'Piano',8:'Bossa nova',9:'Guitarra',10:'Jazz',11:'Tango',12:'Oriental (Néstor Suleiman)',13:'Héctor Maure',15:'Rock',16:'Orquesta y Coro del Teatro Colón',17:'Murga'};
 var MIDS=[1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17];
-var LVM=[1,2,6,11,16,13,17],mP={},mIdx=1;
+var LVM=[1,2,6,11,16,13,17,3,7,8,9,10,12,15,5],mP={},mIdx=1;
 function loadMar(i){
   if(mP[i])return mP[i];
   mP[i]=new Promise(function(ok,no){
@@ -816,7 +816,7 @@ function startStage(i){
   camX=0;bossOn=false;clearT=0;bannerT=170;fadeA=1;fadeD=-1;fadeCb=null;zoneReset();locT=(i===0||ZBG[i])?260:0;locTx=zname(0,i);
   if(false){for(var x=420;x<st.len-520;x+=rint(380,560)){plats.push({x:x,y:GY-rint(58,80),w:rint(90,130)});}}
   for(var sx=520;sx<st.len-330;sx+=rint(105,170)){spawns.push({x:sx,t:pick(st.mix),done:false});if(Math.random()<0.28)spawns.push({x:sx+rint(40,70),t:pick(st.mix),done:false});}
-  initL1();ghostReset();
+  initL1();L1.fen=[];ghostReset();
   signSeen=[];gates=[{x:Math.round(st.len*0.33),done:false,cur:false},{x:Math.round(st.len*0.66),done:false,cur:false}];gateOn=false;gateX=0;waveN=0;
   allies=[];
   var fx=[0.2,0.42,0.68];
@@ -1455,7 +1455,7 @@ function sprKind(t){
   if(stageIdx===1){if(t==='walker')return 'pol';if(t==='shooter')return (foeOn('ctr')&&Math.random()<0.55)?'ctr':'oli';}
   if(stageIdx===3){if(t==='walker')return 'rat';if(t==='shooter')return 'cur';}
   if(stageIdx===4){if(t==='walker')return 'ins';if(t==='shooter')return (foeOn('gpr')&&Math.random()<0.55)?'gpr':'pro';}
-  if(stageIdx===5&&(t==='walker'||t==='shooter')){if(t==='shooter'&&foeOn('fan')&&Math.random()<0.45)return 'fan';return 'dam';}
+  if(stageIdx===5&&(t==='walker'||t==='shooter')){return 'dam';}
   if(stageIdx===6){if(t==='walker')return 'lib';if(t==='shooter')return (foeOn('gpa')&&Math.random()<0.55)?'gpa':'oli';}
   if(stageIdx===3&&t==='flyer')return 'bmo';
   if(stageIdx===4&&t==='flyer')return 'moth';
@@ -3913,7 +3913,7 @@ BDIM.b8={w:50,h:98,mx:36,my:60};BDIM.b9={w:54,h:98,mx:36,my:60};BDIM.b10={w:50,h
 
 var ZBG={1:1,2:1,3:1,4:1,5:1,6:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1};
 (function(){for(var s0 in ZBG){for(var z0=0;z0<2;z0++){BGIMG[1000+s0*2+z0]={full:true,f:1,dy:0,dw:4000,dh:360,nm:true,strip:true,seg:true,src:IMGS2['zs'+s0+(z0?'b':'a')]};}}})();
-BGIMG[1000+2*2+0].sh=14;BGIMG[1000+3*2+0].sh=26;BGIMG[1000+3*2+1].sh=46;
+BGIMG[1000+2*2+0].sh=14;BGIMG[1000+3*2+0].sh=26;BGIMG[1000+3*2+1].sh=46;BGIMG[1000+5*2+0].sh=34;BGIMG[1000+5*2+1].sh=34;
 (function(){for(var k in BGIMG){(function(B){B.im=new Image();B.im.onload=function(){if(B.strip)B.dw=Math.round(B.im.width*B.dh/B.im.height);
   var c=document.createElement('canvas');c.width=c.height=1;var g=c.getContext('2d');g.drawImage(B.im,0,0,B.im.width,6,0,0,1,1);var d=g.getImageData(0,0,1,1).data;B.fill='rgb('+d[0]+','+d[1]+','+d[2]+')';B.ok=true;};B.im.src=B.src;})(BGIMG[k]);}})();
 function drawImgBG(B){
