@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 174 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 175 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -3457,7 +3457,7 @@ function drawLive(i){
     ctx.globalAlpha=1;
   }
   /* banderines que aparecen cuando el escenario se recupera */
-  if(rec>0.15&&(stageIdx===0||stageIdx===2||stageIdx===5)){
+  if(false&&rec>0.15&&(stageIdx===0||stageIdx===2||stageIdx===5)){
     var bo=-((camX*0.45)%120);ctx.globalAlpha=Math.min(1,(rec-0.15)*1.6);
     ctx.strokeStyle='#8a7a68';ctx.lineWidth=1;ctx.beginPath();
     for(x=bo-120;x<W+120;x+=120){ctx.moveTo(x,GY-118);ctx.quadraticCurveTo(x+60,GY-100,x+120,GY-118);}
