@@ -106,7 +106,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 159 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 160 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2102,7 +2102,7 @@ function startFinal(){
   civs=[];
   var ai=0,mkAd=function(x0,dr,sp0){var o={x:x0,ty:'ad',s:ai%7,k:Math.floor(ai/7)%3,c:pick(AC),dead:false,ph:Math.random()*6.28,dir:dr,sp:sp0};ai++;return o;};
   /* 8 chicos de guardapolvo adentro del trolebus */
-  for(i=0;i<8;i++)civs.push({x:trolley.x+20+i*10,ty:'kid',inTr:true,dead:false,ph:0,dir:1,sp:0,hc:pick(KC),girl:i%2===1});
+  for(i=0;i<0;i++)civs.push({x:trolley.x+20+i*10,ty:'kid',inTr:true,dead:false,ph:0,dir:1,sp:0,hc:pick(KC),girl:i%2===1});
   /* maestra y fila escolar cruzando la plaza */
   var gx=360;
   civs.push(mkAd(gx,1,rnd(0.7,1.0)));
@@ -2143,7 +2143,7 @@ function updateFinal(){
   if(!P.dead)moveP(14,W-14);
   else{deathT++;}
   /* primera bomba sobre el trolebús */
-  if(finalT===45){bombs.push({x:trolley.x+trolley.w/2,y:30,vy:1,vx:0});}
+  
   /* aviones: cada vez más */
   if(finalT<CARPET-100){
     if(finalT%260===20){planes.push({x:-40,y:rnd(38,92),vx:2.2,hp:3,fl:0,ty:(Math.random()<.5?'jet':'tex'),sl:pick(SLOG),mg:finalT>1800});}
@@ -2242,11 +2242,6 @@ function endFinal(mode){
   '<p>Quienes organizaron el ataque formaban un frente antiperonista heterogéneo: sectores de la Armada y de la Aeronáutica, civiles opositores de distintos partidos, nacionalistas católicos y liberales. El intento fracasó ese día. Esa noche se incendiaron varias iglesias del centro porteño, hecho por el que se acusó a grupos peronistas. Tres meses después, el 16 de septiembre de 1955, un nuevo golpe, la autodenominada Revolución Libertadora, derrocó a Perón con participación del Ejército. El peronismo fue proscripto durante muchos años.</p>'+
   '<div style="background:#fbe3e1;border:3px solid #b3262f;border-radius:10px;padding:10px 14px;color:#5d0f15;margin:10px 0"><b>Hubo cientos de muertos y nadie pagó.</b> Ninguno de los que bombardearon la Plaza de Mayo rindió cuentas ante la Justicia: no se armó ninguna causa en su momento. Varios de los pilotos y tripulantes que huyeron del país serían acusados, décadas después, por delitos de lesa humanidad cometidos durante la última dictadura.</div>'+
   '<p>Durante mucho tiempo el bombardeo se recordó poco. En 2008 se inauguró el primer monumento oficial a las víctimas y, en 2023, el Estado pidió que el hecho se investigue como delito de lesa humanidad y que se realice un juicio por la verdad.</p>'+
-  '<div class="note"><b>Lo que este juego no muestra.</b> Se centró en las conquistas sociales del primer peronismo, pero el período también tuvo aspectos muy discutidos que hay que investigar: restricciones a la prensa y a la oposición (por ejemplo la expropiación del diario <i>La Prensa</i> en 1951), presos y perseguidos políticos, la propaganda y el culto a la figura de Perón y Evita, la crisis económica de 1952 y el conflicto con la Iglesia en 1954-1955. Esa misma noche del 16 de junio, grupos peronistas quemaron iglesias en el centro de Buenos Aires. Y del lado opositor hubo quienes denunciaban falta de libertades y quienes recurrieron a la violencia para derrocar a un gobierno elegido en las urnas.</div>'+
-  '<h2 style="font-size:20px">Para pensar (en tu carpeta, individual)</h2>'+
-  '<ol><li>¿Qué conquistas de las que viste siguen vigentes hoy en tu vida?</li>'+
-  '<li>¿Por qué creés que el juego no te dejó ganar este último nivel?</li>'+
-  '<li>¿Qué otras fuentes necesitarías para entender mejor este período?</li></ol>'+
   '<button class="go" data-act="again">Jugar de nuevo</button>';
   showOv(h);
 }
@@ -3914,7 +3909,7 @@ BDIM.b8={w:68,h:132,mx:48,my:80};BDIM.b9={w:54,h:98,mx:36,my:60};BDIM.b10={w:50,
 
 var ZBG={1:1,2:1,3:1,4:1,5:1,6:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1};
 (function(){for(var s0 in ZBG){for(var z0=0;z0<2;z0++){BGIMG[1000+s0*2+z0]={full:true,f:1,dy:0,dw:4000,dh:360,nm:true,strip:true,seg:true,src:IMGS2['zs'+s0+(z0?'b':'a')]};}}})();
-BGIMG[1000+2*2+0].sh=14;BGIMG[1000+3*2+0].sh=26;BGIMG[1000+3*2+1].sh=46;BGIMG[1000+5*2+0].sh=34;BGIMG[1000+5*2+1].sh=34;BGIMG[1000+4*2+0].sh=18;BGIMG[1000+4*2+1].sh=15;BGIMG[1000+6*2+0].sh=21;BGIMG[1000+6*2+1].sh=21;BGIMG[1000+10*2+0].sh=6;BGIMG[1000+10*2+1].sh=6;BGIMG[1000+11*2+0].sh=27;BGIMG[1000+11*2+1].sh=27;BGIMG[1000+12*2+0].sh=28;BGIMG[1000+12*2+1].sh=25;BGIMG[1000+13*2+0].sh=0;BGIMG[1000+13*2+1].sh=50;BGIMG[1000+14*2+0].sh=41;BGIMG[1000+14*2+1].sh=41;BGIMG[1000+15*2+0].sh=37;BGIMG[1000+15*2+1].sh=37;
+BGIMG[1000+2*2+0].sh=14;BGIMG[1000+3*2+0].sh=26;BGIMG[1000+3*2+1].sh=46;BGIMG[1000+5*2+0].sh=34;BGIMG[1000+5*2+1].sh=34;BGIMG[1000+4*2+0].sh=18;BGIMG[1000+4*2+1].sh=15;BGIMG[1000+6*2+0].sh=21;BGIMG[1000+6*2+1].sh=21;BGIMG[1000+10*2+0].sh=6;BGIMG[1000+10*2+1].sh=6;BGIMG[1000+11*2+0].sh=27;BGIMG[1000+11*2+1].sh=27;BGIMG[1000+12*2+0].sh=28;BGIMG[1000+12*2+1].sh=25;BGIMG[1000+13*2+0].sh=0;BGIMG[1000+13*2+1].sh=50;BGIMG[1000+14*2+0].sh=41;BGIMG[1000+14*2+1].sh=41;BGIMG[1000+15*2+0].sh=37;BGIMG[1000+15*2+1].sh=37;BGIMG[1000+16*2+0].sh=31;BGIMG[1000+16*2+1].sh=31;BGIMG[1000+17*2+0].sh=38;BGIMG[1000+17*2+1].sh=38;
 (function(){for(var k in BGIMG){(function(B){B.im=new Image();B.im.onload=function(){if(B.strip)B.dw=Math.round(B.im.width*B.dh/B.im.height);
   var c=document.createElement('canvas');c.width=c.height=1;var g=c.getContext('2d');g.drawImage(B.im,0,0,B.im.width,6,0,0,1,1);var d=g.getImageData(0,0,1,1).data;B.fill='rgb('+d[0]+','+d[1]+','+d[2]+')';B.ok=true;};B.im.src=B.src;})(BGIMG[k]);}})();
 function drawImgBG(B){
@@ -4646,6 +4641,7 @@ function drawFinalScene(){
   drawTrolley();
 }
 function drawTrolley(){
+  return;
   var tx=trolley.x,w=trolley.w,hit=trolley.hit,i,fl;
   ctx.fillStyle='rgba(10,12,28,.3)';ctx.beginPath();ctx.ellipse(tx+w/2,GY-1,w/2+4,3.2,0,0,6.3);ctx.fill();
   ctx.strokeStyle=INK;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(tx+w*0.34,GY-48);ctx.lineTo(tx+w*0.22,GY-95);ctx.moveTo(tx+w*0.42,GY-48);ctx.lineTo(tx+w*0.3,GY-93);ctx.stroke();
