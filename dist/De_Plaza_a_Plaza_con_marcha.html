@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 178 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 179 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -643,7 +643,7 @@ function startMar(i,loop){
     src.buffer=ab;src.loop=!!loop;g.gain.setValueAtTime(0.0001,AC.currentTime);g.gain.linearRampToValueAtTime(gv,AC.currentTime+1.5);
     src.connect(g);g.connect(musG);src.start();songSrc=src;mIdx=i;
     if(!loop)src.onended=function(){if(songSrc===src&&mus.on){songSrc=null;startMar(MIDS[(MIDS.indexOf(i)+1)%MIDS.length],false);}};
-  }).catch(function(){});
+  }).catch(function(){if(mus.on&&AC&&!songSrc&&!mus.timer){mus.step=0;mus.next=AC.currentTime+0.12;mus.timer=setInterval(musTick,30);}});
   if(!loop)loadMar(MIDS[(MIDS.indexOf(i)+1)%MIDS.length]);
 }
 function startSong(n,ab){
@@ -661,7 +661,6 @@ function musicStart(){
   mus.on=true;
   var n=curLevelN();
   if(opt.mm!=='tem'&&location.protocol!=='file:'){
-    mus.step=0;mus.next=AC.currentTime+0.12;mus.timer=setInterval(musTick,30);
     if(opt.mm==='niv')startMar(LVM[Math.max(0,Math.min(LVM.length-1,n-1))],true);else startMar(mIdx||1,false);
     return;
   }
