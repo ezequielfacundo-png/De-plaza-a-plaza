@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 167 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 168 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -3674,6 +3674,14 @@ function drawHero(x,y,face,moving,ax,ay,S,ch){
   if(S.duck)fi=c.duck[(S.shoot>0)?1:0];
   else if(aimUp)fi=(Math.abs(ax||0)<0.3)?c.sup:c.sdg;
   else if(S.air)fi=(S.vy<0)?c.up:c.down;
+  else if(moving&&S.shoot>0&&Math.abs(ay||0)<0.5){
+    var wm=mm[c.walk[Math.floor(frame/5)%c.walk.length]],sm=mm[c.shoot[Math.floor(frame/3)%c.shoot.length]],ci=cimg(c.k),cut=0.70;
+    ctx.fillStyle='rgba(10,12,28,.38)';ctx.beginPath();ctx.ellipse(x,y+1,13*mz(),3*mz(),0,0,6.3);ctx.fill();
+    ctx.save();ctx.imageSmoothingEnabled=true;ctx.translate(x,y);ctx.scale(face,1);
+    ctx.drawImage(ci,wm[0],wm[1]+wm[3]*cut,wm[2],wm[3]*(1-cut),-wm[4]*k,-wm[3]*(1-cut)*k,wm[2]*k,wm[3]*(1-cut)*k);
+    ctx.drawImage(ci,sm[0],sm[1],sm[2],sm[3]*cut,-sm[4]*k,-wm[3]*(1-cut)*k-sm[3]*cut*k,sm[2]*k,sm[3]*cut*k);
+    ctx.restore();ctx.imageSmoothingEnabled=false;return;
+  }
   else if(moving)fi=c.walk[Math.floor(frame/5)%c.walk.length];
   else if(S.shoot>0&&Math.abs(ay||0)<0.5)fi=c.shoot[Math.floor(frame/3)%c.shoot.length];
   else if(moving)fi=c.walk[Math.floor(frame/5)%c.walk.length];
