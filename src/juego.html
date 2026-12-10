@@ -106,7 +106,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 145 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 146 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -814,7 +814,7 @@ function startStage(i){
   miniOn=false;doorDone=false;miniSave=null;doorDownPrev=false;
   initPlayers(60);enemies=[];bullets=[];ebullets=[];hz=[];pickups=[];expl=[];plats=[];spawns=[];
   camX=0;bossOn=false;clearT=0;bannerT=170;fadeA=1;fadeD=-1;fadeCb=null;zoneReset();locT=(i===0||ZBG[i])?260:0;locTx=zname(0,i);
-  for(var x=420;x<st.len-520;x+=rint(380,560)){plats.push({x:x,y:GY-rint(58,80),w:rint(90,130)});}
+  if(!(i===0||i>=10)){for(var x=420;x<st.len-520;x+=rint(380,560)){plats.push({x:x,y:GY-rint(58,80),w:rint(90,130)});}}
   for(var sx=520;sx<st.len-330;sx+=rint(105,170)){spawns.push({x:sx,t:pick(st.mix),done:false});if(Math.random()<0.28)spawns.push({x:sx+rint(40,70),t:pick(st.mix),done:false});}
   initL1();ghostReset();
   signSeen=[];gates=[{x:Math.round(st.len*0.33),done:false,cur:false},{x:Math.round(st.len*0.66),done:false,cur:false}];gateOn=false;gateX=0;waveN=0;
@@ -1526,7 +1526,7 @@ function mkEnemy(t,x){
     if(sk==='gpa'){e.ks=0.64;e.w=18;e.h=46;e.tag='Alambrador del latifundio';}
     if(t==='flyer'){if(sk==='moth'){e.w=26;e.h=22;}else{e.ks=0.42;e.w=28;e.h=26;}}
   }
-  if((stageIdx===0||stageIdx===1||stageIdx===6)&&t==='walker'&&foeOn('cap')&&Math.random()<(stageIdx===6?0.2:(stageIdx===0?0.14:0.3))){e.spr='cap';e.ks=1.3;e.big=true;e.hp=7;e.w=32;e.h=58;e.tag=(stageIdx===6)?'Capataz del latifundio':'Rompehuelgas';}
+  if((stageIdx===0||stageIdx===1||stageIdx===6)&&t==='walker'&&foeOn('cap')&&Math.random()<(stageIdx===6?0.2:(stageIdx===0?0.14:0.3))){e.spr='cap';e.ks=0.85;e.big=true;e.hp=7;e.w=22;e.h=46;e.tag=(stageIdx===6)?'Capataz del latifundio':'Rompehuelgas';}
   if(e.spr&&NEWK[e.spr]){e.ks=0.8;e.w=16;e.h=(t==='shooter')?40:38;}
   if(e.spr&&NEWK[e.spr]&&t==='flyer'){var pl=(e.spr==='e15a');e.w=pl?36:26;e.h=pl?20:22;e.vx=-(pl?2.1:1.5)*dif().sp;e.y0=pl?rnd(70,125):rnd(95,160);e.y=e.y0;e.hp=2;}
   if(e.spr){e.ks=(e.ks||1)*1.22;e.w=Math.round(e.w*1.22);e.h=Math.round(e.h*1.22);}
@@ -2976,7 +2976,7 @@ var FIGK=['fdes','ftac','fcan'];
 var P1TG=[70, 84, 34, 135, 44, 46, 36, 100];
 function drawN1(){
   var NK=stageIdx===0?'n1':(stageIdx===1?'n2':(stageIdx===2?'n3':(stageIdx===5?'n5':(stageIdx===4?'n6':(stageIdx===6?'n7':(stageIdx===10?'n8':(stageIdx===11?'n9':(stageIdx===12?'n10':(stageIdx===13?'n11':(stageIdx===14?'n12':(stageIdx===15?'n13':(stageIdx===16?'n14':(stageIdx===17?'n15':'')))))))))))));
-  if(!NK||!st||miniOn||!foeOn(NK)||stageIdx>=6)return;
+  return;
   var n=Math.floor((st.len-1400)/330),i,x,ch,sx,fi,u,face,wx,md,rg,sp;
   for(i=0;i<=n;i++){
     x=760+i*330+((i*71)%90);ch=(i*5+(i>>1))%6;md=(i+(i>>2))%4;face=(i%2)?1:-1;wx=x;fi=4*ch;
@@ -2989,7 +2989,7 @@ function drawN1(){
 var P2TG=[62,34,84,78,62,36,30,56],P3TG=[40,100,46,44,90,70,46,60],P4TG=[40,90,62,78,42,76,52,64],P5TG=[58,40,56,60,42,70,44,38],P6TG=[36,70,70,52,46,50,44,32],P7TG=[46,92,40,36,30,60,44,52],P8TG=[40,40,34,42,90,32,28,64],P9TG=[30,52,72,28,18,40,56,46],P10TG=[56,34,56,16,52,24,56,36],P11TG=[56,36,110,100,30,44,52,46],P12TG=[44,38,44,34,26,28,28,52],P13TG=[40,26,56,40,28,34,52,36],P14TG=[14,14,48,90,30,28,34,44],P15TG=[40,24,70,100,30,52,22,40];
 function drawProps1(){
   var PK=stageIdx===0?'p1':(stageIdx===1?'p2':(stageIdx===2?'p3':(stageIdx===3?'p4':(stageIdx===5?'p5':(stageIdx===4?'p6':(stageIdx===6?'p7':(stageIdx===10?'p8':(stageIdx===11?'p9':(stageIdx===12?'p10':(stageIdx===13?'p11':(stageIdx===14?'p12':(stageIdx===15?'p13':(stageIdx===16?'p14':(stageIdx===17?'p15':''))))))))))))));
-  if(!PK||!st||miniOn||!foeOn(PK)||stageIdx>0)return;
+  return;
   var TGA=(PK==='p1')?P1TG:(PK==='p2'?P2TG:(PK==='p3'?P3TG:(PK==='p4'?P4TG:(PK==='p5'?P5TG:(PK==='p6'?P6TG:(PK==='p7'?P7TG:(PK==='p8'?P8TG:(PK==='p9'?P9TG:(PK==='p10'?P10TG:(PK==='p11'?P11TG:(PK==='p12'?P12TG:(PK==='p13'?P13TG:(PK==='p14'?P14TG:P15TG)))))))))))));
   var n=Math.floor((st.len-1400)/250),i,x,j,sx,m;
   for(i=0;i<=n;i++){
