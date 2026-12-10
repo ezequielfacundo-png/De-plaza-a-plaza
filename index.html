@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 164 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 165 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -3674,6 +3674,7 @@ function drawHero(x,y,face,moving,ax,ay,S,ch){
   if(S.duck)fi=c.duck[(S.shoot>0)?1:0];
   else if(aimUp)fi=(Math.abs(ax||0)<0.3)?c.sup:c.sdg;
   else if(S.air)fi=(S.vy<0)?c.up:c.down;
+  else if(moving)fi=c.walk[Math.floor(frame/5)%c.walk.length];
   else if(S.shoot>0&&Math.abs(ay||0)<0.5)fi=c.shoot[Math.floor(frame/3)%c.shoot.length];
   else if(moving)fi=c.walk[Math.floor(frame/5)%c.walk.length];
   else fi=c.idle;
