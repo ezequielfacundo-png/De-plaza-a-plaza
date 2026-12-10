@@ -106,7 +106,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 154 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 155 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1684,7 +1684,7 @@ function hurtP(){
   expl.push({x:P.x,y:P.y-14,r:2,mr:16,c:'#f6c9c9'});
 }
 function killE(e){
-  if(e.t==='boss'&&stageIdx===4&&!e.ph2&&e.bk==='bcn'&&foeOn('bgs')&&foeOn('btr')){ /* segunda energia: el libro se rompe y sale el soldado */
+  if(e.t==='boss'&&stageIdx===4&&!e.ph2&&e.bk==='bcn'&&false){ /* segunda energia: el libro se rompe y sale el soldado */
     e.ph2=true;e.tr=100;e.hp=e.max;e.fl=0;ebullets=[];hz=[];sfx('bossdie');
     expl.push({x:e.x,y:e.y-e.h/2,r:3,mr:46,c:'#f6d49a'});return;
   }
@@ -1910,7 +1910,7 @@ function updatePlay(){
   var i,j,e,b;
   /* capsulas voladoras con potenciadores */
   carrierT--;
-  if(carrierT<=0&&!bossOn&&false){
+  if(carrierT<=0&&!bossOn){
     carrierT=rint(780,1100);
     var dk=Math.random()<0.55?pick(WTHEME[stageIdx]):pick(WKEYS);
     var ce={t:'carrier',x:camX+W+30,y:120,y0:rnd(80,150),w:32,h:38,hp:2,vx:-1.1,vy:0,cd:0,ph:Math.random()*6.28,fl:0,tag:'',drop:dk};
@@ -3908,12 +3908,12 @@ LVM=[1,2,6,11,16,13,17,3,8,9,10,15,4,12,5];
 for(var l=8;l<=15;l++){IMGS2['e'+l+'a']=IMGS2['e'+l];IMGS2['e'+l+'b']=IMGS2['e'+l];FOEM['e'+l+'a']=FOEM['e'+l].slice(0,4);FOEM['e'+l+'b']=FOEM['e'+l].slice(4,8);NEWK['e'+l+'a']=1;NEWK['e'+l+'b']=1;}
 for(var l2=8;l2<=15;l2++){fimg('e'+l2+'a');fimg('e'+l2+'b');}
 for(var s=0;s<STAGES.length;s++)if(STAGES[s]&&STAGES[s].card)STAGES[s].card.tag=STAGES[s].card.tag.replace(' de 7 ·',' de 15 ·');
-BDIM.b8={w:50,h:98,mx:36,my:60};BDIM.b9={w:54,h:98,mx:36,my:60};BDIM.b10={w:50,h:98,mx:36,my:60};BDIM.b11={w:56,h:98,mx:36,my:60};BDIM.b12={w:54,h:98,mx:36,my:60};BDIM.b13={w:70,h:90,mx:40,my:56};BDIM.b15={w:54,h:98,mx:36,my:60};BDIM.b14={w:52,h:98,mx:36,my:60};
+BDIM.b8={w:68,h:132,mx:48,my:80};BDIM.b9={w:54,h:98,mx:36,my:60};BDIM.b10={w:50,h:98,mx:36,my:60};BDIM.b11={w:56,h:98,mx:36,my:60};BDIM.b12={w:54,h:98,mx:36,my:60};BDIM.b13={w:70,h:90,mx:40,my:56};BDIM.b15={w:54,h:98,mx:36,my:60};BDIM.b14={w:52,h:98,mx:36,my:60};
 })();
 
 var ZBG={1:1,2:1,3:1,4:1,5:1,6:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1};
 (function(){for(var s0 in ZBG){for(var z0=0;z0<2;z0++){BGIMG[1000+s0*2+z0]={full:true,f:1,dy:0,dw:4000,dh:360,nm:true,strip:true,seg:true,src:IMGS2['zs'+s0+(z0?'b':'a')]};}}})();
-BGIMG[1000+2*2+0].sh=14;BGIMG[1000+3*2+0].sh=26;BGIMG[1000+3*2+1].sh=46;BGIMG[1000+5*2+0].sh=34;BGIMG[1000+5*2+1].sh=34;BGIMG[1000+4*2+0].sh=18;BGIMG[1000+4*2+1].sh=15;BGIMG[1000+6*2+0].sh=21;BGIMG[1000+6*2+1].sh=21;
+BGIMG[1000+2*2+0].sh=14;BGIMG[1000+3*2+0].sh=26;BGIMG[1000+3*2+1].sh=46;BGIMG[1000+5*2+0].sh=34;BGIMG[1000+5*2+1].sh=34;BGIMG[1000+4*2+0].sh=18;BGIMG[1000+4*2+1].sh=15;BGIMG[1000+6*2+0].sh=21;BGIMG[1000+6*2+1].sh=21;BGIMG[1000+10*2+0].sh=6;BGIMG[1000+10*2+1].sh=6;
 (function(){for(var k in BGIMG){(function(B){B.im=new Image();B.im.onload=function(){if(B.strip)B.dw=Math.round(B.im.width*B.dh/B.im.height);
   var c=document.createElement('canvas');c.width=c.height=1;var g=c.getContext('2d');g.drawImage(B.im,0,0,B.im.width,6,0,0,1,1);var d=g.getImageData(0,0,1,1).data;B.fill='rgb('+d[0]+','+d[1]+','+d[2]+')';B.ok=true;};B.im.src=B.src;})(BGIMG[k]);}})();
 function drawImgBG(B){
