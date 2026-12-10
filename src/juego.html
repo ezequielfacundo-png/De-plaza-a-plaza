@@ -99,7 +99,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 142 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 143 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2982,10 +2982,11 @@ function drawN1(){
 var P2TG=[62,34,84,78,62,36,30,56],P3TG=[40,100,46,44,90,70,46,60],P4TG=[40,90,62,78,42,76,52,64],P5TG=[58,40,56,60,42,70,44,38],P6TG=[36,70,70,52,46,50,44,32],P7TG=[46,92,40,36,30,60,44,52],P8TG=[40,40,34,42,90,32,28,64],P9TG=[30,52,72,28,18,40,56,46],P10TG=[56,34,56,16,52,24,56,36],P11TG=[56,36,110,100,30,44,52,46],P12TG=[44,38,44,34,26,28,28,52],P13TG=[40,26,56,40,28,34,52,36],P14TG=[14,14,48,90,30,28,34,44],P15TG=[40,24,70,100,30,52,22,40];
 function drawProps1(){
   var PK=stageIdx===0?'p1':(stageIdx===1?'p2':(stageIdx===2?'p3':(stageIdx===3?'p4':(stageIdx===5?'p5':(stageIdx===4?'p6':(stageIdx===6?'p7':(stageIdx===10?'p8':(stageIdx===11?'p9':(stageIdx===12?'p10':(stageIdx===13?'p11':(stageIdx===14?'p12':(stageIdx===15?'p13':(stageIdx===16?'p14':(stageIdx===17?'p15':''))))))))))))));
-  if(!PK||!st||miniOn||!foeOn(PK))return;
+  if(!PK||!st||miniOn||!foeOn(PK)||stageIdx>0)return;
   var TGA=(PK==='p1')?P1TG:(PK==='p2'?P2TG:(PK==='p3'?P3TG:(PK==='p4'?P4TG:(PK==='p5'?P5TG:(PK==='p6'?P6TG:(PK==='p7'?P7TG:(PK==='p8'?P8TG:(PK==='p9'?P9TG:(PK==='p10'?P10TG:(PK==='p11'?P11TG:(PK==='p12'?P12TG:(PK==='p13'?P13TG:(PK==='p14'?P14TG:P15TG)))))))))))));
   var n=Math.floor((st.len-1400)/250),i,x,j,sx,m;
   for(i=0;i<=n;i++){
+    if(i%4!==1)continue;
     j=(i*3+(i>>2))%8;x=470+i*250+((i*131)%100);sx=x-camX;if(sx<-220||sx>W+220)continue;
     if(stageIdx===0&&x<ZCITY+120&&(j===0||j===1))continue;
     m=FOEM[PK][j];
