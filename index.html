@@ -106,7 +106,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 144 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 145 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2976,7 +2976,7 @@ var FIGK=['fdes','ftac','fcan'];
 var P1TG=[70, 84, 34, 135, 44, 46, 36, 100];
 function drawN1(){
   var NK=stageIdx===0?'n1':(stageIdx===1?'n2':(stageIdx===2?'n3':(stageIdx===5?'n5':(stageIdx===4?'n6':(stageIdx===6?'n7':(stageIdx===10?'n8':(stageIdx===11?'n9':(stageIdx===12?'n10':(stageIdx===13?'n11':(stageIdx===14?'n12':(stageIdx===15?'n13':(stageIdx===16?'n14':(stageIdx===17?'n15':'')))))))))))));
-  if(!NK||!st||miniOn||!foeOn(NK))return;
+  if(!NK||!st||miniOn||!foeOn(NK)||stageIdx>=6)return;
   var n=Math.floor((st.len-1400)/330),i,x,ch,sx,fi,u,face,wx,md,rg,sp;
   for(i=0;i<=n;i++){
     x=760+i*330+((i*71)%90);ch=(i*5+(i>>1))%6;md=(i+(i>>2))%4;face=(i%2)?1:-1;wx=x;fi=4*ch;
