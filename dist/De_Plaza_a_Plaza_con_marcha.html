@@ -106,7 +106,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 148 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 149 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -820,7 +820,7 @@ function startStage(i){
   signSeen=[];gates=[{x:Math.round(st.len*0.33),done:false,cur:false},{x:Math.round(st.len*0.66),done:false,cur:false}];gateOn=false;gateX=0;waveN=0;
   allies=[];
   var fx=[0.2,0.42,0.68];
-  for(var nk=0;nk<3;nk++)allies.push({x:Math.round(st.len*fx[nk])+rint(-70,70),done:false,t:0,i:i,k:nk});
+  for(var nk=0;nk<0;nk++)allies.push({x:Math.round(st.len*fx[nk])+rint(-70,70),done:false,t:0,i:i,k:nk});
 }
 function signX(i){return 380+i*Math.floor((st.len-1150)/Math.max(1,st.info.length-1));}
 /* ===== autoevaluacion de los carteles y charlas (sin reloj: se avanza al contestar) ===== */
@@ -1526,7 +1526,7 @@ function mkEnemy(t,x){
     if(sk==='gpa'){e.ks=0.64;e.w=18;e.h=46;e.tag='Alambrador del latifundio';}
     if(t==='flyer'){if(sk==='moth'){e.w=26;e.h=22;}else{e.ks=0.42;e.w=28;e.h=26;}}
   }
-  if((stageIdx===0||stageIdx===1||stageIdx===6)&&t==='walker'&&foeOn('cap')&&Math.random()<(stageIdx===6?0.2:(stageIdx===0?0.14:0.3))){e.spr='cap';e.ks=0.85;e.big=true;e.hp=7;e.w=22;e.h=46;e.tag=(stageIdx===6)?'Capataz del latifundio':'Rompehuelgas';}
+  if((stageIdx===0||stageIdx===1||stageIdx===6)&&t==='walker'&&foeOn('cap')&&false&&Math.random()<(stageIdx===6?0.2:(stageIdx===0?0.14:0.3))){e.spr='cap';e.ks=0.85;e.big=true;e.hp=7;e.w=22;e.h=46;e.tag=(stageIdx===6)?'Capataz del latifundio':'Rompehuelgas';}
   if(e.spr&&NEWK[e.spr]){e.ks=0.8;e.w=16;e.h=(t==='shooter')?40:38;}
   if(e.spr&&NEWK[e.spr]&&t==='flyer'){var pl=(e.spr==='e15a');e.w=pl?36:26;e.h=pl?20:22;e.vx=-(pl?2.1:1.5)*dif().sp;e.y0=pl?rnd(70,125):rnd(95,160);e.y=e.y0;e.hp=2;}
   if(e.spr){e.ks=(e.ks||1)*1.22;e.w=Math.round(e.w*1.22);e.h=Math.round(e.h*1.22);}
@@ -4221,7 +4221,7 @@ function drawEnemy(e){
   if(e.conv>0){ctx.globalAlpha=1;ctx.strokeStyle='#6fb6e8';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx,e.y-e.h/2,e.w/2+6,e.h/2+6,0,0,6.3);ctx.stroke();ctx.fillStyle='#6fb6e8';ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('♥',sx,e.y-e.h-14);ctx.textAlign='left';}
   if(e.sp&&e.max){var by2=e.y-e.h*mz()-20;rr(sx-26,by2,52,7,3,'#fff',INK);ctx.fillStyle='#e07b7b';ctx.fillRect(sx-25,by2+1,50*(Math.max(0,e.hp)/e.max),5);ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText(e.tag,sx,by2-4);ctx.textAlign='left';}
   else{ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;
-  if(!e.notag)ctx.fillText(e.conv>0?'¡Superado!':e.tag,sx,e.y-e.h-(e.t==='flyer'?12:6));ctx.textAlign='left';}
+  if(false)ctx.fillText(e.conv>0?'¡Superado!':e.tag,sx,e.y-e.h-(e.t==='flyer'?12:6));ctx.textAlign='left';}
 }
 function drawCarrier(e,sx){
   if(foeOn('ang')){
