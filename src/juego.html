@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 179 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 180 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -559,8 +559,9 @@ function noise(dur,vol,ftype,freq,when,dest){
   src.connect(f);f.connect(g);g.connect(dest||sfxG);src.start(t,Math.random()*0.5);src.stop(t+dur+0.02);
 }
 function sfx(n){if(NET.role==='host'&&NET.open&&NET.sx.indexOf(n)<0&&NET.sx.length<24)NET.sx.push(n);sfx0(n);}
+var silUntil=0;
 function sfx0(n){
-  if(!AC||!opt.sfx)return;
+  if(!AC||!opt.sfx||silUntil>AC.currentTime)return;
   switch(n){
     case 'shoot':tone(980,0.07,'square',0.16,300);break;
     case 'shoot2':tone(660,0.09,'triangle',0.18,240);break;
@@ -641,9 +642,9 @@ function startMar(i,loop){
     var rms=Math.sqrt(sum/Math.max(1,c))||0.1,gv=Math.max(0.3,Math.min(2.2,0.075/rms))*0.8;
     var src=AC.createBufferSource(),g=AC.createGain();
     src.buffer=ab;src.loop=!!loop;g.gain.setValueAtTime(0.0001,AC.currentTime);g.gain.linearRampToValueAtTime(gv,AC.currentTime+1.5);
-    src.connect(g);g.connect(musG);src.start();songSrc=src;mIdx=i;
+    src.connect(g);g.connect(musG);src.start();songSrc=src;mIdx=i;if(i===20&&silUntil>1e8)silUntil=AC.currentTime+41.2;
     if(!loop)src.onended=function(){if(songSrc===src&&mus.on){songSrc=null;startMar(MIDS[(MIDS.indexOf(i)+1)%MIDS.length],false);}};
-  }).catch(function(){if(mus.on&&AC&&!songSrc&&!mus.timer){mus.step=0;mus.next=AC.currentTime+0.12;mus.timer=setInterval(musTick,30);}});
+  }).catch(function(){silUntil=0;if(mus.on&&AC&&!songSrc&&!mus.timer){mus.step=0;mus.next=AC.currentTime+0.12;mus.timer=setInterval(musTick,30);}});
   if(!loop)loadMar(MIDS[(MIDS.indexOf(i)+1)%MIDS.length]);
 }
 function startSong(n,ab){
@@ -661,16 +662,17 @@ function musicStart(){
   mus.on=true;
   var n=curLevelN();
   if(opt.mm!=='tem'&&location.protocol!=='file:'){
-    if(opt.mm==='niv')startMar(LVM[Math.max(0,Math.min(LVM.length-1,n-1))],true);else startMar(mIdx||1,false);
+    if(opt.mm==='niv'){var lv0=LVM[Math.max(0,Math.min(LVM.length-1,n-1))];silUntil=(lv0===20)?1e9:0;startMar(lv0,true);}else{silUntil=0;startMar(mIdx||1,false);}
     return;
   }
+  silUntil=0;
   if(n>=1&&songBuf[n]){startSong(n,songBuf[n]);return;}
   mus.step=0;mus.next=AC.currentTime+0.12;mus.timer=setInterval(musTick,30);
   if(n>=1&&songBuf[n]===undefined)loadSong(n,function(ab){
     if(ab&&mus.on&&curLevelN()===n&&!songSrc){if(mus.timer){clearInterval(mus.timer);mus.timer=null;}startSong(n,ab);}
   });
 }
-function musicStop(){mus.on=false;stopSong();if(mus.timer){clearInterval(mus.timer);mus.timer=null;}}
+function musicStop(){silUntil=0;mus.on=false;stopSong();if(mus.timer){clearInterval(mus.timer);mus.timer=null;}}
 function fanfare(){
   if(!AC)return;var t=AC.currentTime+0.05,seq=[[60,0],[64,.14],[67,.28],[72,.42],[67,.7],[72,.84],[76,.98],[79,1.12],[84,1.3]];
   for(var i=0;i<seq.length;i++){tone(mf(seq[i][0]+12),i===8?1.2:0.22,'square',0.14,0,t+seq[i][1],musG);tone(mf(seq[i][0]),i===8?1.2:0.22,'triangle',0.25,0,t+seq[i][1],musG);}
