@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 177 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 178 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -621,8 +621,8 @@ function loadSong(n,cb){
 }
 function stopSong(){if(songSrc){try{songSrc.onended=null;songSrc.stop();}catch(e){}songSrc=null;}}
 /* versiones de la Marcha Peronista (audio/marchas/m01..m16.mp3): de corrido por todo el juego o una por nivel */
-var MARN={1:'Hugo del Carril',2:'Francisco Canaro',3:'Carnavalito',4:'Cumbia villera (Nicolás Daniel Báez)',5:'Heavy metal (Fatigados)',6:'Milonga',7:'Piano',8:'Bossa nova',9:'Guitarra',10:'Jazz',11:'Tango',12:'Oriental (Néstor Suleiman)',13:'Héctor Maure',15:'Rock',16:'Orquesta y Coro del Teatro Colón',17:'Murga',18:'Oda a Perón (La Batalla de las Galias)',19:'La Descamisada (Eternal Dawn)'};
-var MIDS=[1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17,18,19];
+var MARN={1:'Hugo del Carril',2:'Francisco Canaro',3:'Carnavalito',4:'Cumbia villera (Nicolás Daniel Báez)',5:'Heavy metal (Fatigados)',6:'Milonga',7:'Piano',8:'Bossa nova',9:'Guitarra',10:'Jazz',11:'Tango',12:'Oriental (Néstor Suleiman)',13:'Héctor Maure',15:'Rock',16:'Orquesta y Coro del Teatro Colón',17:'Murga',18:'Oda a Perón (La Batalla de las Galias)',19:'La Descamisada (Eternal Dawn)',20:'Comunicado AU-308 y Adagio de Albinoni (Hauser)'};
+var MIDS=[1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17,18,19,20];
 var LVM=[1,2,6,11,16,13,17,3,7,8,9,10,12,15,5],mP={},mIdx=1;
 function loadMar(i){
   if(mP[i])return mP[i];
@@ -3937,7 +3937,7 @@ for(var q=0;q<8;q++){var si=NI[q],S=NS[q];
 for(var k=7;k<10;k++)if(!NPCS[k])NPCS[k]=NPCS[0];
 ALLIES=NPCS.map(function(c){return c[2];});
 ORDER=[0,1,2,3,5,4,6,10,11,12,13,14,15,16,17];
-LVM=[18,2,19,11,16,13,17,3,8,9,10,15,4,12,5];
+LVM=[18,2,19,11,16,13,17,3,8,9,10,15,4,20,5];
 ['b8','b9','b10','b11','b12','b13','b14','b15','e8','e9','e10','e11','e12','e13','e14','e15'].forEach(function(k){NEWK[k]=1;});
 for(var l=8;l<=15;l++){IMGS2['e'+l+'a']=IMGS2['e'+l];IMGS2['e'+l+'b']=IMGS2['e'+l];FOEM['e'+l+'a']=FOEM['e'+l].slice(0,4);FOEM['e'+l+'b']=FOEM['e'+l].slice(4,8);NEWK['e'+l+'a']=1;NEWK['e'+l+'b']=1;}
 for(var l2=8;l2<=15;l2++){fimg('e'+l2+'a');fimg('e'+l2+'b');}
