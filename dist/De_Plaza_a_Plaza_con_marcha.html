@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 180 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 181 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1111,7 +1111,7 @@ function drawTalkPanel0(){
 var signCur=null;
 
 /* ============ EL FANTASMA DEL FUTURO: falacias libertarias (2 por etapa) ============ */
-var GH={k:0,o:null,used:[],qz:null,t:0,fail:0,dn:0,ready:false},ghostMsg='',GHT=[0.25,0.55];
+var GH={k:0,o:null,used:[],qz:null,t:0,fail:0,dn:0,ready:false},ghostMsg='',GHT=[0.42];
 var FALL={0:[1,2,13,21],1:[8,9,11,22],2:[18,23,25,28],3:[10,12,26,27],5:[7,19,20,24],4:[3,14,15,16],6:[4,5,6,17]};
 var FQ={
 1:['El capitalismo y el liberalismo son inseparables.','Hubo capitalismo con mucho Estado (Japón, Corea, la Alemania de posguerra). Son cosas distintas.','Donde hay capitalismo hay liberalismo puro, sin ninguna excepción.','El capitalismo nunca existió con un Estado presente.'],
@@ -1251,7 +1251,7 @@ function drawPopeHud(){}
 function ghostSpawn(){GH.o={x:camX+W+50,y:90,t:0,a:0};GH.k++;sfx('alert');toastTx='¡Viene el fantasma del futuro!';toastT=160;}
 function ghostTick(){
   if(!GH.o){
-    if(GH.k<2&&!bossOn&&!miniOn&&!gateOn&&clearT===0&&state==='play'&&camX>=(st.len-W)*GHT[GH.k])ghostSpawn();
+    if(GH.k<1&&(FALL[stageIdx]||[]).length&&!bossOn&&!miniOn&&!gateOn&&clearT===0&&state==='play'&&camX>=(st.len-W)*GHT[GH.k])ghostSpawn();
     return;
   }
   var o=GH.o;o.t++;
@@ -2137,7 +2137,7 @@ function startFinal(){
     else civs.push(mkAd(cx,Math.random()<.5?-1:1,rnd(0.6,1.0)));
   }
 }
-var fires=[],craters=[],gibs=[],SLOG=['CRISTO VENCE','MUERTE A PERÓN','LIBERALISMO','CRISTO VENCE'];
+var fires=[],craters=[],gibs=[],SLOG=['CRISTO VENCE','MUERTE A PERÓN','LIBERALISMO','CRISTO VENCE','CONSTITUCIÓN DE 1853'];
 var bombCarpet=false;
 function bombExplode(bx,lock){
   sfx('bomb');shake=Math.max(shake,9);
@@ -2189,8 +2189,7 @@ function updateFinal(){
     if(b.life<=0||b.x<-10||b.x>W+10||b.y<-10||b.y>GY+5){bullets.splice(i,1);continue;}
     var bb={x:b.x-2,y:b.y-2,w:4,h:4},gone=false;
     for(j=0;j<planes.length;j++){p=planes[j];
-      if(p.hp>0&&hit(bb,{x:p.x-46,y:p.y-16,w:92,h:34})){p.hp--;p.fl=4;gone=true;
-        if(p.hp<=0){sfx('kill');expl.push({x:p.x,y:p.y,r:3,mr:26,c:'#f6d49a'});planes.splice(j,1);}else sfx('hit');
+      if(p.hp>0&&hit(bb,{x:p.x-46,y:p.y-16,w:92,h:34})){p.fl=4;gone=true;sfx('hit');
         break;}
     }
     if(gone)bullets.splice(i,1);
@@ -4817,7 +4816,7 @@ function drawPlanes(){
     for(j=1;j<=5;j++){ctx.fillStyle='rgba(236,236,236,'+(0.34-j*0.055)+')';ctx.beginPath();ctx.arc(p.x-d*(42+j*16),p.y+1,8-j*0.9,0,6.3);ctx.fill();}
     var bx0=p.x-d*(SP?58:52),bx1=p.x-d*(SP?154:148),by0=p.y+4+Math.sin(frame/7+i)*1.5,bl=Math.min(bx0,bx1),bwid=96;
     ctx.strokeStyle='rgba(30,30,34,.7)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x-d*(SP?54:42),p.y+1);ctx.lineTo(bx0,by0+5);ctx.stroke();
-    rr(bl,by0,bwid,12,2,'#f6f1e4',INK);ctx.fillStyle=(p.sl==='CRISTO VENCE')?'#1f4e8c':'#8f1d22';ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText(p.sl,bl+bwid/2,by0+9);ctx.textAlign='left';
+    rr(bl,by0,bwid,12,2,'#f6f1e4',INK);ctx.fillStyle=(p.sl==='CRISTO VENCE'||p.sl==='CONSTITUCIÓN DE 1853')?'#1f4e8c':'#8f1d22';ctx.font='bold 8px DM Sans, sans-serif';var slw=ctx.measureText(p.sl).width,slz=slw>bwid-8?Math.max(5,8*(bwid-8)/slw):8;ctx.font='bold '+slz.toFixed(1)+'px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText(p.sl,bl+bwid/2,by0+9);ctx.textAlign='left';
     if(SP){k=(p.ty==='tex')?'ptex':'pjet';
       fi=(p.dr>0)?1:((p.hp<p.hp0)?3:((Math.floor((frame+i*5)/5)%2)?2:0));
       drawCtr(k,fi,p.x,p.y,d,(p.ty==='tex')?112:118,p.fl>0);continue;}
