@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 187 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 188 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -484,7 +484,7 @@ function fadeThen(fn){if(fadeD!==0)return;fadeD=1;fadeCb=fn;}
 function fadeTick(){if(fadeD===1){fadeA+=1/14;if(fadeA>=1){fadeA=1;var f=fadeCb;fadeCb=null;fadeD=-1;if(f)f();}}else if(fadeD===-1){fadeA-=1/22;if(fadeA<=0){fadeA=0;fadeD=0;}}}
 function drawFade(){var a=fadeA;if(clearT>0&&clearT<45)a=Math.max(a,(45-clearT)/45*0.5);if(a>0.004){ctx.fillStyle='rgba(8,8,14,'+Math.min(1,a)+')';ctx.fillRect(0,0,W,H);}}
 var gates=[],gateOn=false,gateX=0,waveN=0,waveT=0,gateT=0;
-var signSeen=[],parts=[],splats=[],tracers=[],shake=0,deathT=0,CARPET=3300;
+var signSeen=[],parts=[],splats=[],tracers=[],shake=0,deathT=0,CARPET=3680;
 var state='title';
 var P,enemies,bullets,ebullets,pickups,expl,plats,spawns,civs,bombs,planes,trolley;
 var camX=0,frame=0,st=null,stageIdx=0,bannerT=0,clearT=0,finalT=0,bossOn=false,hitCivs=0;
@@ -622,7 +622,7 @@ function loadSong(n,cb){
 }
 function stopSong(){if(songSrc){try{songSrc.onended=null;songSrc.stop();}catch(e){}songSrc=null;}}
 /* versiones de la Marcha Peronista (audio/marchas/m01..m16.mp3): de corrido por todo el juego o una por nivel */
-var MARN={1:'Hugo del Carril',2:'Francisco Canaro',3:'Carnavalito',4:'Cumbia villera (Nicolás Daniel Báez)',5:'Heavy metal (Fatigados)',6:'Milonga',7:'Piano',8:'Bossa nova',9:'Guitarra',10:'Jazz',11:'Tango',12:'Oriental (Néstor Suleiman)',13:'Héctor Maure',15:'Rock',16:'Orquesta y Coro del Teatro Colón',17:'Murga',18:'Oda a Perón (La Batalla de las Galias)',19:'La Descamisada (Eternal Dawn)',20:'Comunicado AU-308 y Adagio de Albinoni (Hauser)',21:'El arado (Víctor Jara)'};
+var MARN={1:'Hugo del Carril',2:'Francisco Canaro',3:'Carnavalito',4:'Cumbia villera (Nicolás Daniel Báez)',5:'Heavy metal (Fatigados)',6:'Milonga',7:'Vals (anónimo)',8:'Bossa nova',9:'Guitarra',10:'Jazz',11:'Tango',12:'Oriental (Néstor Suleiman)',13:'Héctor Maure',15:'Rock',16:'Orquesta y Coro del Teatro Colón',17:'Murga',18:'Oda a Perón (La Batalla de las Galias)',19:'La Descamisada (Eternal Dawn)',20:'Comunicado AU-308 y Adagio de Albinoni (Hauser)',21:'El arado (Víctor Jara)'};
 var MIDS=[1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17,18,19,20,21];
 var LVM=[1,2,6,11,16,13,17,3,7,8,9,10,12,15,5],mP={},mIdx=1;
 function loadMar(i){
@@ -2111,8 +2111,22 @@ function killP(){
   sfx('bomb');sfx('hurt');shake=20;
   bullets=[];tracers=[];
 }
+var finalVoiceP=null;
+function finalVoice(){
+  if(!AC||!opt.mus||location.protocol==='file:')return;
+  if(!finalVoiceP){finalVoiceP=fetch('audio/final_mensaje.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return new Promise(function(ok,no){AC.decodeAudioData(b,ok,no);});});finalVoiceP.catch(function(){});}
+  finalVoiceP.then(function(ab){
+    if(state!=='final'||!AC)return;
+    stopSong();mus.on=true;
+    var d=ab.getChannelData(0),sum=0,c=0,k;for(k=0;k<d.length;k+=97){sum+=d[k]*d[k];c++;}
+    var rms=Math.sqrt(sum/Math.max(1,c))||0.1,gv=Math.max(0.3,Math.min(2.2,0.075/rms))*1.0;
+    var src=AC.createBufferSource(),g=AC.createGain();
+    src.buffer=ab;g.gain.setValueAtTime(0.0001,AC.currentTime);g.gain.linearRampToValueAtTime(gv,AC.currentTime+1);
+    src.connect(g);g.connect(musG);src.start();songSrc=src;
+  }).catch(function(){});
+}
 function startFinal(){
-  hideOv();ensureAudio();stopMarcha();musicStop();
+  hideOv();ensureAudio();stopMarcha();musicStop();finalVoice();
   state='final';st={n:7,sky:'#cfd6dc',far:'#d9dde0',bld:'#c6ccd0',gnd:'#dcd6c4',info:[]};stageIdx=9;
   initPlayers(W/2);P.dead=false;plats=[];
   enemies=[];bullets=[];ebullets=[];hz=[];pickups=[];expl=[];planes=[];bombs=[];civs=[];
@@ -2223,7 +2237,7 @@ function updateFinal(){
   if(parts.length>520)parts.splice(0,parts.length-520);
 }
 function clockStr(){
-  var m=12*60+40+Math.floor(Math.min(1,finalT/3100)*35);
+  var m=12*60+40+Math.floor(Math.min(1,finalT/(CARPET-200))*35);
   var h=Math.floor(m/60),mm=m%60;return h+':'+(mm<10?'0':'')+mm;
 }
 function drawSplats(){
@@ -2251,7 +2265,7 @@ function finalContinue(){if(state==='final'&&P&&P.dead&&deathT>120&&NET.role!=='
 window.addEventListener('pointerdown',function(){finalContinue();},true);
 window.addEventListener('keydown',function(e){if((e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')&&!e.repeat&&state==='final'&&P&&P.dead&&deathT>120){e.preventDefault();finalContinue();}},true);
 function endFinal(mode){
-  state='over';
+  state='over';if(mode==='skip'){stopSong();mus.on=false;}
   var ini=mode==='skip'?'Elegiste no jugar este nivel. Esto es lo que pasó.':'Tu personaje murió en el bombardeo, como murieron cientos de personas reales ese día. El nivel no se podía ganar.';
   var cnt=mode==='skip'?'':' En el juego, '+hitCivs+' de las 40 personas de la plaza fueron alcanzadas. Es apenas una representación: en la realidad fueron muchísimas más.';
   var h='<span class="tag">Etapa final · 16 de junio de 1955</span>'+
@@ -3937,7 +3951,7 @@ for(var q=0;q<8;q++){var si=NI[q],S=NS[q];
 for(var k=7;k<10;k++)if(!NPCS[k])NPCS[k]=NPCS[0];
 ALLIES=NPCS.map(function(c){return c[2];});
 ORDER=[0,1,2,3,5,4,6,10,11,12,13,14,15,16,17];
-LVM=[18,2,19,11,16,13,21,3,8,9,10,15,4,20,5];
+LVM=[18,6,19,7,12,13,3,8,9,17,10,11,4,20,5];
 function trimSigns(si,keep){var S=STAGES[si];S.info=keep.map(function(i){return S.info[i];});INFO[si]=S.info;QS[si]=keep.map(function(i){return QS[si][i];});}
 trimSigns(0,[0,3,5,6]);trimSigns(5,[0,2,4,7,9]);trimSigns(6,[0,1,5,8]);
 FALL={0:[2],1:[21],2:[1],3:[8],5:[22],4:[3],6:[24],10:[12],11:[9],12:[11],13:[16],14:[15],15:[19],16:[],17:[10]};
@@ -4743,7 +4757,7 @@ function drawFinalScene(){
   if(!PLAZAPX)PLAZAPX=buildPlazaPx();
   ctx.drawImage(PLAZAPX,0,0,640,360);}
   /* humo y resplandor que crecen con el bombardeo */
-  var hz=Math.min(1,finalT/3200),gh=ctx.createLinearGradient(0,0,0,GY);
+  var hz=Math.min(1,finalT/(CARPET-100)),gh=ctx.createLinearGradient(0,0,0,GY);
   gh.addColorStop(0,'rgba(58,52,54,'+(0.1+0.34*hz)+')');gh.addColorStop(1,'rgba(160,88,48,'+(0.03+0.2*hz)+')');
   ctx.fillStyle=gh;ctx.fillRect(0,0,640,GY);
   /* cable aereo del trolebus */
