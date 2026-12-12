@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 212 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 213 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1668,7 +1668,7 @@ function fireP(){
   if(inp('up')&&!P.duck){ if(inp('left')||inp('right')){dx=P.face*0.7;dy=-0.7;} else {dx=0;dy=-1;} }
   P.aimx=dx;P.aimy=dy;P.shootT=14;
   var ox=P.x+dx*10*mz(),oy=P.y-(P.duck?11:22)*mz()+dy*10,base=Math.atan2(dy,dx);
-  if(charOn(chOf())){var mzl=muzzle(chOf(),P.duck,dx,dy,gunOf(P));if(mzl){var kk=0.78*mz();ox=P.x+P.face*mzl.x*kk;oy=P.y+mzl.y*kk;if(dy===0&&!P.duck)ox=P.x+P.face*mzl.x*kk*0.8;}}
+  if(charOn(chOf())){var mzl=muzzle(chOf(),P.duck,dx,dy,gunOf(P));if(mzl){var kk=0.78*mz()*hsc();ox=P.x+P.face*mzl.x*kk;oy=P.y+mzl.y*kk;if(dy===0&&!P.duck)ox=P.x+P.face*mzl.x*kk*0.8;}}
   var angs=P.spread>0?[base-0.22,base,base+0.22]:[base],i,w=P.wp||'base',wl=P.wlv||1,nb0=bullets.length;
   if(w!=='base'&&w!=='rayo'&&P.spread<=0){if(wl===2)angs=[base-0.13,base+0.13];else if(wl>=3)angs=[base-0.2,base,base+0.2];}
   if(w==='rayo'){ox=P.x+P.face*11*mz();oy=P.y-(P.duck?36:63)*mz();}
@@ -1892,7 +1892,8 @@ function ebullet(x,y,tx,ty,sp,ang){
   var a=Math.atan2(ty-y,tx-x)+(ang||0);
   ebullets.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp});
 }
-function pbox(){var z=mz()*1.22,h=(P.duck?17:31)*z;return {x:P.x-8*z,y:P.y-h,w:16*z,h:h};}
+function hsc(){return opt.big?2:1;}
+function pbox(){var z=mz()*1.22*hsc(),h=(P.duck?17:31)*z;return {x:P.x-8*z,y:P.y-h,w:16*z,h:h};}
 function ebox(e){var z=((miniOn&&e.t!=='flag')?MZ:1)*((e.t==='boss'||e.t==='flag'||e.t==='carrier')?1:1.2);return {x:e.x-e.w/2*z,y:e.y-e.h*z,w:e.w*z,h:e.h*z};}
 
 function moveP(minX,maxX){
@@ -1917,7 +1918,7 @@ function moveP(minX,maxX){
     }
   }
   if(P.vy>=0&&L1S[stageIdx]&&!miniOn)for(var fi2=0;fi2<L1.fen.length;fi2++){var ff=L1.fen[fi2];if(ff.alive&&P.x>ff.x-ff.w/2-4&&P.x<ff.x+ff.w/2+4&&prev<=GY-ff.h&&P.y>=GY-ff.h){P.y=GY-ff.h;P.vy=0;P.onGround=true;}}
-  var gyP=GY-(P.veh?P.veh.lift:0);
+  var gyP=GY-(P.veh?P.veh.lift*hsc():0);
   if(P.y>=gyP){P.y=gyP;P.vy=0;P.onGround=true;}
   if(P.cd>0)P.cd--;
   if(P.shootT>0)P.shootT--;
@@ -2092,7 +2093,7 @@ function updatePlay(){
   /* vehiculo: subirse y embestir */
   if(vpick&&!vpick.done&&state==='play'){vpick.t++;
     var vw=whoHit({x:vpick.x-46,y:GY-60,w:92,h:60});
-    if(vw>=0){var svp=PI;setP(vw);if(!P.veh){var vkk=(ORDER.indexOf(stageIdx)<9?'r':'j');P.veh={hp:6,max:6,k:vkk,lift:(vkk==='r'?14:7),ox:(vkk==='r'?22:9),dy:14};P.y=GY-P.veh.lift;announce=(vkk==='r')?{w:{name:'¡RASTROERO!',txt:'Utilitario diésel de la IAME (Industrias Aeronáuticas y Mecánicas del Estado), lanzado en 1952 en Córdoba. Barato y resistente, trabajó en el campo y en las ciudades argentinas por décadas.',col:'#2e8b7a'},t:330}:{w:{name:'¡JUSTICIALISTA SPORT!',txt:'Deportivo de la IAME (Institec), de los años 50. Fue un símbolo de la industria nacional del peronismo: se hicieron muy pocas unidades y hoy es pieza de colección.',col:'#2d5fb0'},t:330};P.vy=0;P.onGround=true;P.face=1;vpick.done=true;sfx('pick');expl.push({x:P.x,y:GY-10,r:2,mr:22,c:'#f3d56b'});}setP(svp);}}
+    if(vw>=0){var svp=PI;setP(vw);if(!P.veh){var vkk=(ORDER.indexOf(stageIdx)<9?'r':'j');P.veh={hp:6,max:6,k:vkk,lift:(vkk==='r'?14:7),ox:(vkk==='r'?22:9),dy:14};P.y=GY-P.veh.lift*hsc();announce=(vkk==='r')?{w:{name:'¡RASTROERO!',txt:'Utilitario diésel de la IAME (Industrias Aeronáuticas y Mecánicas del Estado), lanzado en 1952 en Córdoba. Barato y resistente, trabajó en el campo y en las ciudades argentinas por décadas.',col:'#2e8b7a'},t:330}:{w:{name:'¡JUSTICIALISTA SPORT!',txt:'Deportivo de la IAME (Institec), de los años 50. Fue un símbolo de la industria nacional del peronismo: se hicieron muy pocas unidades y hoy es pieza de colección.',col:'#2d5fb0'},t:330};P.vy=0;P.onGround=true;P.face=1;vpick.done=true;sfx('pick');expl.push({x:P.x,y:GY-10,r:2,mr:22,c:'#f3d56b'});}setP(svp);}}
   if(state==='play')forP(function(){if(!P.veh||!P.moving||frame%6)return;
     for(var vi=0;vi<enemies.length;vi++){var ve=enemies[vi];if(ve.hp<=0||ve.conv||ve.t==='boss'||ve.t==='carrier'||ve.t==='flag')continue;
       var vdx=(ve.x-P.x)*P.face;if(vdx>-8&&vdx<46&&Math.abs((ve.y-ve.h/2)-(P.y+10))<44){ve.hp-=2;ve.fl=5;ve.x+=P.face*14;sfx('hit');expl.push({x:ve.x,y:ve.y-ve.h*0.5,r:2,mr:14,c:'#fff3c4'});if(ve.hp<=0)killE(ve);}}});
@@ -2605,6 +2606,7 @@ function optionsHtml(){
   h+='<div class="opt"><b>Personaje</b>'+charHtml()+'</div>';
   h+='<div class="opt"><label><input type="checkbox" id="oInf"'+(opt.inf?' checked':'')+'> Vida infinita</label><small>Podés recibir golpes sin perder. Ideal para recorrer las etapas y leer las fichas. Sacala para jugar en serio.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oSg"'+(opt.sg?' checked':'')+'> Carteles y diálogos</label><small>Al llegar a un cartel o a un personaje el juego se detiene y aparece una explicación histórica. Sacalo si solo querés jugar.</small></div>';
+  h+='<div class="opt"><label><input type="checkbox" id="oBig"'+(opt.big?' checked':'')+'> Personaje al doble (prueba)</label><small>Agranda al personaje y al vehículo al doble de tamaño.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oNf"'+(opt.nf?' checked':'')+'> Sin fantasma libertario</label><small>Saca al fantasma libertario de las puertas donde aparece. La sala se termina sin ese combate.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oAuto"'+(opt.auto?' checked':'')+'> Disparo automático</label><small>Dispara solo, sin mantener apretado el botón. Útil en el celular.</small></div>';
   h+='<div class="opt"><b>Sonido</b>'+
@@ -2648,6 +2650,7 @@ ov.addEventListener('input',function(e){
   else if(id==='oSz'){opt.sz=parseInt(e.target.value,10);document.getElementById('oSzv').textContent=opt.sz;applyOpt();saveOpt();}
   else if(id==='oInf'){opt.inf=e.target.checked;if(P&&opt.inf)P.hp=10;saveOpt();}
   else if(id==='oNf'){opt.nf=e.target.checked;saveOpt();}
+  else if(id==='oBig'){opt.big=e.target.checked;saveOpt();}
   else if(id==='oSg'){opt.sg=e.target.checked;if(CORRIDO)return;saveOpt();}
   else if(id==='oAuto'){opt.auto=e.target.checked;saveOpt();}
   else if(id==='oMus'){opt.mus=e.target.checked;applyVol();if(!opt.mus){musicStop();stopMarcha();}saveOpt();}
@@ -3759,7 +3762,7 @@ function charOn(ch){var c=CHR[ch];if(!c)return false;var im=cimg(c.k);return im.
 function shootFi(c,S){var sh=c.shoot,ph=14-(S.shoot||0);if(S.gun!=='pi'&&S.gun!=='sg')return sh[Math.floor(frame/3)%sh.length];
   var dur=(S.gun==='sg')?[4,9]:[3,6];return ph<dur[0]?sh[1%sh.length]:(ph<dur[1]?sh[2%sh.length]:sh[0]);}
 function drawHero(x,y,face,moving,ax,ay,S,ch){
-  S=S||{};var rz=!!S.rayo;if(rz){S=Object.assign({},S,{shoot:0});ax=0;ay=0;}var c=CHR[ch||0],ck=(S.gun==='pi'?c.kp:(S.gun==='sg'?c.ks:c.k))||c.k,mm=CHM[ck],fi,k=0.78*mz(),m,fl=0;
+  S=S||{};var rz=!!S.rayo;if(rz){S=Object.assign({},S,{shoot:0});ax=0;ay=0;}var c=CHR[ch||0],ck=(S.gun==='pi'?c.kp:(S.gun==='sg'?c.ks:c.k))||c.k,mm=CHM[ck],fi,k=0.78*mz()*hsc(),m,fl=0;
   if(S.mel&&melOn(ch||0)){
     var nmm=CHMM[c.nm],mt=Math.max(0,Math.min(11,S.mel.t)),ph=[0,1,1,1,2,2,2,2,3,3,3,3][mt],bi=S.duck?12:(S.mel.k?8:(S.mel.u?4:0)),mf=nmm[bi+ph];
     ctx.fillStyle='rgba(10,12,28,.38)';ctx.beginPath();ctx.ellipse(x,y+1,13*mz(),3*mz(),0,0,6.3);ctx.fill();
@@ -4147,7 +4150,7 @@ function drawDucked(x,y){
 function drawVehSp(k,fi,cx,gy,face,sc){var im=vimg(k);if(!im.complete||!im.naturalWidth)return;var ch=im.naturalHeight;ctx.save();ctx.translate(cx,gy);ctx.scale(face*sc,sc);ctx.imageSmoothingEnabled=true;ctx.drawImage(im,fi*140,0,140,ch,-70,-114,140,ch);ctx.restore();}
 function vehFrame(v,onG,mov){if(!onG)return 5;if(v.hp<=1)return 8;if(v.hp<=2)return 7;if(v.hp<=4)return 6;return mov?Math.floor(frame/5)%4:0;}
 function drawPlayer(){
-  var vdraw=function(){if(P.veh){var vb=(P.moving&&P.onGround)?Math.sin(frame/2)*0.8:0;drawVehSp(P.veh.k,vehFrame(P.veh,P.onGround,P.moving),P.x-camX+P.face*P.veh.ox,P.y+P.veh.lift+P.veh.dy+vb,P.face,0.8);}};
+  var vdraw=function(){if(P.veh){var vb=(P.moving&&P.onGround)?Math.sin(frame/2)*0.8:0;drawVehSp(P.veh.k,vehFrame(P.veh,P.onGround,P.moving),P.x-camX+P.face*P.veh.ox*hsc(),P.y+P.veh.lift*hsc()+P.veh.dy+vb,P.face,0.8*hsc());}};
   if(!(P.inv>0&&Math.floor(frame/4)%2===0))drawDucked(P.x-camX,P.y+(P.veh?P.veh.dy:0));
   vdraw();
 }
