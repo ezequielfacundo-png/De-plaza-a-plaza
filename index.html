@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 224 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 226 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -123,7 +123,6 @@ noscript{display:block;padding:20px;text-align:center}
       <button class="btn pope hid" id="bP" type="button">ANCIANO</button>
       <button class="btn mode" id="bM" type="button">ARMA</button>
       <button class="btn mode" id="bG" type="button">AMETR.</button>
-      <button class="btn mode" id="bB" type="button">BOMBA</button>
       <button class="btn jump" id="bJ" type="button">SALTAR</button>
       <button class="btn fire" id="bF" type="button">FUEGO</button>
     </div>
@@ -508,6 +507,7 @@ function addKill(e){
 }
 function P_gren_add(pi){var sv=PI;setP(pi);P.gren=Math.min(9,(P.gren||0)+2);setP(sv);}
 function throwGren(pi){
+  return;
   var sv=PI;setP(pi);
   if(P&&!P.dead&&(P.gren||0)>0&&(P.grCd||0)<=0&&state==='play'){
     P.gren--;P.grCd=22;
@@ -866,9 +866,8 @@ function startStage(i){
   for(var sx=520;sx<st.len-330;sx+=rint(105,170)){spawns.push({x:sx,t:pick(st.mix),done:false});if(Math.random()<0.28)spawns.push({x:sx+rint(40,70),t:pick(st.mix),done:false});}
   initL1();L1.fen=[];ghostReset();
   signSeen=[];gates=[{x:Math.round(st.len*0.33),done:false,cur:false},{x:Math.round(st.len*0.66),done:false,cur:false}];gateOn=false;gateX=0;waveN=0;
-  allies=[];hostages=[];hostN=0;vpick=null;vresp=0;crates=[];fsc=FSL[ORDER.indexOf(i)+1]?{x0:Math.round(st.len*0.4),x1:Math.round(st.len*0.62),on:false,done:false,sp:30}:null;grens=[];combo=0;comboT=0;forP(function(){P.gren=5;P.grCd=0;});forP(function(){P.veh=null;});
+  allies=[];hostages=[];hostN=0;vpick=null;vresp=0;crates=[];fsc=FSL[ORDER.indexOf(i)+1]?{x0:Math.round(st.len*0.4),x1:Math.round(st.len*0.62),on:false,done:false,sp:30}:null;grens=[];combo=0;comboT=0;forP(function(){P.veh=null;});
   if(i!==16)vpick={x:Math.round(st.len*0.27),done:false,t:0};
-  if(i!==16){for(var cq=0;cq<6;cq++){var cxx=Math.round(st.len*(0.1+0.14*cq)+rnd(-40,40));if(vpick&&Math.abs(cxx-vpick.x)<80)cxx+=110;crates.push({x:cxx,hp:3,k:cq%2?'barril':'cajon',fl:0});}}
   if(i!==16){var hx0=[0.16,0.4,0.62];for(var hq=0;hq<3;hq++)hostages.push({x:Math.round(st.len*hx0[hq])+rint(-60,60),done:false,t:0,n:1+((i+hq*2)%6),say:HSAY[(i+hq)%5]});}
   var fx=[0.2,0.42,0.68];
   for(var nk=0;nk<0;nk++)allies.push({x:Math.round(st.len*fx[nk])+rint(-70,70),done:false,t:0,i:i,k:nk});
@@ -1648,7 +1647,7 @@ function toggleMelee(k){if(NET.role==='guest'&&NET.open){netSendR({t:'mel'});ret
 function updModeBtn(){var b=document.getElementById('bM'),t=mLabel();if(!b)return;if(mBtnTx!==t){mBtnTx=t;b.textContent=t;}var q0=PLY[(NET.role==='guest')?1:0];b.classList.toggle('on',!!(q0&&q0.melee));}
 function meleeP(){
   var kick=isEv(chOf()),i,e,n=0,up=false,w;
-  if(frame-(P.mLast||-99)>50)P.mc=0;var mstep=P.mc||0;up=(mstep>=1);var thrw=(mstep===2);P.mc=(mstep+1)%3;P.mLast=frame;P.mU=up?1:0;w=((kick?(up?56:50):42)+(P.pipe>0?16:0))*mz();
+  if(frame-(P.mLast||-99)>50)P.mc=0;up=(P.mc===1);var thrw=false;P.mc=up?0:1;P.mLast=frame;P.mU=up?1:0;w=((kick?(up?56:50):42)+(P.pipe>0?16:0))*mz();
   var bx={x:P.face>0?P.x+2:P.x-2-w,y:P.y-(P.duck?24:(up?(kick?64:54):38))*mz(),w:w,h:(P.duck?24:(up?(kick?64:54):40))*mz()};
   P.mT=12;P.mK=kick?1:0;P.cd=kick?(up?17:13):(up?14:10);
   for(i=0;i<enemies.length;i++){e=enemies[i];
@@ -1950,7 +1949,9 @@ function moveP(minX,maxX){
   if(L1S[stageIdx]&&!miniOn)fenceBlock();
   if(P.x<minX)P.x=minX;if(P.x>maxX)P.x=maxX;
   var jmp=inp('jump');
-  if(jmp&&!P.jh&&P.onGround){P.vy=-9.4;P.onGround=false;sfx('jump');}
+  if(jmp&&!P.jh&&P.onGround&&P.veh){ /* saltar = bajarse del vehiculo, que queda estacionado */
+    vpick={x:Math.round(P.x-P.face*P.veh.ox),done:false,t:0,hp:P.veh.hp,k:P.veh.k,face:P.face,need:true};P.veh=null;P.vy=-8.4;P.onGround=false;P.x+=P.face*10;sfx('jump');}
+  else if(jmp&&!P.jh&&P.onGround){P.vy=-9.4;P.onGround=false;sfx('jump');}
   P.jh=jmp;
   var prev=P.y;P.vy+=0.48;P.y+=P.vy;P.onGround=false;
   if(P.vy>=0&&plats){
@@ -2146,7 +2147,7 @@ function updatePlay(){
   /* rehenes: se liberan al tocarlos */
   for(i=0;i<hostages.length;i++){var hs=hostages[i];
     if(!hs.done){var hw=whoHit({x:hs.x-12,y:GY-44,w:24,h:44});
-      if(hw>=0){hs.done=true;hs.t=0;hostN++;P_gren_add(hw);sfx('pick');
+      if(hw>=0){hs.done=true;hs.t=0;hostN++;sfx('pick');
         if(Math.random()<0.5)pickups.push({k:'heal',x:hs.x,y:GY-30,life:700,fall:true,vy:-3});
         else pickups.push({k:pick(WTHEME[stageIdx]),x:hs.x,y:GY-40,life:1000,fall:true,vy:-3.5});
         expl.push({x:hs.x,y:GY-24,r:2,mr:18,c:'#f3d56b'});}}
@@ -2160,8 +2161,9 @@ function updatePlay(){
     if(hitE||g.y>=GY-2||g.t>140){grens.splice(i,1);boomGren(g);}}
   /* vehiculo: subirse y embestir */
   if(vpick&&!vpick.done&&state==='play'){vpick.t++;
-    var vw=whoHit({x:vpick.x-46,y:GY-60,w:92,h:60});
-    if(vw>=0){var svp=PI;setP(vw);if(!P.veh){var vkk=(ORDER.indexOf(stageIdx)<9?'r':'j');P.veh={hp:6,max:6,k:vkk,lift:(vkk==='r'?14:7),ox:(vkk==='r'?22:9),dy:14};P.y=GY-P.veh.lift*hsc();announce=(vkk==='r')?{w:{name:'¡RASTROERO!',txt:'Utilitario diésel de la IAME (Industrias Aeronáuticas y Mecánicas del Estado), lanzado en 1952 en Córdoba. Barato y resistente, trabajó en el campo y en las ciudades argentinas por décadas.',col:'#2e8b7a'},t:330}:{w:{name:'¡JUSTICIALISTA SPORT!',txt:'Deportivo de la IAME (Institec), de los años 50. Fue un símbolo de la industria nacional del peronismo: se hicieron muy pocas unidades y hoy es pieza de colección.',col:'#2d5fb0'},t:330};P.vy=0;P.onGround=true;P.face=1;vpick.done=true;sfx('pick');expl.push({x:P.x,y:GY-10,r:2,mr:22,c:'#f3d56b'});}setP(svp);}}
+    if(vpick.need){var farAll=true;forP(function(){if(Math.abs(P.x-vpick.x)<110)farAll=false;});if(farAll)vpick.need=false;}
+    var vw=(vpick.t>50&&!vpick.need)?whoHit({x:vpick.x-46,y:GY-60,w:92,h:60}):-1;
+    if(vw>=0){var svp=PI;setP(vw);if(!P.veh){var vkk=(ORDER.indexOf(stageIdx)<9?'r':'j');P.veh={hp:vpick.hp||6,max:6,k:vpick.k||vkk,lift:(vkk==='r'?14:7),ox:(vkk==='r'?22:9),dy:14};P.y=GY-P.veh.lift*hsc();announce=(vkk==='r')?{w:{name:'¡RASTROERO!',txt:'Utilitario diésel de la IAME (Industrias Aeronáuticas y Mecánicas del Estado), lanzado en 1952 en Córdoba. Barato y resistente, trabajó en el campo y en las ciudades argentinas por décadas.',col:'#2e8b7a'},t:330}:{w:{name:'¡JUSTICIALISTA SPORT!',txt:'Deportivo de la IAME (Institec), de los años 50. Fue un símbolo de la industria nacional del peronismo: se hicieron muy pocas unidades y hoy es pieza de colección.',col:'#2d5fb0'},t:330};P.vy=0;P.onGround=true;P.face=1;vpick.done=true;sfx('pick');expl.push({x:P.x,y:GY-10,r:2,mr:22,c:'#f3d56b'});}setP(svp);}}
   if(state==='play')forP(function(){if(!P.veh||!P.moving||frame%6)return;
     for(var vi=0;vi<enemies.length;vi++){var ve=enemies[vi];if(ve.hp<=0||ve.conv||ve.t==='boss'||ve.t==='carrier'||ve.t==='flag')continue;
       var vdx=(ve.x-P.x)*P.face;if(vdx>-8&&vdx<46&&Math.abs((ve.y-ve.h/2)-(P.y+10))<44){ve.hp-=2;ve.fl=5;ve.x+=P.face*14;sfx('hit');expl.push({x:ve.x,y:ve.y-ve.h*0.5,r:2,mr:14,c:'#fff3c4'});if(ve.hp<=0)killE(ve);}}});
@@ -4217,6 +4219,7 @@ function drawDucked(x,y){
   drawMelee(x,y);
   if(mo.r)ctx.restore();
 }
+function P_dy0(){return 14;}
 function drawVehSp(k,fi,cx,gy,face,sc){var im=vimg(k);if(!im.complete||!im.naturalWidth)return;var ch=im.naturalHeight;ctx.save();ctx.translate(cx,gy);ctx.scale(face*sc,sc);ctx.imageSmoothingEnabled=true;ctx.drawImage(im,fi*140,0,140,ch,-70,-114,140,ch);ctx.restore();}
 function vehFrame(v,onG,mov){if(!onG)return 5;if(v.hp<=1)return 8;if(v.hp<=2)return 7;if(v.hp<=4)return 6;return mov?Math.floor(frame/5)%4:0;}
 function drawPlayer(){
@@ -4557,7 +4560,7 @@ function drawShots(){
     ctx.fillStyle='#e2b86a';ctx.strokeStyle=INK;ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(0,0,8,4.4,0,0,6.3);ctx.fill();ctx.stroke();
     ctx.fillStyle='#a64b2a';ctx.beginPath();ctx.ellipse(0,0,6.6,2.2,0,0,6.3);ctx.fill();
     ctx.fillStyle='#ffd24a';ctx.fillRect(7,-1,3,2);ctx.restore();}
-  if(vpick&&!vpick.done){var vpx=vpick.x-camX;if(vpx>-80&&vpx<W+80){var vk0=(ORDER.indexOf(stageIdx)<9?'r':'j');drawVehSp(vk0,0,vpx,GY+1,1,0.8);
+  if(vpick&&!vpick.done){var vpx=vpick.x-camX;if(vpx>-80&&vpx<W+80){var vk0=vpick.k||(ORDER.indexOf(stageIdx)<9?'r':'j');drawVehSp(vk0,(vpick.hp&&vpick.hp<=4)?6:0,vpx,GY+1+P_dy0(),vpick.face||1,0.8);
     var vbo=Math.sin(frame/8)*3;ctx.save();ctx.fillStyle='#ffd24a';ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(vpx,GY-78+vbo);ctx.lineTo(vpx-9,GY-92+vbo);ctx.lineTo(vpx+9,GY-92+vbo);ctx.closePath();ctx.fill();ctx.stroke();
     ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText('¡SUBITE!',vpx,GY-97+vbo);ctx.restore();}}
   for(i=0;i<hostages.length;i++){var hd=hostages[i],hsx=hd.x-camX;if(hsx<-40||hsx>W+40)continue;
@@ -4614,7 +4617,6 @@ function drawHUD(){
     if(hostages.length){ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Rehenes '+hostN+' / '+hostages.length,11,hy2+1);ctx.fillStyle='#f6f1e4';ctx.fillText('Rehenes '+hostN+' / '+hostages.length,10,hy2);hy2+=13;}
     if(P.wt>0&&(P.wlv||1)>1){ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Arma nivel '+P.wlv,11,hy2+1);ctx.fillStyle='#ffe58a';ctx.fillText('Arma nivel '+P.wlv,10,hy2);hy2+=13;}
     if(P.pipe>0){ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Caño: '+P.pipe+' golpes',11,hy2+1);ctx.fillStyle='#d6dbe3';ctx.fillText('Caño: '+P.pipe+' golpes',10,hy2);hy2+=13;}
-    ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Bombas de choripán: '+(P.gren||0)+'  (B)',11,hy2+1);ctx.fillStyle='#f6f1e4';ctx.fillText('Bombas de choripán: '+(P.gren||0)+'  (B)',10,hy2);
     ctx.textAlign='right';ctx.font='bold 12px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('PUNTOS '+score,W-9,83);ctx.fillStyle='#ffe58a';ctx.fillText('PUNTOS '+score,W-10,82);
     if(combo>=2){var cm=Math.min(5,1+Math.floor(combo/5));ctx.font='bold 14px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('COMBO '+combo+'  x'+cm,W-9,101);ctx.fillStyle=(cm>=3?'#ff7a4a':'#f6f1e4');ctx.fillText('COMBO '+combo+'  x'+cm,W-10,100);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(W-70,105,60*Math.min(1,comboT/200),3);}
     ctx.restore();
