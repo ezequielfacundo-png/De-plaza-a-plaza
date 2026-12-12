@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 218 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 219 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -3879,7 +3879,7 @@ var NS=[
 {n:13,year:'1947-1955',name:'Derechos del Trabajador y Fundación en los barrios',short:'Derechos y barrios',sky:'#f3d9c3',far:'#eddfcb',bld:'#d8c3a8',gnd:'#e6d5b4',foe:'#c4a58f',len:12400,boss:'El señor del «que se arreglen solos»',bossHp:54,foes:['Indiferencia','Sin ayuda','Que se arreglen'],mix:['walker','walker','shooter','walker','shooter'],
  card:{tag:'Conquista 13 de 15 · 1947-1955',title:'Derechos del Trabajador y ayuda social',body:['El 24 de febrero de 1947 Perón proclamó los Derechos del Trabajador, que dos años después entraron a la Constitución. La Fundación Eva Perón, creada en 1948, llevó ayuda a los barrios con hogares, escuelas, policlínicos, ropa y juguetes. En 1946 el gobierno dejó de financiar a la Sociedad de Beneficencia, que se ocupaba de la asistencia social, y la tarea pasó a manos del Estado y la Fundación.'],dato:'La ayuda de la Fundación era directa y rápida, pero muchos la criticaron: para sus adversarios mezclaba la ayuda con la propaganda política; para sus defensores, convirtió un favor en un derecho.'}},
 {n:14,year:'1951-1952',name:'Luto y despedida de Eva Perón',short:'Luto',sky:'#c7d2dc',far:'#d8dde0',bld:'#cdc6bb',gnd:'#dcd6c6',foe:'#9fa4ab',len:11400,boss:'El gorila antiperonista',bossHp:50,foes:['Rumor','Cizaña','Odio'],mix:['walker','walker','flyer','shooter','flyer'],
- card:{tag:'Conquista 14 de 15 · 1951-1952',title:'La despedida de Evita',body:['En agosto de 1951 Evita renunció a la candidatura a vicepresidenta, en un acto multitudinario en la avenida 9 de Julio. Murió el 26 de julio de 1952, a los 33 años. Se decretó duelo nacional y miles de personas hicieron largas filas para despedirla durante días.'],dato:'La reacción fue muy distinta según el sector: para millones de personas fue una pérdida muy dolorosa y para sus adversarios fue un símbolo de lo que rechazaban. En 1955 su cuerpo fue ocultado y recién en 1971 regresó al país.'}},
+ card:{tag:'Conquista 14 de 15 · 1951-1952',title:'La despedida de Evita',body:['En agosto de 1951 Evita renunció a la candidatura a vicepresidenta, en un acto multitudinario en la avenida 9 de Julio. Murió el 26 de julio de 1952, a los 33 años. Se decretó duelo nacional y miles de personas hicieron largas filas para despedirla durante días.'],dato:'En esos meses aparecieron en algunas paredes pintadas como «Viva el cáncer», una muestra del odio político de la época. La reacción fue muy distinta según el sector: para millones de personas fue una pérdida muy dolorosa y para sus adversarios fue un símbolo de lo que rechazaban. En 1955 su cuerpo fue ocultado y recién en 1971 regresó al país.'}},
 {n:15,year:'1953-1955',name:'Conflictos y conspiración (1953-1955)',short:'Camino al golpe',sky:'#c5c8cf',far:'#d6d6d9',bld:'#cbc4ba',gnd:'#d9d3c3',foe:'#a29d9b',len:12600,boss:'El almirante conspirador',bossHp:60,foes:['Conspiración','Sin diálogo','Violencia'],mix:['walker','flyer','shooter','flyer','walker','flyer'],
  card:{tag:'Conquista 15 de 15 · 1953-1955',title:'El camino al 16 de junio',body:['Desde 1954 creció el conflicto entre el gobierno y la Iglesia: se aprobó el divorcio vincular y se limitaron las clases de religión. En 1955 hubo una procesión de Corpus Christi, el 11 de junio, y una conspiración de sectores militares y civiles. Por todo eso se llegó al 16 de junio de 1955, cuando aviones navales bombardearon la Plaza de Mayo.'],dato:'En septiembre de 1955 un golpe militar derrocó a Perón. Los historiadores discuten cuánto pesó la economía, la Iglesia, el autoritarismo del gobierno y la oposición política en el camino a ese golpe.'}}
 ];
@@ -4424,6 +4424,15 @@ function drawFlag0(e,sx){
   ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(15,18,36,.9)';ctx.strokeText('Liberalismo',sx,e.y-58);ctx.fillStyle='#f6f1e4';ctx.fillText('Liberalismo',sx,e.y-58);ctx.textAlign='left';
 }
 function drawEnemy(e){
+  drawEnemyBase(e);
+  if(stageIdx===16&&e.t==='walker'&&!e.big&&!e.sp&&e.hp>0){var sx=e.x-camX;if(sx<-90||sx>W+90)return;
+    var fy=e.y||GY,bx=sx,by=fy-86;ctx.save();
+    ctx.strokeStyle='#6b4a2a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx+2,fy-18);ctx.lineTo(sx+2,by+22);ctx.stroke();
+    ctx.fillStyle=e.fl>0?'#ffffff':'#f4ead0';ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.rect(bx-46,by,92,24);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#b01818';ctx.font='bold 11px Impact, DM Sans, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('¡VIVA EL CÁNCER!',bx,by+13);
+    ctx.restore();}
+}
+function drawEnemyBase(e){
   var sx=e.x-camX;
   if(sx<-90||sx>W+90)return;
   if(e.t==='carrier'){drawCarrier(e,sx);return;}
