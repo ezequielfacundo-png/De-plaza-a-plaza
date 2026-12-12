@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 223 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 224 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -496,7 +496,7 @@ var crates=[];
 function crateBox(c){return {x:c.x-14,y:GY-30,w:28,h:30};}
 function crateHit(c,d){c.hp-=d;c.fl=6;sfx('hit');expl.push({x:c.x,y:GY-16,r:1,mr:10,c:'#e8c08a'});
   if(c.hp<=0){var ix=crates.indexOf(c);if(ix>=0)crates.splice(ix,1);sfx('kill');expl.push({x:c.x,y:GY-14,r:3,mr:22,c:'#c89a5a'});
-    var q=Math.random(),dk;if(q<0.4)dk='heal';else if(q<0.65)dk=pick(WTHEME[stageIdx]);else if(q<0.88)dk='gren';else dk='spread';
+    var q=Math.random(),dk;if(q<0.4)dk='heal';else if(q<0.65)dk=pick(WTHEME[stageIdx]);else if(q<0.82)dk='gren';else if(q<0.92)dk='pipe';else dk='spread';
     pickups.push({k:dk,x:c.x,y:GY-34,life:900,fall:true,vy:-3.2});}}
 var fsc=null,vresp=0,FSL={4:1,9:1,12:1};
 var grens=[],score=0,combo=0,comboT=0,comboMax=0;
@@ -1648,19 +1648,21 @@ function toggleMelee(k){if(NET.role==='guest'&&NET.open){netSendR({t:'mel'});ret
 function updModeBtn(){var b=document.getElementById('bM'),t=mLabel();if(!b)return;if(mBtnTx!==t){mBtnTx=t;b.textContent=t;}var q0=PLY[(NET.role==='guest')?1:0];b.classList.toggle('on',!!(q0&&q0.melee));}
 function meleeP(){
   var kick=isEv(chOf()),i,e,n=0,up=false,w;
-  if(frame-(P.mLast||-99)>50)P.mc=0;up=(P.mc===1);P.mc=up?0:1;P.mLast=frame;P.mU=up?1:0;w=(kick?(up?56:50):42)*mz();
+  if(frame-(P.mLast||-99)>50)P.mc=0;var mstep=P.mc||0;up=(mstep>=1);var thrw=(mstep===2);P.mc=(mstep+1)%3;P.mLast=frame;P.mU=up?1:0;w=((kick?(up?56:50):42)+(P.pipe>0?16:0))*mz();
   var bx={x:P.face>0?P.x+2:P.x-2-w,y:P.y-(P.duck?24:(up?(kick?64:54):38))*mz(),w:w,h:(P.duck?24:(up?(kick?64:54):40))*mz()};
   P.mT=12;P.mK=kick?1:0;P.cd=kick?(up?17:13):(up?14:10);
   for(i=0;i<enemies.length;i++){e=enemies[i];
     if(e.hp>0&&!(e.tr>0)&&!(e.conv>0)&&hit(bx,ebox(e))){
       if(podsUp(e)){podStrike(e,null,null,3);e.fl=5;n++;continue;}
       var big=(e.t==='boss'||e.big);
-      e.hp-=big?(up?3:2):(up?4:3);e.fl=5;n++;
+      if(thrw&&!big&&!e.th){e.th={vx:P.face*7.5,vy:-5.6,t:0,hit:{}};e.gy=e.y;e.fl=6;n++;sfx('bosshit');expl.push({x:e.x,y:e.y-e.h*0.5,r:2,mr:18,c:'#fff3c4'});continue;}
+      e.hp-=(big?(up?3:2):(up?4:3))+(P.pipe>0?2:0);e.fl=5;n++;
       if(!big&&e.hp>0)e.x+=P.face*12;
       expl.push({x:e.x-P.face*4,y:e.y-e.h*(up?0.8:0.55),r:2,mr:14,c:'#fff3c4'});
       if(e.hp<=0)killE(e);else sfx(e.t==='boss'?'bosshit':'hit');
     }}
-  for(i=crates.length-1;i>=0;i--){if(hit(bx,crateBox(crates[i]))){crateHit(crates[i],3);n++;}}
+  for(i=crates.length-1;i>=0;i--){if(hit(bx,crateBox(crates[i]))){crateHit(crates[i],3+(P.pipe>0?2:0));n++;}}
+  if(n&&P.pipe>0){P.pipe--;if(P.pipe<=0){toastTx='Se rompió el caño';toastT=80;}}
   for(i=ebullets.length-1;i>=0;i--){if(hit(bx,{x:ebullets[i].x-3,y:ebullets[i].y-3,w:6,h:6})){expl.push({x:ebullets[i].x,y:ebullets[i].y,r:1,mr:8,c:'#fff3c4'});ebullets.splice(i,1);n++;}}
   if(L1S[stageIdx]&&!miniOn&&L1.fen)for(i=0;i<L1.fen.length;i++){var fe=L1.fen[i];if(fe.alive&&hit(bx,{x:fe.x-fe.w/2,y:GY-fe.h,w:fe.w,h:fe.h})){fe.hp-=3;fe.t=6;n++;sfx('hit');if(fe.hp<=0)breakFence(fe);}}
   if(!n)sfx('shoot');
@@ -2036,6 +2038,12 @@ function updatePlay(){
   /* enemigos */
   for(i=enemies.length-1;i>=0;i--){e=enemies[i];nearP(e.x);
     if(e.fl>0)e.fl--;
+    if(e.th&&e.hp>0){var th=e.th;th.t++;e.x+=th.vx;th.vy+=0.45;e.y+=th.vy;
+      for(var oi=0;oi<enemies.length;oi++){var oe=enemies[oi];if(oe===e||oe.hp<=0||oe.th||oe.conv||oe.t==='boss'||th.hit[oi])continue;
+        if(Math.abs(oe.x-e.x)<28&&Math.abs((oe.y-oe.h*0.4)-(e.y-e.h*0.4))<44){th.hit[oi]=1;oe.hp-=6;oe.fl=6;sfx('bosshit');expl.push({x:oe.x,y:oe.y-oe.h*0.5,r:2,mr:16,c:'#fff3c4'});if(oe.hp<=0)killE(oe);else{oe.x+=th.vx>0?10:-10;}}}
+      if(e.y>=e.gy&&th.vy>0){e.y=e.gy;e.th=null;e.hp-=5;e.fl=6;sfx('hit');expl.push({x:e.x,y:e.y-6,r:2,mr:18,c:'#e8c08a'});shake=Math.max(shake,2);if(e.hp<=0)killE(e);}
+      else if(th.t>70){e.th=null;e.y=e.gy;}
+      continue;}
     if(e.hp<=0){
       if(e.t==='boss'&&clearT===0){clearT=100;ebullets=[];hz=[];musicStop();playMarcha();}
       enemies.splice(i,1);continue;
@@ -2130,6 +2138,7 @@ function updatePlay(){
       if(k.k==='heal'){P.hp=Math.min(10,P.hp+2);}
       else if(k.k==='spread'){P.spread=600;}
       else if(k.k==='gren'){P.gren=Math.min(9,(P.gren||0)+2);}
+      else if(k.k==='pipe'){P.pipe=14;toastTx='¡Caño! Tus piñas pegan más fuerte (14 golpes)';toastT=110;}
       else if(WEAPONS[k.k]){var wk2=(k.k==='sanitario')?'cruz':k.k;if(P.wp===wk2&&P.wt>0){P.wlv=Math.min(3,(P.wlv||1)+1);}else P.wlv=1;P.wp=wk2;P.wt=1000+((P.wlv||1)-1)*300;if(k.k==='sanitario')P.hp=Math.min(10,P.hp+4);announce={w:WEAPONS[k.k],t:260};}
       setP(psv);pickups.splice(i,1);
     }
@@ -4214,6 +4223,8 @@ function drawPlayer(){
   var vdraw=function(){if(P.veh){var vb=(P.moving&&P.onGround)?Math.sin(frame/2)*0.8:0;drawVehSp(P.veh.k,vehFrame(P.veh,P.onGround,P.moving),P.x-camX+P.face*P.veh.ox*hsc(),P.y+P.veh.lift*hsc()+P.veh.dy+vb,P.face,0.8*hsc());}};
   if(!(P.inv>0&&Math.floor(frame/4)%2===0))drawDucked(P.x-camX,P.y+(P.veh?P.veh.dy:0));
   vdraw();
+  if(P.pipe>0){var pxx=P.x-camX,pyy=P.y+(P.veh?P.veh.dy:0)-(P.duck?18:34)*hsc(),sw=(P.mT>0)?(12-P.mT)/12:-1,ang=(sw<0)?-1.25:(-1.4+sw*2.3);
+    ctx.save();ctx.translate(pxx+P.face*9*hsc(),pyy);ctx.scale(P.face,1);ctx.rotate(ang);ctx.fillStyle='#8f98a6';ctx.strokeStyle=INK;ctx.lineWidth=1.6;ctx.beginPath();ctx.rect(0,-2.5,32,5);ctx.fill();ctx.stroke();ctx.fillStyle='#d6dbe3';ctx.fillRect(2,-1.5,28,1.6);ctx.restore();}
 }
 function drawFallen(q){
   var x=q.x-camX;ctx.save();ctx.globalAlpha=0.6;ctx.translate(x,GY-9);ctx.rotate(q.face>0?-Math.PI/2:Math.PI/2);
@@ -4565,6 +4576,7 @@ function drawShots(){
   for(i=0;i<pickups.length;i++){var k=pickups[i],px=k.x-camX;
     if(k.life<120&&Math.floor(frame/5)%2===0)continue;
     if(k.k==='heal'){ctx.fillStyle='#e8c08a';ctx.beginPath();ctx.ellipse(px,k.y,9,6,0,0,6.3);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=INK;ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('PAN',px,k.y+3);ctx.textAlign='left';}
+    else if(k.k==='pipe'){ctx.save();ctx.translate(px,k.y);ctx.rotate(-0.6);ctx.fillStyle='#8f98a6';ctx.strokeStyle=INK;ctx.lineWidth=1.6;ctx.beginPath();ctx.rect(-14,-3,28,6);ctx.fill();ctx.stroke();ctx.fillStyle='#d6dbe3';ctx.fillRect(-12,-2,24,2);ctx.restore();}
     else if(k.k==='gren'){ctx.save();ctx.translate(px,k.y);ctx.fillStyle='#e2b86a';ctx.strokeStyle=INK;ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(0,0,9,5,0,0,6.3);ctx.fill();ctx.stroke();ctx.fillStyle='#a64b2a';ctx.beginPath();ctx.ellipse(0,0,7.4,2.6,0,0,6.3);ctx.fill();ctx.fillStyle=INK;ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('+2',0,-8);ctx.restore();}
     else if(k.k==='spread'){ctx.fillStyle='#f3d56b';ctx.beginPath();ctx.arc(px,k.y,9,0,6.3);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=INK;ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('★',px,k.y+4);ctx.textAlign='left';}
     else if(WEAPONS[k.k]){
@@ -4601,6 +4613,7 @@ function drawHUD(){
     ctx.save();ctx.textAlign='left';ctx.font='bold 10px DM Sans, sans-serif';var hy2=76;
     if(hostages.length){ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Rehenes '+hostN+' / '+hostages.length,11,hy2+1);ctx.fillStyle='#f6f1e4';ctx.fillText('Rehenes '+hostN+' / '+hostages.length,10,hy2);hy2+=13;}
     if(P.wt>0&&(P.wlv||1)>1){ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Arma nivel '+P.wlv,11,hy2+1);ctx.fillStyle='#ffe58a';ctx.fillText('Arma nivel '+P.wlv,10,hy2);hy2+=13;}
+    if(P.pipe>0){ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Caño: '+P.pipe+' golpes',11,hy2+1);ctx.fillStyle='#d6dbe3';ctx.fillText('Caño: '+P.pipe+' golpes',10,hy2);hy2+=13;}
     ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Bombas de choripán: '+(P.gren||0)+'  (B)',11,hy2+1);ctx.fillStyle='#f6f1e4';ctx.fillText('Bombas de choripán: '+(P.gren||0)+'  (B)',10,hy2);
     ctx.textAlign='right';ctx.font='bold 12px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('PUNTOS '+score,W-9,83);ctx.fillStyle='#ffe58a';ctx.fillText('PUNTOS '+score,W-10,82);
     if(combo>=2){var cm=Math.min(5,1+Math.floor(combo/5));ctx.font='bold 14px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('COMBO '+combo+'  x'+cm,W-9,101);ctx.fillStyle=(cm>=3?'#ff7a4a':'#f6f1e4');ctx.fillText('COMBO '+combo+'  x'+cm,W-10,100);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(W-70,105,60*Math.min(1,comboT/200),3);}
