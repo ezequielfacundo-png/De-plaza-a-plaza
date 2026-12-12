@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 213 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 214 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1892,7 +1892,7 @@ function ebullet(x,y,tx,ty,sp,ang){
   var a=Math.atan2(ty-y,tx-x)+(ang||0);
   ebullets.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp});
 }
-function hsc(){return opt.big?2:1;}
+function hsc(){return opt.big?1.5:1;}
 function pbox(){var z=mz()*1.22*hsc(),h=(P.duck?17:31)*z;return {x:P.x-8*z,y:P.y-h,w:16*z,h:h};}
 function ebox(e){var z=((miniOn&&e.t!=='flag')?MZ:1)*((e.t==='boss'||e.t==='flag'||e.t==='carrier')?1:1.2);return {x:e.x-e.w/2*z,y:e.y-e.h*z,w:e.w*z,h:e.h*z};}
 
@@ -2606,7 +2606,7 @@ function optionsHtml(){
   h+='<div class="opt"><b>Personaje</b>'+charHtml()+'</div>';
   h+='<div class="opt"><label><input type="checkbox" id="oInf"'+(opt.inf?' checked':'')+'> Vida infinita</label><small>Podés recibir golpes sin perder. Ideal para recorrer las etapas y leer las fichas. Sacala para jugar en serio.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oSg"'+(opt.sg?' checked':'')+'> Carteles y diálogos</label><small>Al llegar a un cartel o a un personaje el juego se detiene y aparece una explicación histórica. Sacalo si solo querés jugar.</small></div>';
-  h+='<div class="opt"><label><input type="checkbox" id="oBig"'+(opt.big?' checked':'')+'> Personaje al doble (prueba)</label><small>Agranda al personaje y al vehículo al doble de tamaño.</small></div>';
+  h+='<div class="opt"><label><input type="checkbox" id="oBig"'+(opt.big?' checked':'')+'> Personaje 50% más grande (prueba)</label><small>Agranda al personaje y al vehículo un 50%.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oNf"'+(opt.nf?' checked':'')+'> Sin fantasma libertario</label><small>Saca al fantasma libertario de las puertas donde aparece. La sala se termina sin ese combate.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oAuto"'+(opt.auto?' checked':'')+'> Disparo automático</label><small>Dispara solo, sin mantener apretado el botón. Útil en el celular.</small></div>';
   h+='<div class="opt"><b>Sonido</b>'+
