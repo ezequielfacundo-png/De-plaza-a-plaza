@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 203 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 204 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -506,7 +506,7 @@ var beams=[],carrierT=300,announce=null;
 var DIFF={easy:{sp:0.8,hp:0.7,bsp:0.8,bomb:58,name:'Fácil'},normal:{sp:1,hp:1,bsp:1,bomb:44,name:'Normal'},hard:{sp:1.2,hp:1.5,bsp:1.2,bomb:34,name:'Difícil'}};
 var touchCap=false;try{touchCap=window.matchMedia('(hover:none),(pointer:coarse)').matches;}catch(e){}
 var NET={role:null,pc:null,dc:null,dr:null,open:false,gIn:{},sx:[],curOv:null,snap:null,saved:null,wait:false,gkey:'',gcl:false,fmsg:false,es:null,room:''};
-var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,mm:'niv',pl:1,gm:'kill',mv:3};
+var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,nf:false,mm:'niv',pl:1,gm:'kill',mv:3};
 try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}if(sv0.mv!==3){opt.mm='niv';opt.mv=3;}}}catch(e){}
 if(!(opt.ch>=0&&opt.ch<4))opt.ch=0;if(opt.mm!=='mar'&&opt.mm!=='niv'&&opt.mm!=='tem')opt.mm='mar';if(opt.pl!==2)opt.pl=1;if(opt.gm!=='soft')opt.gm='kill';
 var CORRIDO=/[?&]corrido/.test(location.search);if(CORRIDO)opt.sg=false;/* ?corrido=1: sin carteles ni preguntas, para probar el juego de corrido */
@@ -2557,6 +2557,7 @@ function optionsHtml(){
   h+='<div class="opt"><b>Personaje</b>'+charHtml()+'</div>';
   h+='<div class="opt"><label><input type="checkbox" id="oInf"'+(opt.inf?' checked':'')+'> Vida infinita</label><small>Podés recibir golpes sin perder. Ideal para recorrer las etapas y leer las fichas. Sacala para jugar en serio.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oSg"'+(opt.sg?' checked':'')+'> Carteles y diálogos</label><small>Al llegar a un cartel o a un personaje el juego se detiene y aparece una explicación histórica. Sacalo si solo querés jugar.</small></div>';
+  h+='<div class="opt"><label><input type="checkbox" id="oNf"'+(opt.nf?' checked':'')+'> Sin fantasma libertario</label><small>Saca al fantasma libertario de las puertas donde aparece. La sala se termina sin ese combate.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oAuto"'+(opt.auto?' checked':'')+'> Disparo automático</label><small>Dispara solo, sin mantener apretado el botón. Útil en el celular.</small></div>';
   h+='<div class="opt"><b>Sonido</b>'+
      '<label style="margin-top:6px"><input type="checkbox" id="oMus"'+(opt.mus?' checked':'')+'> Música</label>'+
@@ -2598,6 +2599,7 @@ ov.addEventListener('input',function(e){
   if(id==='oOp'){opt.op=parseInt(e.target.value,10);document.getElementById('oOpv').textContent=opt.op;applyOpt();saveOpt();}
   else if(id==='oSz'){opt.sz=parseInt(e.target.value,10);document.getElementById('oSzv').textContent=opt.sz;applyOpt();saveOpt();}
   else if(id==='oInf'){opt.inf=e.target.checked;if(P&&opt.inf)P.hp=10;saveOpt();}
+  else if(id==='oNf'){opt.nf=e.target.checked;saveOpt();}
   else if(id==='oSg'){opt.sg=e.target.checked;if(CORRIDO)return;saveOpt();}
   else if(id==='oAuto'){opt.auto=e.target.checked;saveOpt();}
   else if(id==='oMus'){opt.mus=e.target.checked;applyVol();if(!opt.mus){musicStop();stopMarcha();}saveOpt();}
@@ -4596,7 +4598,7 @@ function miniTick(){
   }else if(live===0){
     if(SPC[stageIdx]&&curMini()!==MINI0B&&!miniSp){miniSp=true;spawnSpecial();}
     else if(curMini().cap&&!miniCap){miniCap=true;var ce2=bigCap(mkEnemy('walker',W+14));ce2.wave=true;enemies.push(ce2);announce={w:{name:'¡El jefe de los rompehuelgas!',txt:'Quiere romper la asamblea. Aguantá y derribalo para salir.',col:'#8a5a34'},t:240};sfx('alert');}
-    else if(curMini().flag&&!miniFlag){
+    else if(curMini().flag&&!miniFlag&&!opt.nf){
       miniFlag=true;var hp=Math.round(16*dif().hp);
       var fa=foeOn('fant');enemies.push({t:'flag',x:W/2,y:fa?190:110,w:fa?64:54,h:fa?118:34,hp:hp,max:hp,vx:2,vy:0,cd:50,ph:0,fl:0,tag:'Fantasma liberal',fa:fa,spr:fa?'fant':undefined,ks:1.4});sfx('alert');
       announce={w:{name:'¡El fantasma liberal!',txt:'El fantasma del libre mercado, con capa inglesa, flota y tira monedas. Derribalo para recuperar las urnas.',col:'#c8102e'},t:260};
