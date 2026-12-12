@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 209 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 210 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1672,7 +1672,6 @@ function fireP(){
   var angs=P.spread>0?[base-0.22,base,base+0.22]:[base],i,w=P.wp||'base',wl=P.wlv||1,nb0=bullets.length;
   if(w!=='base'&&w!=='rayo'&&P.spread<=0){if(wl===2)angs=[base-0.13,base+0.13];else if(wl>=3)angs=[base-0.2,base,base+0.2];}
   if(w==='rayo'){ox=P.x+P.face*11*mz();oy=P.y-(P.duck?36:63)*mz();}
-  if(P.veh&&dy===0)oy+=24*mz();
   if(w==='rayo'){
     /* rayo continuo: mientras mantenes el disparo hay un haz azul que atraviesa todo */
     var len=660,x1=ox+Math.cos(base)*len,y1=oy+Math.sin(base)*len,tick=(P.rt||0)<=0,ticked=false;
@@ -1897,7 +1896,7 @@ function ebox(e){var z=((miniOn&&e.t!=='flag')?MZ:1)*((e.t==='boss'||e.t==='flag
 
 function moveP(minX,maxX){
   var l=inp('left'),r=inp('right');
-  P.duck=!!(P.onGround&&!P.veh&&inp('down')&&!inp('jump')&&!inp('up'));
+  P.duck=!!(P.onGround&&inp('down')&&!inp('jump')&&!inp('up'));
   if(P.duck){if(l)P.face=-1;if(r)P.face=1;l=r=false;}
   P.vx=0;P.moving=false;
   var spd=(((stageIdx===0&&!phase2)||stageIdx===1)&&!miniOn&&P.onGround&&inPud(P.x))?1.4:2.3;
