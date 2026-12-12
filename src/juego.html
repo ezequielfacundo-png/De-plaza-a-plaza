@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 211 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 212 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1672,6 +1672,7 @@ function fireP(){
   var angs=P.spread>0?[base-0.22,base,base+0.22]:[base],i,w=P.wp||'base',wl=P.wlv||1,nb0=bullets.length;
   if(w!=='base'&&w!=='rayo'&&P.spread<=0){if(wl===2)angs=[base-0.13,base+0.13];else if(wl>=3)angs=[base-0.2,base,base+0.2];}
   if(w==='rayo'){ox=P.x+P.face*11*mz();oy=P.y-(P.duck?36:63)*mz();}
+  if(P.veh)oy+=P.veh.dy;
   if(w==='rayo'){
     /* rayo continuo: mientras mantenes el disparo hay un haz azul que atraviesa todo */
     var len=660,x1=ox+Math.cos(base)*len,y1=oy+Math.sin(base)*len,tick=(P.rt||0)<=0,ticked=false;
@@ -2091,7 +2092,7 @@ function updatePlay(){
   /* vehiculo: subirse y embestir */
   if(vpick&&!vpick.done&&state==='play'){vpick.t++;
     var vw=whoHit({x:vpick.x-46,y:GY-60,w:92,h:60});
-    if(vw>=0){var svp=PI;setP(vw);if(!P.veh){var vkk=(ORDER.indexOf(stageIdx)<9?'r':'j');P.veh={hp:6,max:6,k:vkk,lift:(vkk==='r'?14:7),ox:(vkk==='r'?22:9)};P.y=GY-P.veh.lift;P.vy=0;P.onGround=true;P.face=1;vpick.done=true;sfx('pick');expl.push({x:P.x,y:GY-10,r:2,mr:22,c:'#f3d56b'});}setP(svp);}}
+    if(vw>=0){var svp=PI;setP(vw);if(!P.veh){var vkk=(ORDER.indexOf(stageIdx)<9?'r':'j');P.veh={hp:6,max:6,k:vkk,lift:(vkk==='r'?14:7),ox:(vkk==='r'?22:9),dy:14};P.y=GY-P.veh.lift;announce=(vkk==='r')?{w:{name:'¡RASTROERO!',txt:'Utilitario diésel de la IAME (Industrias Aeronáuticas y Mecánicas del Estado), lanzado en 1952 en Córdoba. Barato y resistente, trabajó en el campo y en las ciudades argentinas por décadas.',col:'#2e8b7a'},t:330}:{w:{name:'¡JUSTICIALISTA SPORT!',txt:'Deportivo de la IAME (Institec), de los años 50. Fue un símbolo de la industria nacional del peronismo: se hicieron muy pocas unidades y hoy es pieza de colección.',col:'#2d5fb0'},t:330};P.vy=0;P.onGround=true;P.face=1;vpick.done=true;sfx('pick');expl.push({x:P.x,y:GY-10,r:2,mr:22,c:'#f3d56b'});}setP(svp);}}
   if(state==='play')forP(function(){if(!P.veh||!P.moving||frame%6)return;
     for(var vi=0;vi<enemies.length;vi++){var ve=enemies[vi];if(ve.hp<=0||ve.conv||ve.t==='boss'||ve.t==='carrier'||ve.t==='flag')continue;
       var vdx=(ve.x-P.x)*P.face;if(vdx>-8&&vdx<46&&Math.abs((ve.y-ve.h/2)-(P.y+10))<44){ve.hp-=2;ve.fl=5;ve.x+=P.face*14;sfx('hit');expl.push({x:ve.x,y:ve.y-ve.h*0.5,r:2,mr:14,c:'#fff3c4'});if(ve.hp<=0)killE(ve);}}});
@@ -4146,8 +4147,8 @@ function drawDucked(x,y){
 function drawVehSp(k,fi,cx,gy,face,sc){var im=vimg(k);if(!im.complete||!im.naturalWidth)return;var ch=im.naturalHeight;ctx.save();ctx.translate(cx,gy);ctx.scale(face*sc,sc);ctx.imageSmoothingEnabled=true;ctx.drawImage(im,fi*140,0,140,ch,-70,-114,140,ch);ctx.restore();}
 function vehFrame(v,onG,mov){if(!onG)return 5;if(v.hp<=1)return 8;if(v.hp<=2)return 7;if(v.hp<=4)return 6;return mov?Math.floor(frame/5)%4:0;}
 function drawPlayer(){
-  var vdraw=function(){if(P.veh){var vb=(P.moving&&P.onGround)?Math.sin(frame/2)*0.8:0;drawVehSp(P.veh.k,vehFrame(P.veh,P.onGround,P.moving),P.x-camX+P.face*P.veh.ox,P.y+P.veh.lift+vb,P.face,0.8);}};
-  if(!(P.inv>0&&Math.floor(frame/4)%2===0))drawDucked(P.x-camX,P.y);
+  var vdraw=function(){if(P.veh){var vb=(P.moving&&P.onGround)?Math.sin(frame/2)*0.8:0;drawVehSp(P.veh.k,vehFrame(P.veh,P.onGround,P.moving),P.x-camX+P.face*P.veh.ox,P.y+P.veh.lift+P.veh.dy+vb,P.face,0.8);}};
+  if(!(P.inv>0&&Math.floor(frame/4)%2===0))drawDucked(P.x-camX,P.y+(P.veh?P.veh.dy:0));
   vdraw();
 }
 function drawFallen(q){
