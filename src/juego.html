@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 216 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 217 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -492,6 +492,7 @@ var IMGV={r:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAACWCAYAAABkfeBiA
 var VIMG={};
 function vimg(k){if(!VIMG[k]){var im=new Image();im.src=IMGV[k];VIMG[k]=im;}return VIMG[k];}
 var vpick=null;
+var fsc=null,vresp=0,FSL={4:1,9:1,12:1};
 var grens=[],score=0,combo=0,comboT=0,comboMax=0;
 function addKill(e){
   var base=e.t==='boss'?2000:(e.big?400:(e.t==='carrier'?150:100));
@@ -858,7 +859,7 @@ function startStage(i){
   for(var sx=520;sx<st.len-330;sx+=rint(105,170)){spawns.push({x:sx,t:pick(st.mix),done:false});if(Math.random()<0.28)spawns.push({x:sx+rint(40,70),t:pick(st.mix),done:false});}
   initL1();L1.fen=[];ghostReset();
   signSeen=[];gates=[{x:Math.round(st.len*0.33),done:false,cur:false},{x:Math.round(st.len*0.66),done:false,cur:false}];gateOn=false;gateX=0;waveN=0;
-  allies=[];hostages=[];hostN=0;vpick=null;grens=[];combo=0;comboT=0;forP(function(){P.gren=5;P.grCd=0;});forP(function(){P.veh=null;});
+  allies=[];hostages=[];hostN=0;vpick=null;vresp=0;fsc=FSL[ORDER.indexOf(i)+1]?{x0:Math.round(st.len*0.4),x1:Math.round(st.len*0.62),on:false,done:false,sp:30}:null;grens=[];combo=0;comboT=0;forP(function(){P.gren=5;P.grCd=0;});forP(function(){P.veh=null;});
   if(i!==16)vpick={x:Math.round(st.len*0.27),done:false,t:0};
   if(i!==16){var hx0=[0.16,0.4,0.62];for(var hq=0;hq<3;hq++)hostages.push({x:Math.round(st.len*hx0[hq])+rint(-60,60),done:false,t:0,n:1+((i+hq*2)%6),say:HSAY[(i+hq)%5]});}
   var fx=[0.2,0.42,0.68];
@@ -1740,7 +1741,7 @@ function hurtP(){
   if(P.inv>0||P.dead||P.out)return;
   if(P.veh&&state!=='final'){
     P.veh.hp--;P.inv=55;sfx('hurt');expl.push({x:P.x+P.face*20,y:P.y-8,r:2,mr:16,c:'#f6c9c9'});
-    if(P.veh.hp<=0){expl.push({x:P.x,y:P.y+4,r:3,mr:44,c:'#f6a04a'});expl.push({x:P.x-14,y:P.y-6,r:2,mr:30,c:'#ffd24a'});sfx('bossdie');shake=Math.max(shake,6);P.veh=null;P.vy=-5.5;P.onGround=false;P.inv=120;}
+    if(P.veh.hp<=0){expl.push({x:P.x,y:P.y+4,r:3,mr:44,c:'#f6a04a'});expl.push({x:P.x-14,y:P.y-6,r:2,mr:30,c:'#ffd24a'});sfx('bossdie');shake=Math.max(shake,6);P.veh=null;P.vy=-5.5;P.onGround=false;P.inv=120;if(vresp<2&&state==='play'&&st){vresp++;vpick={x:Math.min(st.len-320,Math.round(P.x)+360),done:false,t:0};toastTx='Más adelante hay otro vehículo';toastT=110;}}
     return;}
   if(!opt.inf||state==='final')P.hp--;
   if(state==='final')blood(P.x,P.y-14,14,3.5);
@@ -1965,6 +1966,12 @@ function updatePlay(){
   else if(doorActive()){var dd=false,dk;for(dk=0;dk<PLY.length;dk++){if(!actv(dk))continue;setP(dk);if(inp('down')){dd=true;if(P.onGround&&Math.abs(P.x-doorX())<34){miP=dk;fadeThen(startMini);break;}}}doorDownPrev=dd;}
   forP(function(){moveP(camX+12,gateOn?camX+W-14:st.len-12);});
   camX=Math.max(camX,Math.min(leadX()-250,st.len-W,gateOn?gateX:1e9));
+  /* tramo a toda marcha: la camara avanza sola */
+  if(fsc&&!fsc.done&&state==='play'&&!gateOn&&!bossOn&&!miniOn){
+    if(!fsc.on&&camX>=fsc.x0){fsc.on=true;announce={w:{name:'¡A TODA MARCHA!',txt:'La pantalla avanza sola. No te quedes atrás, disparale a todo lo que aparezca.',col:'#c8102e'},t:240};sfx('alert');
+      var anyV=false;forP(function(){if(P.veh)anyV=true;});if(!anyV)vpick={x:camX+W-110,done:false,t:0};}
+    if(fsc.on){if(camX>=fsc.x1){fsc.on=false;fsc.done=true;toastTx='¡Tramo superado!';toastT=90;}
+      else{camX=Math.min(st.len-W,camX+1.25);fsc.sp--;if(fsc.sp<=0){fsc.sp=44;var ft=pick(st.mix),fe=mkEnemy(ft,camX+W+10);enemies.push(fe);}}}}
   /* tramos bloqueados: hay que despejar una oleada para seguir */
   var gi;
   for(gi=0;gi<gates.length;gi++){var gq=gates[gi];
