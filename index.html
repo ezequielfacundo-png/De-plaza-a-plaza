@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 206 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 207 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1562,6 +1562,8 @@ function spawnBoss(){
   var b={t:'boss',x:st.len-120,base:st.len-120,y:GY,w:64,h:84,hp:Math.round(st.bossHp*3*dif().hp),max:Math.round(st.bossHp*3*dif().hp),cd:70,ph:0,fl:0,tag:st.boss};
   if(stageIdx===5){b.w=156;b.h=138;b.hd=0;b.ks=1.5;}
   var bk=bossSprKey();if(bk){b.spr=bk;b.w=BDIM[bk].w;b.h=BDIM[bk].h;b.bk=bk;if(bk==='bmo')b.y=GY-6;b.ks=BDIM[bk].S||1.5;}
+  var ph0=Math.max(4,Math.round(8*dif().hp));b.pods=[{hp:ph0,max:ph0,fl:0},{hp:ph0,max:ph0,fl:0}];
+  announce={w:{name:'¡Rompé los puntos débiles!',txt:'Disparale a las dos luces rojas del jefe. Mientras estén, no recibe daño.',col:'#c8102e'},t:230};
   enemies.push(b);
   if(stageIdx===3&&b.bk==='bmo'){
     b.tag='El mosquito del paludismo';SPRN['El paludismo']='bmo';
@@ -1578,8 +1580,19 @@ function nearestFoe(x,y,rng){
     var dx=e.x-x,dy=(e.y-e.h/2)-y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=e;}}
   return best;
 }
+/* puntos debiles de los jefes: hay que romperlos antes de poder dañar al jefe */
+function podPos(e,q){var sg=(P&&P.x<e.x)?-1:1;return q===0?{x:e.x+sg*e.w*0.26,y:e.y-e.h*0.52}:{x:e.x-sg*e.w*0.03,y:e.y-e.h*0.86};}
+function podsUp(e){return !!(e.t==='boss'&&e.pods&&(e.pods[0].hp>0||e.pods[1].hp>0));}
+function podStrike(e,x,y,dmg){var q,best=-1,bd=1e9;
+  for(q=0;q<2;q++){var pd=e.pods[q];if(pd.hp<=0)continue;var pp=podPos(e,q),d=(x==null)?(q===0?0:1):Math.hypot(pp.x-x,pp.y-y);if(d<bd){bd=d;best=q;}}
+  if(best<0)return;var pd2=e.pods[best],pp2=podPos(e,best);
+  pd2.hp-=dmg;pd2.fl=5;sfx('bosshit');expl.push({x:x==null?pp2.x:x,y:y==null?pp2.y:y,r:1,mr:9,c:'#ffd24a'});
+  if(pd2.hp<=0){expl.push({x:pp2.x,y:pp2.y,r:3,mr:26,c:'#f6a04a'});sfx('bossdie');shake=Math.max(shake,4);
+    if(!podsUp(e))announce={w:{name:'¡Punto débil expuesto!',txt:'Ahora sí: castigalo hasta derribarlo.',col:'#c8102e'},t:200};}
+}
 function convert(e){
   if(e.t==='boss'&&e.tr>0)return;
+  if(e.t==='boss'&&podsUp(e)){podStrike(e,null,null,1);e.fl=4;return;}
   if(e.t==='boss'||e.t==='flag'){e.hp-=1;e.fl=4;sfx('bosshit');if(e.hp<=0)killE(e);return;}
   if(e.t==='carrier'){e.hp-=2;e.fl=4;if(e.hp<=0)killE(e);return;}
   if(e.conv)return;
@@ -1598,6 +1611,7 @@ function meleeP(){
   P.mT=12;P.mK=kick?1:0;P.cd=kick?(up?17:13):(up?14:10);
   for(i=0;i<enemies.length;i++){e=enemies[i];
     if(e.hp>0&&!(e.tr>0)&&!(e.conv>0)&&hit(bx,ebox(e))){
+      if(podsUp(e)){podStrike(e,null,null,3);e.fl=5;n++;continue;}
       var big=(e.t==='boss'||e.big);
       e.hp-=big?(up?3:2):(up?4:3);e.fl=5;n++;
       if(!big&&e.hp>0)e.x+=P.face*12;
@@ -1946,6 +1960,7 @@ function updatePlay(){
     for(j=0;j<enemies.length;j++){e=enemies[j];
       if(e.hp>0&&!(e.tr>0)&&!(e.van>0)&&hit(bb,ebox(e))){
         if(e.shield>0){expl.push({x:b.x,y:b.y,r:1,mr:9,c:'#ffffff'});sfx('hit');gone=true;break;}
+        if(podsUp(e)){podStrike(e,b.x,b.y,b.dmg||1);gone=true;break;}
         if(b.hit){if(b.hit.indexOf(e)>=0)continue;b.hit.push(e);}
         if(e.t==='carrier'&&b.k==='base'&&false){}
         e.hp-=(e.t==='boss'?1:(b.dmg||1));e.fl=4;
@@ -4351,6 +4366,11 @@ function drawEnemy(e){
   if(e.t==='flag'){drawFlag(e,sx);return;}
   if(e.t==='boss'){
     drawBoss(e,sx,col);
+    if(e.pods){for(var pq=0;pq<2;pq++){var pd=e.pods[pq];if(pd.hp<=0)continue;if(pd.fl>0)pd.fl--;var pp=podPos(e,pq),ppx=pp.x-camX,pul=0.6+0.4*Math.sin(frame/6+pq*2);
+      ctx.save();ctx.globalAlpha=0.35*pul;ctx.fillStyle='#ff3b3b';ctx.beginPath();ctx.arc(ppx,pp.y,17,0,6.3);ctx.fill();ctx.globalAlpha=1;
+      ctx.fillStyle=pd.fl>0?'#ffffff':'#e02020';ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.arc(ppx,pp.y,9,0,6.3);ctx.fill();ctx.stroke();
+      ctx.strokeStyle='#fff3c0';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(ppx-5,pp.y);ctx.lineTo(ppx+5,pp.y);ctx.moveTo(ppx,pp.y-5);ctx.lineTo(ppx,pp.y+5);ctx.stroke();
+      ctx.fillStyle='rgba(15,18,36,.8)';ctx.fillRect(ppx-10,pp.y+12,20,3);ctx.fillStyle='#ffd24a';ctx.fillRect(ppx-10,pp.y+12,20*Math.max(0,pd.hp)/pd.max,3);ctx.restore();}}
     var bo=((stageIdx===5)?(foeOn('cow')?-12:-26):(e.bk?(112-BDIM[e.bk].h-18+(e.bk==='bmo'?-8:0)):0))+(miniOn?-36:0);
     rr(sx-30,e.y-112+bo,60,7,3,'#fff',INK);
     ctx.fillStyle='#e07b7b';ctx.fillRect(sx-29,e.y-111+bo,58*(Math.max(0,e.hp)/e.max),5);
