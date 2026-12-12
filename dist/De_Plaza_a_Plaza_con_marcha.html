@@ -107,7 +107,7 @@ noscript{display:block;padding:20px;text-align:center}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 205 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 206 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -3721,6 +3721,9 @@ function cimg(k){if(!CIMG[k]){var im=new Image();im.onload=function(){try{drawPr
 function melOn(ch){var c=CHR[ch];return !!(c&&c.nm&&CHMM[c.nm]&&cimg(c.nm).complete);}
 function charOn(ch){var c=CHR[ch];if(!c)return false;var im=cimg(c.k);return im.complete&&im.naturalWidth>0;}
 /* protagonista: sprites dibujados (caminar, saltar, disparar, agacharse) */
+/* pistola y escopeta: un solo disparo por tiro (destello, retroceso, vuelve); la ametralladora repite */
+function shootFi(c,S){var sh=c.shoot,ph=14-(S.shoot||0);if(S.gun!=='pi'&&S.gun!=='sg')return sh[Math.floor(frame/3)%sh.length];
+  var dur=(S.gun==='sg')?[4,9]:[3,6];return ph<dur[0]?sh[1%sh.length]:(ph<dur[1]?sh[2%sh.length]:sh[0]);}
 function drawHero(x,y,face,moving,ax,ay,S,ch){
   S=S||{};var rz=!!S.rayo;if(rz){S=Object.assign({},S,{shoot:0});ax=0;ay=0;}var c=CHR[ch||0],ck=(S.gun==='pi'?c.kp:(S.gun==='sg'?c.ks:c.k))||c.k,mm=CHM[ck],fi,k=0.78*mz(),m,fl=0;
   if(S.mel&&melOn(ch||0)){
@@ -3742,7 +3745,7 @@ function drawHero(x,y,face,moving,ax,ay,S,ch){
     ctx.restore();ctx.imageSmoothingEnabled=false;return;
   }
   else if(moving&&!S.air&&S.shoot>0&&Math.abs(ay||0)<0.5){
-    var wm3=mm[c.walk[Math.floor(frame/5)%c.walk.length]],sm3=mm[c.shoot[Math.floor(frame/3)%c.shoot.length]],ci4=cimg(ck),cH3=wm3[3]*0.33;
+    var wm3=mm[c.walk[Math.floor(frame/5)%c.walk.length]],sm3=mm[shootFi(c,S)],ci4=cimg(ck),cH3=wm3[3]*0.33;
     ctx.fillStyle='rgba(10,12,28,.38)';ctx.beginPath();ctx.ellipse(x,y+1,13*mz(),3*mz(),0,0,6.3);ctx.fill();
     ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(x,y);ctx.scale(face,1);
     ctx.drawImage(ci4,wm3[0],wm3[1]+wm3[3]-cH3,wm3[2],cH3,-wm3[4]*k,-cH3*k,wm3[2]*k,cH3*k);
@@ -3753,7 +3756,7 @@ function drawHero(x,y,face,moving,ax,ay,S,ch){
   else if(S.air)fi=(S.vy<0)?c.up:c.down;
   else if(moving&&S.shoot>0&&Math.abs(ay||0)<0.5){fi=c.walk[Math.floor(frame/5)%c.walk.length];fl=1;}
   else if(moving)fi=c.walk[Math.floor(frame/5)%c.walk.length];
-  else if(S.shoot>0&&Math.abs(ay||0)<0.5)fi=c.shoot[Math.floor(frame/3)%c.shoot.length];
+  else if(S.shoot>0&&Math.abs(ay||0)<0.5)fi=shootFi(c,S);
   else if(moving)fi=c.walk[Math.floor(frame/5)%c.walk.length];
   else fi=c.idle;
   m=mm[fi];
