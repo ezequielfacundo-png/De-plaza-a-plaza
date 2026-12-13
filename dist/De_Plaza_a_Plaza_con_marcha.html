@@ -1034,7 +1034,7 @@ function pollPad(){
   var G=[gp,gp2],st0=false,dn0=false,mb0=false,mb1=false,cnt=0,gk;for(gk=0;gk<2;gk++){G[gk].left=G[gk].right=G[gk].jump=G[gk].fire=G[gk].up=G[gk].down=false;}
   if(pads){for(var i=0;i<pads.length;i++){var g=pads[i];if(!g||!g.connected)continue;var T=(opt.pl===2&&cnt>0)?1:0,gg=G[T];cnt++;
     var ax=g.axes[0]||0,ay=g.axes[1]||0,bt=function(n){return g.buttons[n]&&g.buttons[n].pressed;};
-    if(bt(8)){if(!popeH[i]){popeH[i]=true;callPope();}}else popeH[i]=false;
+    if(bt(8)){if(!popeH[i]){popeH[i]=true;if((state==='play'||state==='final')&&PLY[T]&&!NET.role)cycleGun(T);}}else popeH[i]=false;
     var ax2=g.axes[2]||0,ay2=g.axes[3]||0,hat=g.axes.length>9?g.axes[9]:3.3;
     if(g.mapping!=='standard'){
       if(Math.abs(ax)<0.4&&Math.abs(ay)<0.5){ax=ax2;ay=ay2;}
@@ -2099,8 +2099,8 @@ function drawAmmo(q,x,y,barOnly){var g=gunOf(q),n=ammoOf(q,g),m=MAG[g],pw=(g==='
    - el enemigo se sacude con cada impacto
    - al morir sale volando segun el arma (la escopeta lo revolea y voltea a otros)
    - la pantalla se frena un instante con los golpes fuertes (escopeta, piñas)
-   - cosas del escenario que se rompen: barriles, tanques de nafta, cajones, carteles y vidrieras
-   ?impacto=no apaga sacudida, vuelo y freno (para comparar). ?rompibles=no saca las cosas que se rompen. */
+   (v251: se sacaron las cosas del escenario que se rompian)
+   ?impacto=no apaga sacudida, vuelo y freno (para comparar). */
 var hstop=0,hsCd=0,flung=[],kbD=0,kbP=0;
 var SINIMP=/[?&]impacto=no/.test(location.search),SINCERCA=/[?&]cerca=no/.test(location.search),VUELAN=false,SINBARR=/[?&]barrida=no/.test(location.search);
 function kbSet(d,p){kbD=d;kbP=p;}
@@ -2666,7 +2666,8 @@ function updatePlay(){
   if(clearT>0){clearT--;if(clearT===0){showStageCard();}}
   var alive=0,pk;
   for(pk=0;pk<PLY.length;pk++){var q=PLY[pk];
-    if(!q.out&&q.hp<=0){q.out=true;q.oT=0;if(PLY.length>1){sfx('hurt');blood(q.x,q.y-14,18,3.2);}}
+    if(!q.out&&q.hp<=0){q.out=true;q.oT=0;q.veh=null;q.sl=0;if(PLY.length>1){sfx('hurt');dust(q.x,GY-4,14);expl.push({x:q.x,y:q.y-16,r:2,mr:22,c:'#f6f1e4'});}}
+    if(q.out&&PLY.length>1&&state==='play'&&!miniOn)vuelveTick(q,pk);
     if(!q.out)alive++;}
   if(alive===0&&state==='play'){state='over';showOv('<span class="tag">Etapa '+st.n+'</span><h2>Te derribaron</h2><p>Los obstáculos pudieron más esta vez. En la historia, cada derecho costó insistir muchas veces.</p>'+(ghostMsg?'<p><b>'+ghostMsg+'</b></p>':'')+'<button class="go" data-act="retry">Reintentar etapa</button>');}
 }
@@ -3148,7 +3149,7 @@ function dlHtml(){
   return h+'</div></details>';
 }
 function plHtml(){return '<div style="margin-top:6px"><b>Jugadores</b></div><div class="chips">'+chip('pl:1','1 jugador',opt.pl!==2)+chip('pl:2','2 jugadores · misma pantalla',opt.pl===2)+'</div>'+
- '<div class="ctrlhelp"><b>Con 2 jugadores</b> (en compu o tablet con teclado, o con joysticks): el <b>jugador 1</b> usa las <b>flechas</b>, dispara con <b>Ctrl derecho</b>, <b>Shift derecho</b>, <b>M</b> o <b>.</b> (punto) y cambia entre arma y golpe con <b>N</b>. El <b>jugador 2</b> usa <b>A D W S</b>, dispara con <b>F</b>, <b>G</b>, <b>C</b> o <b>Shift izquierdo</b>, también salta con <b>Espacio</b> y cambia arma/golpe con <b>V</b>. Sirven <b>dos joysticks</b> (el primero que se conecta es el jugador 1) o <b>un joystick y un teclado</b>. Peroncito juega junto a Evita. Si uno cae, el otro sigue; la etapa se pierde cuando caen los dos. La escena final de 1955 se juega de a uno. Se aplica al empezar una etapa.</div>';}
+ '<div class="ctrlhelp"><b>Con 2 jugadores</b> (en compu o tablet con teclado, o con joysticks): el <b>jugador 1</b> usa las <b>flechas</b>, dispara con <b>Ctrl derecho</b>, <b>Shift derecho</b>, <b>M</b> o <b>.</b> (punto) cambia de arma con <b>L</b>, recarga con <b>K</b> y cambia entre arma y golpe con <b>N</b>. El <b>jugador 2</b> usa <b>A D W S</b>, dispara con <b>F</b>, <b>G</b>, <b>C</b> o <b>Shift izquierdo</b>, también salta con <b>Espacio</b>, cambia de arma con <b>Q</b>, recarga con <b>R</b> y cambia arma/golpe con <b>V</b>. Con los dos, agachado + saltar hace la barrida. En el joystick, <b>Select</b> cambia de arma. Sirven <b>dos joysticks</b> (el primero que se conecta es el jugador 1) o <b>un joystick y un teclado</b>. Peroncito juega junto a Evita. Si uno cae, el otro sigue y a los 8 segundos el que cayó vuelve al lado de su compañero; la etapa se pierde solo si caen los dos a la vez. La escena final de 1955 se juega de a uno. Se aplica al empezar una etapa.</div>';}
 function chip(act,label,on){return '<button class="chip'+(on?' sel':'')+'" data-act="'+act+'">'+label+'</button>';}
 function optionsHtml(){
   var h='<span class="tag">Opciones</span><h2>Ajustes del juego</h2>';
@@ -4763,7 +4764,14 @@ function drawPlayer(){
   if(P.pipe>0){var pxx=P.x-camX,pyy=P.y+(P.veh?P.veh.dy:0)-(P.duck?18:34)*hsc(),sw=(P.mT>0)?(12-P.mT)/12:-1,ang=(sw<0)?-1.25:(-1.4+sw*2.3);
     ctx.save();ctx.translate(pxx+P.face*9*hsc(),pyy);ctx.scale(P.face,1);ctx.rotate(ang);ctx.fillStyle='#8f98a6';ctx.strokeStyle=INK;ctx.lineWidth=1.6;ctx.beginPath();ctx.rect(0,-2.5,32,5);ctx.fill();ctx.stroke();ctx.fillStyle='#d6dbe3';ctx.fillRect(2,-1.5,28,1.6);ctx.restore();}
 }
-function drawFallen(q){
+/* v253: con 2 jugadores, el que cae vuelve a los 8 segundos al lado del compañero */
+var VUELVE=480;
+function vuelveTick(q,k){var o=PLY[k^1];if(!o||isOut(o))return;q.oT=(q.oT||0)+1;if(q.oT<VUELVE)return;
+  q.out=false;q.hp=5;q.inv=150;q.veh=null;q.sl=0;q.rl=0;q.melee=false;q.face=o.face;
+  q.x=Math.max(camX+24,Math.min(camX+W-24,o.x-(o.face||1)*30));q.y=GY-150;q.vy=0;q.vx=0;q.onGround=false;
+  sfx('pick');toastTx='¡Volvió '+(((q.ch||0)&1)?'Evita':'Peroncito')+'!';toastT=90;}
+function nomJ(q){return ((q.ch||0)&1)?'Evita':'Peroncito';}
+function drawFallen(q){if(PLY.length>1)return;
   var x=q.x-camX;ctx.save();ctx.globalAlpha=0.6;ctx.translate(x,GY-9);ctx.rotate(q.face>0?-Math.PI/2:Math.PI/2);
   person(0,0,q.face,false,null,null,PL[((q.ch||0))&1]||PL[0]);ctx.restore();
   ctx.fillStyle='rgba(143,29,34,.8)';ctx.beginPath();ctx.ellipse(x,GY-1,16,3,0,0,6.3);ctx.fill();
@@ -4772,10 +4780,14 @@ function drawPlayers(){
   for(var k=0;k<PLY.length;k++){
     if(miniOn&&k!==miP)continue;
     setP(k);
-    if(P.out)drawFallen(P);else drawPlayer();
+    if(P.out)drawFallen(P);else{drawPlayer();if(PLY.length===2&&state==='play')drawTagJ(P,k);}
   }
   setP(miniOn?miP:0);
 }
+function drawTagJ(q,k){var x=q.x-camX,y=q.y-82*mz()*hsc()+(q.veh?q.veh.dy||0:0)-(q.duck?-12:0),c=k?'#3f6fb8':'#c25a5a';
+  ctx.save();ctx.globalAlpha=(q.inv>0&&Math.floor(frame/5)%2)?0.45:0.85;ctx.fillStyle=c;ctx.strokeStyle='rgba(246,241,228,.95)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(x-9,y-12);ctx.lineTo(x+9,y-12);ctx.lineTo(x+9,y-3);ctx.lineTo(x+3,y-3);ctx.lineTo(x,y+1);ctx.lineTo(x-3,y-3);ctx.lineTo(x-9,y-3);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('J'+(k+1),x,y-5);ctx.restore();}
 function wicon(k,x,y,r,rot){
   ctx.save();ctx.translate(x,y);if(rot)ctx.rotate(rot);ctx.lineWidth=1.3;ctx.strokeStyle=INK;
   if(k==='aguinaldo'){ctx.fillStyle='#f3cf5e';ctx.beginPath();ctx.moveTo(0,-r);ctx.lineTo(r*0.95,r*0.7);ctx.lineTo(-r*0.95,r*0.7);ctx.closePath();ctx.fill();ctx.stroke();}
@@ -5152,11 +5164,13 @@ function drawShots(){
     ctx.strokeStyle='#e0a47e';ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;}
 }
 function heartsOf(q){var h='';if(opt.inf&&stageIdx!==6)return '♥ ∞';for(var i=0;i<10;i++)h+=(i<q.hp?'♥':'♡');return h;}
+var HUDX2=200;
 function drawHUD(){
   var two=PLY.length===2;
   if(stageIdx===9){rr(4,3,246,46,10,'rgba(18,16,28,.72)',null);rr(W-206,5,200,22,8,'rgba(18,16,28,.72)',null);}
-  ctx.font='bold 17px DM Sans, sans-serif';ctx.fillStyle='#c25a5a';ctx.fillText((two?'1 ':'')+heartsOf(PLY[0]),10,22);
-  if(two){var h2='2 '+heartsOf(PLY[1]);ctx.lineWidth=3;ctx.strokeStyle='rgba(246,241,228,.9)';ctx.strokeText(h2,10,80);ctx.fillStyle='#3f6fb8';ctx.fillText(h2,10,80);}
+  ctx.font='bold 17px DM Sans, sans-serif';ctx.fillStyle='#c25a5a';ctx.fillText((two?'1 ':'')+(two&&PLY[0].out?'':heartsOf(PLY[0])),10,22);
+  if(two){var X2=HUDX2;ctx.save();var h2='2 '+(PLY[1].out?'':heartsOf(PLY[1]));ctx.lineWidth=3;ctx.strokeStyle='rgba(246,241,228,.9)';ctx.strokeText(h2,X2,22);ctx.fillStyle='#3f6fb8';ctx.fillText(h2,X2,22);ctx.restore();
+    for(var jo=0;jo<2;jo++){var qo=PLY[jo];if(!qo.out)continue;var vt=nomJ(qo)+' vuelve en '+Math.max(1,Math.ceil((VUELVE-(qo.oT||0))/60))+' s';ctx.save();ctx.font='bold 11px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText(vt,(jo?X2:10)+19,21);ctx.fillStyle='#f6f1e4';ctx.fillText(vt,(jo?X2:10)+18,20);ctx.restore();}}
   ctx.font='bold 11px DM Sans, sans-serif';ctx.fillStyle=INK;
   if(stageIdx===9){
     ctx.fillStyle='#f6f1e4';
@@ -5174,8 +5188,12 @@ function drawHUD(){
     ctx.textAlign='right';ctx.font='bold 12px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('PUNTOS '+score,W-9,83);ctx.fillStyle='#ffe58a';ctx.fillText('PUNTOS '+score,W-10,82);
     if(combo>=2){var cm=Math.min(5,1+Math.floor(combo/5));ctx.font='bold 14px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('COMBO '+combo+'  x'+cm,W-9,101);ctx.fillStyle=(cm>=3?'#ff7a4a':'#f6f1e4');ctx.fillText('COMBO '+combo+'  x'+cm,W-10,100);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(W-70,105,60*Math.min(1,comboT/200),3);}
     ctx.restore();
+    if(two&&!NET.role){for(var jh=0;jh<2;jh++){var qh=PLY[jh],xh=jh?HUDX2:10,gt=(jh?'Q':'L')+' · '+(qh.melee?(((qh.ch||0)&1)?'Patada':'Piña'):GUNS[gunOf(qh)].n);if(qh.out)continue;
+      ctx.save();ctx.textAlign='left';ctx.font='bold 10px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText(gt,xh+1,63);ctx.fillStyle='#f6f1e4';ctx.fillText(gt,xh,62);ctx.restore();
+      if(!qh.melee)drawAmmo(qh,xh,68);else if(qh.rl>0)drawAmmo(qh,0,0,true);}}
+    else{
     ctx.save();ctx.textAlign='left';ctx.font='bold 10px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Q · '+GUNS[gunOf(P)].n,11,63);ctx.fillStyle='#f6f1e4';ctx.fillText('Q · '+GUNS[gunOf(P)].n,10,62);ctx.restore();
-    if(P&&!P.melee)drawAmmo(P,10,68);if(PLY.length===2&&PLY[1]&&PLY[1]!==P&&PLY[1].rl>0)drawAmmo(PLY[1],0,0,true);if(PLY.length===2&&PLY[0]&&PLY[0]!==P&&PLY[0].rl>0)drawAmmo(PLY[0],0,0,true);
+    if(P&&!P.melee)drawAmmo(P,10,68);if(PLY.length===2&&PLY[1]&&PLY[1]!==P&&PLY[1].rl>0)drawAmmo(PLY[1],0,0,true);if(PLY.length===2&&PLY[0]&&PLY[0]!==P&&PLY[0].rl>0)drawAmmo(PLY[0],0,0,true);}
     if(gunMsg.t>0&&P){gunMsg.t--;ctx.save();ctx.textAlign='center';ctx.font='bold 12px DM Sans, sans-serif';ctx.globalAlpha=Math.min(1,gunMsg.t/25);var gx=P.x-camX,gy=P.y-82;var gw=ctx.measureText(gunMsg.tx).width+14;rr(gx-gw/2,gy-12,gw,17,6,'rgba(255,248,230,.94)',INK);ctx.fillStyle=INK;ctx.fillText(gunMsg.tx,gx,gy);ctx.restore();}
     if(P.wt>0&&WEAPONS[P.wp==='cruz'?'sanitario':P.wp]){var wk=P.wp==='cruz'?'sanitario':P.wp;var wtx=WEAPONS[wk].name+' · '+Math.ceil(P.wt/60)+' s';ctx.fillStyle=INK;ctx.fillText(wtx,W-10,50);wicon(wk,W-10-ctx.measureText(wtx).width-12,46,5);}
     if(PLY.length===2){var q2=PLY[1];ctx.fillStyle=INK;ctx.font='bold 11px DM Sans, sans-serif';
@@ -5783,7 +5801,7 @@ window.addEventListener('keydown',function(e){
     else if(kc(e)==='Digit2'||kc(e)==='Numpad2')qPick(1);
     else if(kc(e)==='Digit3'||kc(e)==='Numpad3')qPick(2);
   }
-  if(!e.repeat&&(state==='play'||state==='final')){var kv=kc(e);if(kv==='KeyB'&&state==='play')callPope();if(kv==='KeyR'&&!NET.role&&PLY[0])startRl(PLY[0]);if(kv==='KeyQ'&&!NET.role)cycleGun(0);else if(kv==='KeyO'&&PLY.length===2&&!NET.role)cycleGun(1);if(PLY.length===2&&!NET.role){if(kv==='KeyV')toggleMelee(1);else if(kv==='KeyN'||kv==='Comma')toggleMelee(0);}else if(kv==='KeyV')toggleMelee(0);}
+  if(!e.repeat&&(state==='play'||state==='final')){var kv=kc(e);if(kv==='KeyB'&&state==='play')callPope();var dos=(PLY.length===2&&!NET.role);if(dos){if(kv==='KeyR'&&PLY[1])startRl(PLY[1]);if(kv==='KeyQ')cycleGun(1);if(kv==='KeyK'&&PLY[0])startRl(PLY[0]);if(kv==='KeyL')cycleGun(0);}else{if(kv==='KeyR'&&!NET.role&&PLY[0])startRl(PLY[0]);if(kv==='KeyQ'&&!NET.role)cycleGun(0);}if(PLY.length===2&&!NET.role){if(kv==='KeyV')toggleMelee(1);else if(kv==='KeyN'||kv==='Comma')toggleMelee(0);}else if(kv==='KeyV')toggleMelee(0);}
   keys[kc(e)]=true;
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(kc(e))>=0&&ov.style.display==='none')e.preventDefault();
 });
