@@ -18,6 +18,14 @@ Juego de historia argentina para el celular y la compu, al estilo de los clásic
 
   Cuando el cargador se vacía, el arma recarga sola (aparece «RECARGANDO» arriba del personaje). También recarga si dejás de tirar un ratito, o con la tecla R. Las balas que quedan se ven abajo del nombre del arma.
 
+- **Enemigos que piden otra arma:** en cada nivel aparecen tres enemigos especiales, con un cartelito arriba que dice qué arma conviene (titila si tenés otra). La primera vez que aparece cada uno, un aviso explica cómo vencerlo. Primero sale uno de cada, separados, y en los niveles de más adelante salen más.
+
+  | Enemigo | Qué hace | Cómo se vence |
+  |---|---|---|
+  | Con escudo de chapa | Camina despacio con un escudo adelante. De frente, las balas le rebotan. | Con la escopeta (rompe el escudo), con una granada, o saltándolo y tirándole por la espalda mientras se da vuelta. |
+  | Tirador de lejos | Se queda lejos y retrocede si te acercás. Apunta con una línea roja y tira un tiro rápido. Tiene casco. | Con la pistola: solo le entran los tiros fuertes. Cuando ves la línea roja, saltá o agachate. |
+  | Patota | Un grupo rápido que entra por los dos lados. Cada impacto les saca uno solo y el de adelante tapa a los de atrás. | Con la ametralladora, que además los frena con la ráfaga. La escopeta de cerca también sirve. |
+
 - **Potenciadores:** cápsulas voladoras que, al romperlas, sueltan un arma temporal (unos 16 segundos) con un concepto histórico detrás. Solo cambian lo que tira la ametralladora: la pistola y la escopeta tiran siempre lo suyo. Para probar el juego sin ningún potenciador (ni estrellas ni rayo), agregá `?potenciadores=no` al link.
 
   | Potenciador | Arma |

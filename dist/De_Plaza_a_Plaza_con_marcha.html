@@ -609,6 +609,7 @@ function boomGren(g){
   for(i=enemies.length-1;i>=0;i--){e=enemies[i];if(e.hp<=0||e.conv)continue;
     var dx=e.x-g.x,dy=(e.y-e.h/2)-g.y;if(dx*dx+dy*dy>R*R+(e.w*e.w)/4)continue;
     if(e.t==='boss'){if(podsUp(e))podStrike(e,null,null,4);else{e.hp-=6;e.fl=5;if(e.hp<=0)killE(e);}continue;}
+    if(e.esp==='esc'&&e.shd>0)espBreak(e);
     e.hp-=7;e.fl=6;e.x+=(dx>0?1:-1)*10;if(e.hp<=0){killE(e);}
   }
 }
@@ -633,6 +634,117 @@ var beams=[],carrierT=300,announce=null,rzDone=false,shells=[];
 /* ?rayo=onda: el rayo peronizador sale como ondas expansivas (para comparar) */
 var RZONDA=/[?&]rayo=onda/.test(location.search);
 /* cargadores: cada arma tiene sus balas y recarga sola cuando se vacia (o con R) */
+/* v238: enemigos que piden un arma distinta.
+   esc = con escudo de chapa (solo lo rompe la escopeta; por la espalda entra todo),
+   tir = tirador de lejos con casco (solo le entran los tiros fuertes: la pistola),
+   pat = patota que se viene encima de los dos lados (la ametralladora). */
+var ESP={
+ esc:{g:'sg',b:'ESCOPETA',c:'#c0392b',w:{name:'¡Escudo de chapa!',txt:'De frente las balas le rebotan. Rompelo con la ESCOPETA (Q cambia de arma) o saltalo y tirale por la espalda mientras se da vuelta.',col:'#c0392b'}},
+ tir:{g:'pi',b:'PISTOLA',c:'#2e6fb0',w:{name:'¡Tirador de lejos!',txt:'Tiene casco: la ametralladora le rebota. Bajalo con la PISTOLA, que pega fuerte y llega lejos. Cuando aparece la línea roja, saltá o agachate.',col:'#2e6fb0'}},
+ pat:{g:'mg',b:'AMETRALLADORA',c:'#c98a10',w:{name:'¡Se viene la patota!',txt:'Son muchos, rápidos y entran por los dos lados. Barrelos con la AMETRALLADORA antes de que te rodeen.',col:'#c98a10'}}
+};
+var espSeen={};
+function espPlan(){
+  if(!st||stageIdx===9)return;
+  var o=Math.max(0,ORDER.indexOf(stageIdx)),L=st.len,a=Math.round(L*0.1),z=L-W-520,k,j,n,x;
+  /* primero uno de cada, separados, para aprender; despues mas y mezclados */
+  var first=[['esc',0.14],['tir',0.24],['pat',0.36]];
+  for(k=0;k<3;k++)spawns.push({x:Math.round(L*first[k][1])+rint(-80,80),t:'walker',esp:first[k][0],done:false});
+  var cnt={esc:1+Math.floor(o/4),tir:Math.floor((o+1)/4),pat:Math.floor((o+1)/6)};
+  for(k in cnt)for(j=0;j<cnt[k];j++){x=Math.round(L*0.42+Math.random()*(z-L*0.42));spawns.push({x:x,t:'walker',esp:k,done:false});}
+}
+function espSpawn(k,x){
+  if(!espSeen[k]){espSeen[k]=1;announce={w:ESP[k].w,t:330};sfx('alert');}
+  var e,j;
+  if(k==='pat'){
+    var o=Math.max(0,ORDER.indexOf(stageIdx)),nf=4+Math.min(3,Math.floor(o/4)),nb=(camX>150)?2+(o>=6?1:0):0;
+    for(j=0;j<nf+nb;j++){var bk=j<nb;
+      e=mkEnemy('walker',bk?camX-24-j*30:camX+W+20+(j-nb)*32);
+      e.esp='pat';e.hp=e.max=Math.max(2,Math.round(3*dif().hp));e.spd=(1.5+Math.random()*0.3)*dif().sp;e.lead=(j===nb);enemies.push(e);}
+    return;
+  }
+  e=mkEnemy(k==='tir'?'shooter':'walker',x);e.esp=k;
+  if(k==='esc'){e.shd=e.shdM=Math.max(5,Math.round(8*dif().hp));e.sf=(P&&P.x<e.x)?-1:1;e.hp=e.max=Math.max(3,Math.round(5*dif().hp));}
+  else{e.hp=e.max=Math.max(4,Math.round(6*dif().hp));e.cd=rint(40,80);}
+  enemies.push(e);
+}
+function espTick(e){
+  var d=(P.x<e.x)?-1:1;
+  if(e.esp==='esc'){
+    if(e.shd>0){ /* se da vuelta despacio: es la ventana para tirarle por la espalda */
+      if(d!==e.sf){e.turn=(e.turn||0)+1;if(e.turn>48){e.sf=d;e.turn=0;}}else e.turn=0;}
+    if(e.stun>0){e.stun--;return;}
+    if(e.turn>0)return;
+    e.x+=d*(e.shd>0?0.5:0.8)*dif().sp;return;
+  }
+  if(e.esp==='pat'){if(e.stg>0){e.stg--;return;}e.x+=d*e.spd;return;}
+  if(e.esp==='tir'){
+    /* se queda lejos: si te acercas, retrocede; apunta con una linea roja y tira un tiro rapido */
+    if(e.x<=camX+W-18)e.inS=1;
+    var side=(e.x>=P.x)?1:-1,tx=Math.max(camX+40,Math.min(camX+W-30,P.x+side*300));
+    if(!(e.aim>0)){var dx=tx-e.x;if(Math.abs(dx)>4)e.x+=(dx>0?1:-1)*Math.min(1.15,Math.abs(dx));}
+    if(e.inS)e.x=Math.max(camX+16,Math.min(camX+W-16,e.x));
+    if(e.aim>0){
+      e.aim--;if(e.aim>18){e.ax=P.x;e.ay=P.y-(P.duck?10:22)*mz();}
+      if(e.aim===0){var oy=e.y-e.h*0.86;ebullet(e.x+d*10,oy,e.ax,e.ay,5.4*dif().bsp,0);var tb=ebullets[ebullets.length-1];if(tb){tb.r=3;}sfx('pistol');e.cd=rint(115,165);}
+    }else if(e.inS){e.cd--;if(e.cd<=0){e.aim=62;e.ax=P.x;e.ay=P.y-22;}}
+  }
+}
+function espRic(b){expl.push({k:'sp',x:b.x,y:b.y,a:Math.atan2(-b.vy,-b.vx)+rnd(-0.6,0.6),r:0,mr:5,c:'#ffffff'});if(frame%3===0)sfx('tink');}
+function espBreak(e){e.shd=0;e.stun=50;e.turn=0;sfx('crack');shake=Math.max(shake,2);
+  var bx=e.x+(e.sf||1)*e.w*0.55;for(var q=0;q<5;q++)expl.push({x:bx+rnd(-6,6),y:e.y-e.h*rnd(0.3,0.9),r:1,mr:rnd(10,18),c:q%2?'#b9c0c7':'#6f7780'});}
+/* devuelve 0: la bala entra normal; 1: rebota y se pierde; 2: la deja seguir sin pegarle */
+function espBlock(e,b){
+  if(b.hit&&b.hit.indexOf(e)>=0)return 2;
+  var dm=(b.dmg||1);if(b.fo&&b.age>b.fo)dm=Math.max(1,dm-1);
+  if(e.esp==='esc'&&e.shd>0){
+    if(b.vx*e.sf>=-0.5)return 0;
+    if(b.k==='pel'||b.k==='sw'){e.shd-=dm;e.sfl=5;expl.push({k:'sp',x:b.x,y:b.y,a:Math.atan2(-b.vy,-b.vx),r:0,mr:6,c:'#fff3c4'});
+      if(e.shd<=0){espBreak(e);return 0;}if(frame%2===0)sfx('tink');
+      if(b.hit){b.hit.push(e);return 2;}return 1;}
+    espRic(b);if(b.k==='sw'){b.hit.push(e);return 2;}return 1;
+  }
+  /* la rafaga frena a la patota; los tiros sueltos no */
+  if(e.esp==='pat'){
+    /* la patota se banca los tiros de a uno: cada impacto saca 1 y el de adelante tapa a los de atras */
+    if(b.k!=='pi'&&b.k!=='pel'&&b.k!=='sw')e.stg=12;
+    e.hp-=1;e.fl=4;hitFx(b,e,1);if(e.hp<=0)killE(e);else sfx('hit');
+    if(b.hit){b.hit.push(e);if(b.k==='sw')return 2;}return 1;
+  }
+  if(e.esp==='tir'&&dm<3){espRic(b);if(b.k==='sw'){b.hit.push(e);return 2;}return 1;}
+  return 0;
+}
+function drawEsp(e,sx){
+  if(e.conv>0)return;
+  var z=(miniOn?MZ:1)*1.2,H=e.h*z,ew=e.w*z,q;
+  if(e.esp==='esc'&&e.shd>0){
+    if(e.sfl>0)e.sfl--;
+    var sf=e.sf||1,shx=sx+sf*ew*0.5,sh=H*0.68,sw=15*z,top=e.y-H*0.86;
+    ctx.save();ctx.translate(shx,top+sh/2);ctx.rotate(sf*0.05);
+    ctx.fillStyle='rgba(10,12,28,.25)';ctx.fillRect(-sw/2+2,-sh/2+2,sw,sh);
+    var g=ctx.createLinearGradient(-sw/2,0,sw/2,0);g.addColorStop(0,e.sfl>0?'#ffffff':'#6d757e');g.addColorStop(0.45,e.sfl>0?'#ffffff':'#c3cad1');g.addColorStop(1,e.sfl>0?'#f0f0f0':'#5d646c');
+    ctx.fillStyle=g;ctx.strokeStyle=INK;ctx.lineWidth=1.6;ctx.beginPath();ctx.rect(-sw/2,-sh/2,sw,sh);ctx.fill();ctx.stroke();
+    ctx.strokeStyle='rgba(27,31,58,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-sw/2,-sh*0.18);ctx.lineTo(sw/2,-sh*0.18);ctx.moveTo(-sw/2,sh*0.2);ctx.lineTo(sw/2,sh*0.2);ctx.stroke();
+    ctx.fillStyle='#3b3f46';for(q=0;q<4;q++){ctx.beginPath();ctx.arc((q%2?1:-1)*sw*0.28,(q<2?-1:1)*sh*0.4,1.1,0,6.3);ctx.fill();}
+    var hp=e.shd/(e.shdM||1);ctx.strokeStyle='#1b1f3a';ctx.lineWidth=1.2;ctx.beginPath();
+    if(hp<0.7){ctx.moveTo(-sw*0.3,-sh*0.42);ctx.lineTo(sw*0.05,-sh*0.1);ctx.lineTo(-sw*0.15,sh*0.05);}
+    if(hp<0.4){ctx.moveTo(sw*0.4,sh*0.1);ctx.lineTo(-sw*0.05,sh*0.28);ctx.lineTo(sw*0.2,sh*0.45);}
+    ctx.stroke();ctx.restore();
+  }
+  if(e.esp==='tir'&&e.aim>0){
+    var d=(P&&P.x<e.x)?-1:1,ox=sx+d*10,oy=e.y-e.h*0.86,tx=e.ax-camX,ty=e.ay,lk=e.aim<=18;
+    ctx.save();ctx.globalAlpha=lk?(Math.floor(frame/3)%2?1:0.55):0.5;ctx.strokeStyle='#e02626';ctx.lineWidth=lk?1.8:1.1;
+    if(!lk)ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(tx,ty);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#ff3b3b';ctx.beginPath();ctx.arc(tx,ty,lk?3.2:2.2,0,6.3);ctx.fill();ctx.restore();
+  }
+  if(e.esp==='tir'){ /* brillo del casco */
+    var gl=0.35+0.35*Math.sin(frame/9+e.ph);ctx.save();ctx.globalAlpha=gl;ctx.fillStyle='#ffffff';ctx.beginPath();ctx.ellipse(sx-2,e.y-H*0.93,4,1.6,-0.4,0,6.3);ctx.fill();ctx.restore();}
+  if(e.esp!=='pat'||e.lead){
+    var E=ESP[e.esp],wr=(gunOf(P)!==E.g),by=e.y-H-10;
+    ctx.save();ctx.font='bold 9px DM Sans, sans-serif';ctx.textAlign='center';var bw=ctx.measureText(E.b).width+12;
+    ctx.globalAlpha=wr?(0.88+0.12*Math.sin(frame/5)):0.95;rr(sx-bw/2,by-11,bw,14,6,E.c,INK);ctx.fillStyle='#ffffff';ctx.fillText(E.b,sx,by);ctx.restore();
+  }
+}
 var MAG={mg:30,pi:10,sg:7},RLT={mg:100,pi:62,sg:95},SINPOT=/[?&]potenciadores=no/.test(location.search);
 function ammoOf(q,g){if(!q.ammo)q.ammo={mg:MAG.mg,pi:MAG.pi,sg:MAG.sg};return q.ammo[g];}
 function startRl(q){var g=gunOf(q);if(q.rl>0||q.melee||ammoOf(q,g)>=MAG[g])return;q.rl=RLT[g];q.rlM=RLT[g];q.rlG=g;sfx(g==='sg'?'rlsg':'rl');}
@@ -710,6 +822,8 @@ function sfx0(n){
     case 'rl':noise(0.05,0.3,'bandpass',2200);tone(320,0.05,'square',0.12,140);noise(0.05,0.32,'bandpass',1500,AC.currentTime+0.32);tone(240,0.06,'square',0.13,100,AC.currentTime+0.32);break;
     case 'rlsg':for(var si3=0;si3<3;si3++){noise(0.04,0.26,'bandpass',1800,AC.currentTime+si3*0.22);tone(260,0.04,'square',0.1,120,AC.currentTime+si3*0.22);}break;
     case 'rld':noise(0.05,0.34,'bandpass',2600);tone(180,0.06,'square',0.16,90);break;
+    case 'tink':tone(2300,0.05,'square',0.07,1700);tone(3400,0.09,'sine',0.06,2900);break;
+    case 'crack':noise(0.3,0.55,'bandpass',1300);tone(260,0.2,'sawtooth',0.18,70);break;
     case 'dry':tone(1400,0.03,'square',0.08,900);break;
     case 'gunsw':noise(0.04,0.3,'bandpass',3000);tone(900,0.05,'square',0.1,500,AC.currentTime+0.05);break;
     case 'rayo':tone(1500,0.22,'sawtooth',0.12,260);tone(900,0.22,'square',0.08,180);break;
@@ -993,6 +1107,7 @@ function startStage(i){
   camX=0;bossOn=false;clearT=0;bannerT=170;fadeA=1;fadeD=-1;fadeCb=null;zoneReset();locT=(i===0||ZBG[i])?260:0;locTx=zname(0,i);
   if(false){for(var x=420;x<st.len-520;x+=rint(380,560)){plats.push({x:x,y:GY-rint(58,80),w:rint(90,130)});}}
   for(var sx=520;sx<st.len-330;sx+=rint(105,170)){spawns.push({x:sx,t:pick(st.mix),done:false});if(Math.random()<0.28)spawns.push({x:sx+rint(40,70),t:pick(st.mix),done:false});}
+  espPlan();
   initL1();L1.fen=[];ghostReset();
   signSeen=[];gates=[{x:Math.round(st.len*0.33),done:false,cur:false},{x:Math.round(st.len*0.66),done:false,cur:false}];gateOn=false;gateX=0;waveN=0;
   allies=[];hostages=[];hostN=0;vpick=null;vresp=0;crates=[];fsc=FSL[ORDER.indexOf(i)+1]?{x0:Math.round(st.len*0.4),x1:Math.round(st.len*0.62),on:false,done:false,sp:30}:null;grens=[];combo=0;comboT=0;forP(function(){P.veh=null;});
@@ -1658,7 +1773,7 @@ function drawFoeFrame(k,fi,x,y,face,fl,al,ks){
   ctx.restore();ctx.imageSmoothingEnabled=false;
 }
 function drawFoeSprite(e,sx){
-  var k=e.spr,face=(P&&P.x<e.x)?-1:1,fi;
+  var k=e.spr,face=(e.esp==='esc'&&e.shd>0&&e.sf)?e.sf:((P&&P.x<e.x)?-1:1),fi;
   ctx.fillStyle='rgba(10,12,28,.34)';ctx.beginPath();ctx.ellipse(sx,GY+1,12,2.6,0,0,6.3);ctx.fill();
   if(NEWK[k]){fi=Math.floor((frame+e.ph*5)/8)%4;if(e.t==='flyer')face=(e.vx<0)?-1:1;}
   else if(e.t==='flyer'&&k==='mosq'){fi=(e.dv>0)?4:Math.floor((frame+e.ph*3)/3)%4;face=(e.fd||((e.vx<0)?-1:1));}
@@ -1782,6 +1897,7 @@ function meleeP(){
   for(i=0;i<enemies.length;i++){e=enemies[i];
     if(e.hp>0&&!(e.tr>0)&&!(e.conv>0)&&hit(bx,ebox(e))){
       if(podsUp(e)){podStrike(e,null,null,3);e.fl=5;n++;continue;}
+      if(e.esp==='esc'&&e.shd>0&&((P.x<e.x)?-1:1)===e.sf){e.shd-=2;e.sfl=5;n++;sfx('tink');if(e.shd<=0)espBreak(e);continue;}
       var big=(e.t==='boss'||e.big);
       if(thrw&&!big&&!e.th){e.th={vx:P.face*7.5,vy:-5.6,t:0,hit:{}};e.gy=e.y;e.fl=6;n++;sfx('bosshit');expl.push({x:e.x,y:e.y-e.h*0.5,r:2,mr:18,c:'#fff3c4'});continue;}
       e.hp-=(big?(up?3:2):(up?4:3))+(P.pipe>0?2:0);e.fl=5;n++;
@@ -2216,7 +2332,7 @@ function updatePlay(){
     announce={w:{name:'¡Llegó el rayo peronizador!',txt:'Sale una sola vez por nivel: rompé la cápsula azul y agarralo.',col:'#6fb6e8'},t:200};sfx('alert');}
   /* spawns */
   for(i=0;i<spawns.length;i++){var s=spawns[i];
-    if(!s.done&&s.x<camX+W+20){s.done=true;enemies.push(mkEnemy(s.t,s.x));}
+    if(!s.done&&s.x<camX+W+20){s.done=true;if(s.esp)espSpawn(s.esp,s.x);else enemies.push(mkEnemy(s.t,s.x));}
   }
   if(!bossOn&&camX>=st.len-W-1)spawnBoss();
   ghostTick();popeTick();
@@ -2234,6 +2350,7 @@ function updatePlay(){
       if(e.hp>0&&!(e.tr>0)&&!(e.van>0)&&hit(bb,ebox(e))){
         if(e.shield>0){expl.push({x:b.x,y:b.y,r:1,mr:9,c:'#ffffff'});sfx('hit');gone=true;break;}
         if(podsUp(e)){podStrike(e,b.x,b.y,b.dmg||1);gone=true;break;}
+        if(e.esp){var ebk=espBlock(e,b);if(ebk===1){gone=true;break;}if(ebk===2)continue;}
         if(b.hit){if(b.hit.indexOf(e)>=0)continue;b.hit.push(e);}
         if(e.t==='carrier'&&b.k==='base'&&false){}
         var dm=(b.dmg||1);if(b.fo&&b.age>b.fo)dm=Math.max(1,dm-1);e.hp-=dm;e.fl=4;hitFx(b,e,dm);
@@ -2269,7 +2386,8 @@ function updatePlay(){
       if(e.x<camX-80){enemies.splice(i,1);}
       continue;
     }
-    if(e.t==='carrier'){if(e.rz){var rtx=camX+W*0.72;if(e.x>rtx)e.x+=e.vx;else e.x=rtx;}else e.x+=e.vx;e.y=e.y0+Math.sin(frame/22+e.ph)*14;}
+    if(e.esp)espTick(e);
+    else if(e.t==='carrier'){if(e.rz){var rtx=camX+W*0.72;if(e.x>rtx)e.x+=e.vx;else e.x=rtx;}else e.x+=e.vx;e.y=e.y0+Math.sin(frame/22+e.ph)*14;}
     else if(e.t==='walker'&&e.sp){
       var dd=Math.abs(P.x-e.x);
       if(e.chg>0){e.chg--;e.x+=e.cdir*5.2;e.x=Math.max(camX+16,Math.min(camX+W-16,e.x));}
@@ -4726,6 +4844,7 @@ function drawEnemyBase(e){
   }
   if(e.conv>0){ctx.globalAlpha=0.55+0.25*Math.sin(frame/5);}
   if(e.spr&&foeOn(e.spr))drawFoeSprite(e,sx);else (ESPR[stageIdx]||ESPR[0])[e.t](sx,e.y,col);
+  if(e.esp)drawEsp(e,sx);
   if(e.conv>0){ctx.globalAlpha=1;ctx.strokeStyle='#6fb6e8';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx,e.y-e.h/2,e.w/2+6,e.h/2+6,0,0,6.3);ctx.stroke();ctx.fillStyle='#6fb6e8';ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('♥',sx,e.y-e.h-14);ctx.textAlign='left';}
   if(e.sp&&e.max){var by2=e.y-e.h*mz()-20;rr(sx-26,by2,52,7,3,'#fff',INK);ctx.fillStyle='#e07b7b';ctx.fillRect(sx-25,by2+1,50*(Math.max(0,e.hp)/e.max),5);ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText(e.tag,sx,by2-4);ctx.textAlign='left';}
   else{ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;
@@ -5160,7 +5279,7 @@ function drawAnnounce(){
   var bh=36+ln.length*14;
   ctx.globalAlpha=a;rr(W/2-bw/2,62,bw,bh,10,'#fff8e6',INK);
   ctx.fillStyle=w.col;ctx.fillRect(W/2-bw/2+2,64,6,bh-4);
-  ctx.fillStyle=INK;ctx.textAlign='center';ctx.font='bold 14px Playfair Display, Georgia, serif';ctx.fillText('¡'+w.name+'!',W/2+4,82);
+  ctx.fillStyle=INK;ctx.textAlign='center';ctx.font='bold 14px Playfair Display, Georgia, serif';ctx.fillText(/^¡/.test(w.name)?w.name:'¡'+w.name+'!',W/2+4,82);
   ctx.font='11px DM Sans, sans-serif';for(q=0;q<ln.length;q++)ctx.fillText(ln[q],W/2+4,99+q*14);ctx.textAlign='left';ctx.globalAlpha=1;
 }
 function drawBanner(t1,t2){
