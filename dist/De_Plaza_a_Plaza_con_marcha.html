@@ -631,7 +631,12 @@ var WKEYS=['aguinaldo','vacaciones','jubilatorio','sanitario'];
 var WTHEME=[['aguinaldo','vacaciones'],['aguinaldo','jubilatorio'],['rayo','vacaciones'],['sanitario','jubilatorio'],['aguinaldo','rayo'],['jubilatorio','sanitario'],['jubilatorio','rayo']];
 var beams=[],carrierT=300,announce=null,rzDone=false,shells=[];
 /* ?rayo=onda: el rayo peronizador sale como ondas expansivas (para comparar) */
-var RZONDA=/[?&]rayo=onda/.test(location.search);if(RZONDA)WEAPONS.rayo.txt='Sale una sola vez por nivel. Durante 5 segundos salen de vos ondas azules que desintegran a todos los obstáculos que tocan.';
+var RZONDA=/[?&]rayo=onda/.test(location.search);
+/* cargadores: cada arma tiene sus balas y recarga sola cuando se vacia (o con R) */
+var MAG={mg:30,pi:10,sg:7},RLT={mg:100,pi:62,sg:95},SINPOT=/[?&]potenciadores=no/.test(location.search);
+function ammoOf(q,g){if(!q.ammo)q.ammo={mg:MAG.mg,pi:MAG.pi,sg:MAG.sg};return q.ammo[g];}
+function startRl(q){var g=gunOf(q);if(q.rl>0||q.melee||ammoOf(q,g)>=MAG[g])return;q.rl=RLT[g];q.rlM=RLT[g];q.rlG=g;sfx(g==='sg'?'rlsg':'rl');}
+function rlTick(){if(P.dryT>0)P.dryT--;if(P.rl>0){if(P.rlG!==gunOf(P)||P.melee){P.rl=0;}else if(--P.rl<=0){ammoOf(P,P.rlG);P.ammo[P.rlG]=MAG[P.rlG];sfx('rld');}}}if(RZONDA)WEAPONS.rayo.txt='Sale una sola vez por nivel. Durante 5 segundos salen de vos ondas azules que desintegran a todos los obstáculos que tocan.';
 /* potenciador al azar: nunca el rayo (sale una sola vez por nivel, aparte) */
 function pickW(){var a=(WTHEME[stageIdx]||WKEYS).filter(function(k){return k!=='rayo';});return pick(a.length?a:WKEYS);}
 var DIFF={easy:{sp:0.8,hp:0.7,bsp:0.8,bomb:58,name:'Fácil'},normal:{sp:1,hp:1,bsp:1,bomb:44,name:'Normal'},hard:{sp:1.2,hp:1.5,bsp:1.2,bomb:34,name:'Difícil'}};
@@ -702,6 +707,10 @@ function sfx0(n){
     case 'pistol':noise(0.09,0.42,'highpass',1100);tone(430,0.1,'square',0.16,110);tone(160,0.14,'sine',0.22,60);break;
     case 'shotgun':noise(0.5,0.85,'lowpass',2100);noise(0.12,0.6,'highpass',700);tone(95,0.4,'sine',0.55,32);tone(190,0.18,'sawtooth',0.22,50);noise(0.9,0.18,'lowpass',420,AC.currentTime+0.05);
       noise(0.05,0.3,'bandpass',2600,AC.currentTime+0.34);tone(150,0.05,'square',0.16,90,AC.currentTime+0.34);noise(0.06,0.34,'bandpass',1900,AC.currentTime+0.5);tone(210,0.05,'square',0.16,120,AC.currentTime+0.5);break;
+    case 'rl':noise(0.05,0.3,'bandpass',2200);tone(320,0.05,'square',0.12,140);noise(0.05,0.32,'bandpass',1500,AC.currentTime+0.32);tone(240,0.06,'square',0.13,100,AC.currentTime+0.32);break;
+    case 'rlsg':for(var si3=0;si3<3;si3++){noise(0.04,0.26,'bandpass',1800,AC.currentTime+si3*0.22);tone(260,0.04,'square',0.1,120,AC.currentTime+si3*0.22);}break;
+    case 'rld':noise(0.05,0.34,'bandpass',2600);tone(180,0.06,'square',0.16,90);break;
+    case 'dry':tone(1400,0.03,'square',0.08,900);break;
     case 'gunsw':noise(0.04,0.3,'bandpass',3000);tone(900,0.05,'square',0.1,500,AC.currentTime+0.05);break;
     case 'rayo':tone(1500,0.22,'sawtooth',0.12,260);tone(900,0.22,'square',0.08,180);break;
     case 'jump':tone(280,0.1,'square',0.09,640);break;
@@ -1828,7 +1837,11 @@ function fireP(){
   P.aimx=dx;P.aimy=dy;P.shootT=14;
   var ox=P.x+dx*10*mz(),oy=P.y-(P.duck?11:22)*mz()+dy*10,base=Math.atan2(dy,dx);
   if(charOn(chOf())){var mzl=muzzle(chOf(),P.duck,dx,dy,gunOf(P));if(mzl){var kk=0.78*mz()*hsc();ox=P.x+P.face*mzl.x*kk;oy=P.y+mzl.y*kk;if(dy===0&&!P.duck)ox=P.x+P.face*mzl.x*kk*0.8;}}
-  var angs=[base],i,w=P.wp||'base',wl=P.wlv||1,nb0=bullets.length,gn=gunOf(P),xd=(P.spread>0?1:0)+((w!=='base'&&wl>=2)?1:0);
+  var gn=gunOf(P);ammoOf(P,gn);
+  if(P.rl>0){if(!(P.dryT>0)){sfx('dry');P.dryT=24;}P.cd=3;return;}
+  if(P.ammo[gn]<=0){startRl(P);P.cd=3;return;}
+  /* los potenciadores solo cambian lo que tira la ametralladora: pistola y escopeta tiran siempre lo suyo */
+  var angs=[base],i,w=(gn==='mg')?(P.wp||'base'):'base',wl=P.wlv||1,nb0=bullets.length,xd=(P.spread>0?1:0)+((w!=='base'&&wl>=2)?1:0);
   if(w==='rayo'){ox=P.x+P.face*11*mz()*hsc();oy=P.y-(P.duck?36:63)*mz()*hsc();}
   if(P.veh)oy+=P.veh.dy*mz();
   if(w==='rayo'){
@@ -1857,8 +1870,10 @@ function fireP(){
     }
     else if(gn==='pi')bullets.push({k:'pi',x:ox,y:oy,vx:c*14,vy:sn*14,life:52,dmg:3,sz:6,pierce:1,hit:[],kb:4});
     else if(gn==='sg'){
-      for(var pj=0;pj<6;pj++){var pa=a+(pj-2.5)*0.075+(Math.random()-0.5)*0.06,pv=10+Math.random()*2.5;
+      /* escopetazo: 5 perdigones y una onda de choque corta que empuja a todos los que tiene delante */
+      for(var pj=0;pj<5;pj++){var pa=a+(pj-2)*0.09+(Math.random()-0.5)*0.06,pv=10+Math.random()*2.5;
         bullets.push({k:'pel',x:ox,y:oy,vx:Math.cos(pa)*pv,vy:Math.sin(pa)*pv,life:15+rint(0,3),dmg:2,sz:5,pierce:0,kb:7,fo:8});}
+      bullets.push({k:'sw',x:ox+c*6,y:oy+sn*6,vx:c*9,vy:sn*9,life:9,dmg:1,sz:34,pierce:99,hit:[],kb:16,a:a});
     }
     else{
       /* ametralladora: la rafaga se abre de a poco si mantenes apretado */
@@ -1867,7 +1882,8 @@ function fireP(){
       P.heat=Math.min(18,(P.heat||0)+3.2);
     }
   }
-  if(xd)for(var bi=nb0;bi<bullets.length;bi++)bullets[bi].dmg=(bullets[bi].dmg||1)+xd;
+  if(xd)for(var bi=nb0;bi<bullets.length;bi++)if(bullets[bi].k!=='sw')bullets[bi].dmg=(bullets[bi].dmg||1)+xd;
+  P.ammo[gn]--;P.idleF=0;if(P.ammo[gn]<=0)startRl(P);
   P.cd=(w==='base')?(gn==='pi'?20:(gn==='sg'?46:7)):({aguinaldo:17,vacaciones:24,jubilatorio:26,cruz:14,sanitario:14}[w]||14);
   sfx(w==='base'?(gn==='pi'?'pistol':(gn==='sg'?'shotgun':'shoot')):'shoot2');
   /* peso: fogonazo, vaina que salta, retroceso y temblor */
@@ -1878,6 +1894,12 @@ function fireP(){
   if(!P.veh)P.x-=P.face*rk*(dy<-0.5?0.25:1)*(P.onGround?1:0.5);
   if(big)shake=Math.max(shake,4);else if(mid)shake=Math.max(shake,1.4);
 }
+/* balas del cargador abajo del nombre del arma, y barra de recarga arriba del personaje */
+function drawAmmo(q,x,y,barOnly){var g=gunOf(q),n=ammoOf(q,g),m=MAG[g],pw=(g==='sg'?6:(g==='pi'?4:2.4)),ph=(g==='sg'?9:(g==='pi'?8:7)),gp=(g==='mg'?1.2:2),j;
+  ctx.save();if(!barOnly){for(j=0;j<m;j++){var xx=x+j*(pw+gp);ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillRect(xx+0.8,y+0.8,pw,ph);ctx.fillStyle=(j<n)?(g==='sg'?'#d84a3a':'#f3d56b'):'rgba(246,241,228,.22)';ctx.fillRect(xx,y,pw,ph);}
+  ctx.font='bold 10px DM Sans, sans-serif';ctx.textAlign='left';var tx=n+' / '+m,tx0=x+m*(pw+gp)+5;ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText(tx,tx0+1,y+ph);ctx.fillStyle=(n===0?'#ff7a4a':'#f6f1e4');ctx.fillText(tx,tx0,y+ph-1);}
+  if(q.rl>0){var px=q.x-camX,py=q.y-92*mz(),bw=46,pr=1-q.rl/(q.rlM||1);rr(px-bw/2-2,py-9,bw+4,17,5,'rgba(255,248,230,.94)',INK);ctx.fillStyle='rgba(15,18,36,.18)';ctx.fillRect(px-bw/2,py+3,bw,3);ctx.fillStyle='#2e8b7a';ctx.fillRect(px-bw/2,py+3,bw*pr,3);ctx.fillStyle=INK;ctx.font='bold 9px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('RECARGANDO',px,py+1);}
+  ctx.restore();}
 /* impacto: chispa, y al que no es jefe lo empuja segun el arma */
 function hitFx(b,e,dm){
   expl.push({k:'sp',x:b.x,y:b.y,a:Math.atan2(-b.vy,-b.vx),r:0,mr:4+dm*2.4,c:'#fff3c4'});
@@ -2150,8 +2172,9 @@ function moveP(minX,maxX){
   if(P.rz>0)P.rz--;
   if(P.heat>0)P.heat=Math.max(0,P.heat-0.3);
   var fNow=inp('fire');
+  rlTick();if(fNow||opt.auto)P.idleF=0;else{P.idleF=(P.idleF||0)+1;if(P.idleF>110)startRl(P);}
   if((fNow||opt.auto)&&P.cd<=0)fireP();
-  else if(fNow&&!P.fPrev&&P.cd<=8&&!P.melee&&(P.wp||'base')==='base'&&gunOf(P)==='pi')fireP();
+  else if(fNow&&!P.fPrev&&P.cd<=8&&!P.melee&&!(P.rl>0)&&gunOf(P)==='pi')fireP();
   P.fPrev=fNow;
 }
 
@@ -2188,7 +2211,7 @@ function updatePlay(){
     ce.y=ce.y0;enemies.push(ce);
   }
   /* rayo peronizador: una sola capsula azul por nivel, a mitad de camino */
-  if(!rzDone&&!bossOn&&!gateOn&&!miniOn&&st&&camX>st.len*0.4&&camX<st.len-W-300){rzDone=true;
+  if(!rzDone&&!SINPOT&&!bossOn&&!gateOn&&!miniOn&&st&&camX>st.len*0.4&&camX<st.len-W-300){rzDone=true;
     enemies.push({t:'carrier',rz:1,x:camX+W+30,y:150,y0:150,w:34,h:40,hp:2,vx:-1.8,vy:0,cd:0,ph:0,fl:0,tag:'',drop:'rayo'});
     announce={w:{name:'¡Llegó el rayo peronizador!',txt:'Sale una sola vez por nivel: rompé la cápsula azul y agarralo.',col:'#6fb6e8'},t:200};sfx('alert');}
   /* spawns */
@@ -2321,6 +2344,7 @@ function updatePlay(){
   updHz();
   /* pickups */
   for(i=pickups.length-1;i>=0;i--){var k=pickups[i];k.life--;
+    if(SINPOT&&(k.k==='spread'||k.k==='rayo'||WEAPONS[k.k]))k.k=(Math.random()<0.55?'heal':'gren');
     if(k.fall){k.vy+=0.2;k.y+=k.vy;if(k.y>=GY-12){k.y=GY-12;k.vy=0;k.fall=false;}}
     if(k.life<=0){pickups.splice(i,1);continue;}
     var pw=whoHit({x:k.x-8,y:k.y-8,w:16,h:16});
@@ -2331,7 +2355,7 @@ function updatePlay(){
       else if(k.k==='gren'){P.gren=Math.min(9,(P.gren||0)+2);}
       else if(k.k==='pipe'){P.pipe=14;toastTx='¡Caño! Tus piñas pegan más fuerte (14 golpes)';toastT=110;}
       else if(k.k==='rayo'){P.rz=300;P.rzA=null;P.rzW=0;announce={w:WEAPONS.rayo,t:200};sfx('rayo');}
-      else if(WEAPONS[k.k]){var wk2=(k.k==='sanitario')?'cruz':k.k;if(P.wp===wk2&&P.wt>0){P.wlv=Math.min(3,(P.wlv||1)+1);}else P.wlv=1;P.wp=wk2;P.wt=1000+((P.wlv||1)-1)*300;if(k.k==='sanitario')P.hp=Math.min(10,P.hp+4);announce={w:WEAPONS[k.k],t:260};}
+      else if(WEAPONS[k.k]){var wk2=(k.k==='sanitario')?'cruz':k.k;if(P.wp===wk2&&P.wt>0){P.wlv=Math.min(3,(P.wlv||1)+1);}else P.wlv=1;P.wp=wk2;P.wt=1000+((P.wlv||1)-1)*300;if(k.k==='sanitario')P.hp=Math.min(10,P.hp+4);announce={w:WEAPONS[k.k],t:260};if(gunOf(P)!=='mg'){toastTx='Este potenciador va en la ametralladora (Q para cambiar)';toastT=170;}}
       setP(psv);pickups.splice(i,1);
     }
   }
@@ -2354,7 +2378,7 @@ function updatePlay(){
   if(vpick&&!vpick.done&&state==='play'){vpick.t++;
     if(vpick.need){var farAll=true;forP(function(){if(Math.abs(P.x-vpick.x)<110)farAll=false;});if(farAll)vpick.need=false;}
     var vw=(vpick.t>50&&!vpick.need)?whoHit({x:vpick.x-46,y:GY-60,w:92,h:60}):-1;
-    if(vw>=0){var svp=PI;setP(vw);if(!P.veh){var vkk=(ORDER.indexOf(stageIdx)<9?'r':'j');P.veh={hp:vpick.hp||6,max:6,k:vpick.k||vkk,lift:(vkk==='r'?14:7),ox:(vkk==='r'?22:9),dy:14};P.y=GY-P.veh.lift*hsc();announce=(vkk==='r')?{w:{name:'¡RASTROERO!',txt:'Utilitario diésel de la IAME (Industrias Aeronáuticas y Mecánicas del Estado), lanzado en 1952 en Córdoba. Barato y resistente, trabajó en el campo y en las ciudades argentinas por décadas.',col:'#2e8b7a'},t:780}:{w:{name:'¡JUSTICIALISTA SPORT!',txt:'Deportivo de la IAME (Institec), de los años 50. Fue un símbolo de la industria nacional del peronismo: se hicieron muy pocas unidades y hoy es pieza de colección.',col:'#2d5fb0'},t:780};P.vy=0;P.onGround=true;P.face=1;vpick.done=true;sfx('pick');expl.push({x:P.x,y:GY-10,r:2,mr:22,c:'#f3d56b'});}setP(svp);}}
+    if(vw>=0){var svp=PI;setP(vw);if(!P.veh){var vkk=(ORDER.indexOf(stageIdx)<9?'r':'j');P.veh={hp:vpick.hp||6,max:6,k:vpick.k||vkk,lift:(vkk==='r'?14:7),ox:(vkk==='r'?22:9),dy:14};P.y=GY-P.veh.lift*hsc();announce=(vkk==='r')?{w:{name:'¡RASTROJERO!',txt:'Utilitario diésel de la IAME (Industrias Aeronáuticas y Mecánicas del Estado), lanzado en 1952 en Córdoba. Barato y resistente, trabajó en el campo y en las ciudades argentinas por décadas.',col:'#2e8b7a'},t:780}:{w:{name:'¡JUSTICIALISTA SPORT!',txt:'Deportivo de la IAME (Institec), de los años 50. Fue un símbolo de la industria nacional del peronismo: se hicieron muy pocas unidades y hoy es pieza de colección.',col:'#2d5fb0'},t:780};P.vy=0;P.onGround=true;P.face=1;vpick.done=true;sfx('pick');expl.push({x:P.x,y:GY-10,r:2,mr:22,c:'#f3d56b'});}setP(svp);}}
   if(state==='play')forP(function(){if(!P.veh||!P.moving||frame%6)return;
     for(var vi=0;vi<enemies.length;vi++){var ve=enemies[vi];if(ve.hp<=0||ve.conv||ve.t==='boss'||ve.t==='carrier'||ve.t==='flag')continue;
       var vdx=(ve.x-P.x)*P.face;if(vdx>-8&&vdx<46&&Math.abs((ve.y-ve.h/2)-(P.y+10))<44){ve.hp-=2;ve.fl=5;ve.x+=P.face*14;sfx('hit');expl.push({x:ve.x,y:ve.y-ve.h*0.5,r:2,mr:14,c:'#fff3c4'});if(ve.hp<=0)killE(ve);}}});
@@ -2844,7 +2868,7 @@ function showTitle(){
   var h=(CARDIMG.p?'<img class="cimg" alt="" src="'+CARDIMG.p+'">':'')+'<span class="tag">Historia Argentina Reciente · 1945-1955</span><h2>Peroncito y Evita contra el liberalismo</h2>'+
   '<p>Empieza con una Plaza de Mayo llena de trabajadores el 17 de octubre de 1945 y termina con otra Plaza de Mayo, bombardeada, el 16 de junio de 1955. En el medio, diez años que cambiaron la Argentina.</p>'+
   '<p>En las quince etapas avanzás, saltás y enfrentás <b>obstáculos sociales</b> y personajes de la época: despidos, salarios bajos, exclusión, enfermedad y barreras de clase. Podés disparar o pelear a golpes. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
-  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X, botones superiores o gatillos para disparar, Y para cambiar entre arma y golpe, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z, J, C, F, Ctrl o Shift para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces) y el rayo peronizador (sale una sola vez por nivel: durante 5 segundos un rayo azul dispara solo y desintegra lo que toca). <b>Armas:</b> la ametralladora tira ráfagas que se abren si mantenés apretado; la pistola es precisa, pega fuerte y atraviesa (si tocás rápido, tira más rápido); la escopeta destroza de cerca y empuja, pero de lejos casi no hace nada.<br><b>Ayuda:</b> los panes recuperan vida y las estrellas refuerzan tus balas. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
+  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X, botones superiores o gatillos para disparar, Y para cambiar entre arma y golpe, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z, J, C, F, Ctrl o Shift para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces), que cambian lo que tira la ametralladora, y el rayo peronizador (sale una sola vez por nivel: durante 5 segundos un rayo azul dispara solo y desintegra lo que toca). <b>Armas</b> (Q cambia de arma): la ametralladora tira ráfagas de 30 balas que se abren si mantenés apretado; la pistola tiene 10 balas, es precisa, pega fuerte y atraviesa (si tocás rápido, tira más rápido); la escopeta tiene 7 cartuchos: cada escopetazo larga 5 perdigones y una onda de choque que empuja a los que están cerca. Cuando se vacía, el arma recarga sola; también recarga si dejás de tirar un ratito, o con la tecla R.<br><b>Ayuda:</b> los panes recuperan vida y las estrellas refuerzan tus balas. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
   '<div style="margin-top:6px"><b>Elegí tu personaje</b></div>'+charHtml()+plHtml()+
   '<div class="note"><b>Instalarlo como app (gratis):</b> en Android con Chrome, tocá el menú ⋮ y «Instalar app» (o el botón «Instalar en el celu» si aparece). En iPhone, abrilo en Safari, tocá Compartir y «Agregar a inicio». Una vez instalado funciona sin internet.</div>'+
   '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button> <button class="go alt" data-act="net:menu">Jugar online (2 celulares)</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
@@ -4728,6 +4752,7 @@ function drawCarrier(e,sx){
 function drawShots(){
   var i;
   for(i=0;i<bullets.length;i++){var b=bullets[i],bx=b.x-camX;
+    if(b.k==='sw'){var swa=Math.max(0,b.life/9),swr=10+(9-b.life)*4;ctx.save();ctx.lineCap='round';ctx.strokeStyle='rgba(255,226,150,'+(0.75*swa)+')';ctx.lineWidth=6*swa+1.5;ctx.beginPath();ctx.arc(bx-Math.cos(b.a)*swr,b.y-Math.sin(b.a)*swr,swr+8,b.a-0.75,b.a+0.75);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,'+(0.9*swa)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(bx-Math.cos(b.a)*swr,b.y-Math.sin(b.a)*swr,swr+4,b.a-0.6,b.a+0.6);ctx.stroke();ctx.restore();continue;}
     if(b.k==='tri')wicon('aguinaldo',bx,b.y,5);
     else if(b.k==='cruz')wicon('sanitario',bx,b.y,5,frame/4);
     else if(b.k==='baston')wicon('jubilatorio',bx,b.y,8,frame/4);
@@ -4803,7 +4828,7 @@ function drawShots(){
     }else if(hd.t<110){ctx.save();ctx.textAlign='center';ctx.font='bold 10px DM Sans, sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(15,18,36,.9)';ctx.fillStyle='#fff';ctx.globalAlpha=Math.min(1,(110-hd.t)/30);
       ctx.strokeText(hd.say,hsx,GY-62-hd.t*0.12);ctx.fillText(hd.say,hsx,GY-62-hd.t*0.12);ctx.restore();}
   }
-  for(i=0;i<pickups.length;i++){var k=pickups[i],px=k.x-camX;
+  for(i=0;i<pickups.length;i++){var k=pickups[i],px=k.x-camX;if(SINPOT&&(k.k==='spread'||k.k==='rayo'||WEAPONS[k.k]))k.k=(Math.random()<0.55?'heal':'gren');
     if(k.life<120&&Math.floor(frame/5)%2===0)continue;
     if(k.k==='heal'){ctx.fillStyle='#e8c08a';ctx.beginPath();ctx.ellipse(px,k.y,9,6,0,0,6.3);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=INK;ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('PAN',px,k.y+3);ctx.textAlign='left';}
     else if(k.k==='pipe'){ctx.save();ctx.translate(px,k.y);ctx.rotate(-0.6);ctx.fillStyle='#8f98a6';ctx.strokeStyle=INK;ctx.lineWidth=1.6;ctx.beginPath();ctx.rect(-14,-3,28,6);ctx.fill();ctx.stroke();ctx.fillStyle='#d6dbe3';ctx.fillRect(-12,-2,24,2);ctx.restore();}
@@ -4844,7 +4869,7 @@ function drawHUD(){
     ctx.textAlign='right';ctx.save();ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Etapa '+st.n+' · '+(st.short||st.name),W-9,19);ctx.fillStyle='#f6f1e4';ctx.fillText('Etapa '+st.n+' · '+(st.short||st.name),W-10,18);ctx.restore();
     if(P.spread>0)ctx.fillText('★ balas reforzadas',W-10,32);
     if(P.rz>0){ctx.save();ctx.font='bold 13px DM Sans, sans-serif';ctx.textAlign='center';var rzt='RAYO PERONIZADOR · '+Math.ceil(P.rz/60)+' s';ctx.fillStyle='rgba(15,18,36,.6)';ctx.fillText(rzt,W/2+1,121);ctx.fillStyle='#9fd0f2';ctx.fillText(rzt,W/2,120);ctx.restore();}
-    ctx.save();ctx.textAlign='left';ctx.font='bold 10px DM Sans, sans-serif';var hy2=76;
+    ctx.save();ctx.textAlign='left';ctx.font='bold 10px DM Sans, sans-serif';var hy2=92;
     if(hostages.length){ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Rehenes '+hostN+' / '+hostages.length,11,hy2+1);ctx.fillStyle='#f6f1e4';ctx.fillText('Rehenes '+hostN+' / '+hostages.length,10,hy2);hy2+=13;}
     if(P.wt>0&&(P.wlv||1)>1){ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Arma nivel '+P.wlv,11,hy2+1);ctx.fillStyle='#ffe58a';ctx.fillText('Arma nivel '+P.wlv,10,hy2);hy2+=13;}
     if(P.pipe>0){ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Caño: '+P.pipe+' golpes',11,hy2+1);ctx.fillStyle='#d6dbe3';ctx.fillText('Caño: '+P.pipe+' golpes',10,hy2);hy2+=13;}
@@ -4852,6 +4877,7 @@ function drawHUD(){
     if(combo>=2){var cm=Math.min(5,1+Math.floor(combo/5));ctx.font='bold 14px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('COMBO '+combo+'  x'+cm,W-9,101);ctx.fillStyle=(cm>=3?'#ff7a4a':'#f6f1e4');ctx.fillText('COMBO '+combo+'  x'+cm,W-10,100);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(W-70,105,60*Math.min(1,comboT/200),3);}
     ctx.restore();
     ctx.save();ctx.textAlign='left';ctx.font='bold 10px DM Sans, sans-serif';ctx.fillStyle='rgba(15,18,36,.55)';ctx.fillText('Q · '+GUNS[gunOf(P)].n,11,63);ctx.fillStyle='#f6f1e4';ctx.fillText('Q · '+GUNS[gunOf(P)].n,10,62);ctx.restore();
+    if(P&&!P.melee)drawAmmo(P,10,68);if(PLY.length===2&&PLY[1]&&PLY[1]!==P&&PLY[1].rl>0)drawAmmo(PLY[1],0,0,true);if(PLY.length===2&&PLY[0]&&PLY[0]!==P&&PLY[0].rl>0)drawAmmo(PLY[0],0,0,true);
     if(gunMsg.t>0&&P){gunMsg.t--;ctx.save();ctx.textAlign='center';ctx.font='bold 12px DM Sans, sans-serif';ctx.globalAlpha=Math.min(1,gunMsg.t/25);var gx=P.x-camX,gy=P.y-82;var gw=ctx.measureText(gunMsg.tx).width+14;rr(gx-gw/2,gy-12,gw,17,6,'rgba(255,248,230,.94)',INK);ctx.fillStyle=INK;ctx.fillText(gunMsg.tx,gx,gy);ctx.restore();}
     if(P.wt>0&&WEAPONS[P.wp==='cruz'?'sanitario':P.wp]){var wk=P.wp==='cruz'?'sanitario':P.wp;var wtx=WEAPONS[wk].name+' · '+Math.ceil(P.wt/60)+' s';ctx.fillStyle=INK;ctx.fillText(wtx,W-10,50);wicon(wk,W-10-ctx.measureText(wtx).width-12,46,5);}
     if(PLY.length===2){var q2=PLY[1];ctx.fillStyle=INK;ctx.font='bold 11px DM Sans, sans-serif';
@@ -5459,7 +5485,7 @@ window.addEventListener('keydown',function(e){
     else if(kc(e)==='Digit2'||kc(e)==='Numpad2')qPick(1);
     else if(kc(e)==='Digit3'||kc(e)==='Numpad3')qPick(2);
   }
-  if(!e.repeat&&(state==='play'||state==='final')){var kv=kc(e);if(kv==='KeyB'&&state==='play')callPope();if(kv==='KeyQ'&&!NET.role)cycleGun(0);else if(kv==='KeyO'&&PLY.length===2&&!NET.role)cycleGun(1);if(PLY.length===2&&!NET.role){if(kv==='KeyV')toggleMelee(1);else if(kv==='KeyN'||kv==='Comma')toggleMelee(0);}else if(kv==='KeyV')toggleMelee(0);}
+  if(!e.repeat&&(state==='play'||state==='final')){var kv=kc(e);if(kv==='KeyB'&&state==='play')callPope();if(kv==='KeyR'&&!NET.role&&PLY[0])startRl(PLY[0]);if(kv==='KeyQ'&&!NET.role)cycleGun(0);else if(kv==='KeyO'&&PLY.length===2&&!NET.role)cycleGun(1);if(PLY.length===2&&!NET.role){if(kv==='KeyV')toggleMelee(1);else if(kv==='KeyN'||kv==='Comma')toggleMelee(0);}else if(kv==='KeyV')toggleMelee(0);}
   keys[kc(e)]=true;
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(kc(e))>=0&&ov.style.display==='none')e.preventDefault();
 });

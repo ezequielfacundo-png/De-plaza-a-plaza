@@ -10,13 +10,15 @@ Juego de historia argentina para el celular y la compu, al estilo de los clásic
 - **Autoevaluación:** los carteles y las charlas no tienen reloj. El texto queda a la vista y, para seguir, hay que contestar una pregunta de opción múltiple (si te equivocás, releés y probás de nuevo). Las preguntas están en `QS` y `QN` dentro de `src/juego.html`. Funciona con toque, teclado (flechas, 1/2/3, Enter) y joystick.
 - **Armas de base:** se cambian con el botón de arma (o la tecla Q) y cada una sirve para algo distinto. Cada disparo tiene fogonazo, vaina que salta, retroceso e impacto que empuja al enemigo.
 
-  | Arma | Cómo se siente |
-  |---|---|
-  | Ametralladora | Ráfaga de balas chicas (unas 8 por segundo). Si mantenés apretado, la ráfaga se va abriendo. Buena contra muchos enemigos débiles. |
-  | Pistola | Precisa y de largo alcance: cada tiro pega como tres y atraviesa a dos enemigos. Si tocás rápido, tira más rápido. |
-  | Escopeta | Destroza de cerca y empuja fuerte, pero de lejos casi no hace nada. Lenta de recargar. |
+  | Arma | Cargador | Cómo se siente |
+  |---|---|---|
+  | Ametralladora | 30 balas, recarga en 1,7 s | Ráfaga de balas chicas (unas 8 por segundo). Si mantenés apretado, la ráfaga se va abriendo. Buena contra muchos enemigos débiles. |
+  | Pistola | 10 balas, recarga en 1 s | Precisa y de largo alcance: cada tiro pega como tres y atraviesa a dos enemigos. Si tocás rápido, tira más rápido. |
+  | Escopeta | 7 cartuchos, recarga en 1,6 s | Cada escopetazo larga 5 perdigones y una onda de choque corta que golpea y empuja a todos los que tiene delante. De lejos casi no hace nada. |
 
-- **Potenciadores:** cápsulas voladoras que, al romperlas, sueltan un arma temporal (unos 16 segundos) con un concepto histórico detrás:
+  Cuando el cargador se vacía, el arma recarga sola (aparece «RECARGANDO» arriba del personaje). También recarga si dejás de tirar un ratito, o con la tecla R. Las balas que quedan se ven abajo del nombre del arma.
+
+- **Potenciadores:** cápsulas voladoras que, al romperlas, sueltan un arma temporal (unos 16 segundos) con un concepto histórico detrás. Solo cambian lo que tira la ametralladora: la pistola y la escopeta tiran siempre lo suyo. Para probar el juego sin ningún potenciador (ni estrellas ni rayo), agregá `?potenciadores=no` al link.
 
   | Potenciador | Arma |
   |---|---|
