@@ -4309,15 +4309,15 @@ function drawN1BG(B){/* v233: tira continua; se dibujan todas las imagenes que e
 }
 function n1Zone(){return nZone(N1BG);}
 function nZone(B){var z=0,c=camX+W*0.5,q;for(q=0;q<B.starts.length;q++)if(c>=B.starts[q])z=B.zon[q];return z;}
-/* v234: nivel 2 nuevo, de prueba (?nivel2=nuevo; tambien entra solo si se juega con ?nivel1=nuevo). Los fondos de Gemini (fabrica textil, patio,
+/* v234: nivel 2 nuevo, de prueba (?nivel2=nuevo; tambien entra solo si se juega con ?nivel1=nuevo). Los fondos de Gemini (fabrica textil, telares,
    Caja de Jubilaciones, plaza) empalmados en una tira continua, como el nivel 1 nuevo (tools/empalmar_nivel_nuevo.py, fondos/nivel2-nuevo/).
-   Orden: calle de fabricas, patio, porton de la fabrica y Caja, Caja de Jubilaciones, plaza. Sin el parametro, el nivel 2 de siempre queda igual.
+   Orden: calle de fabricas, telares, porton de la fabrica y Caja, Caja de Jubilaciones, plaza. Sin el parametro, el nivel 2 de siempre queda igual.
    Las piezas se bajan al empezar a jugar, mientras se juega el nivel 1. */
 var N2NEW=N1NEW||/[?&]nivel2=nuevo/i.test(location.search);
-var N2BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],starts:[0,4270],zon:[0,1],carga:false,
-  T:[['n2_1.jpg',0,1589],['n2_2.jpg',1589,1479],['n2_3.jpg',3068,1926],['n2_4.jpg',4994,1927],['n2_5.jpg',6921,1589]]};
-/* v235: sin la imagen de los telares en primer plano (quedaba muy grande). Para que lo demas se vea igual que en la v234, el nivel 2 nuevo mide 8470 en vez de 9900 */
-if(N2NEW)STAGES[1].len=8470;/* starts: la zona 2 (Caja) empieza cuando la Caja del porton llega al medio de la pantalla */
+var N2BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],starts:[0,4222],zon:[0,1],carga:false,
+  T:[['n2_1.jpg',0,1589],['n2_2.jpg',1589,1431],['n2_3.jpg',3020,1926],['n2_4.jpg',4946,1927],['n2_5.jpg',6873,1589]]};
+/* v235: sin el patio con la camioneta y los galpones (quedaba muy grande). Para que lo demas se vea igual que en la v234, el nivel 2 nuevo mide 8422 en vez de 9900 */
+if(N2NEW)STAGES[1].len=8422;/* starts: la zona 2 (Caja) empieza cuando la Caja del porton llega al medio de la pantalla */
 function loadN2(){if(!N2NEW||N2BG.carga)return;N2BG.carga=true;N2BG.T.forEach(function(t){var o={im:new Image(),x:t[1],w:t[2]};o.im.decoding='async';o.im.src='fondos/nivel2-nuevo/'+t[0];N2BG.tiles.push(o);});}
 function imgBG(i){if(N2NEW&&stageIdx===1&&i===1&&st)return N2BG;if(stageIdx>0&&ZBG[stageIdx]&&i===stageIdx&&st){var Bz2=BGIMG[1000+stageIdx*2+zoneNow];return (Bz2&&Bz2.ok)?Bz2:null;}if(stageIdx===0&&st&&(i===0||i===7)){if(N1NEW)return N1BG;var Bz=BGIMG[ZB[zoneNow]];return (Bz&&Bz.ok)?Bz:null;}var B=BGIMG[i];return (B&&B.ok)?B:null;}
 function person(x,y,face,moving,ax,ay,o){
