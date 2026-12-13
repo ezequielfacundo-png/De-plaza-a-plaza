@@ -20,9 +20,24 @@ Juego de historia argentina para el celular y la compu, al estilo de los clásic
 
   Para sumar uno nuevo, agregá una entrada en `WEAPONS` y un caso en `fireP()` dentro de `src/juego.html`.
 - **3 protagonistas:** Descamisado, Obrera y Peón rural.
-- **Música:** una melodía original estilo arcade en las etapas. Al derrotar a un jefe suena la **Marcha Peronista** (audio incluido en `audio/`).
+- **Música:** cada nivel tiene su versión de la Marcha Peronista y al derrotar a un jefe suena la marcha. Toda la música se elige en un solo archivo, `musica.js` (ver abajo). Si falta un tema, suena una melodía arcade hecha por el propio juego, sin derechos de autor.
 - **Opciones:** vida infinita (viene activada), dificultad, disparo automático, controles en pantalla (mostrar, ocultar, transparencia y tamaño), volumen de música y efectos.
 - Es un único `index.html`, sin dependencias, sin servidores y sin costo.
+
+## Cambiar o quitar la música (por ejemplo, si alguien reclama un tema)
+
+Toda la música está en un solo archivo: **`musica.js`**, en la raíz del repositorio. No hace falta tocar nada más.
+
+1. En GitHub, abrí `musica.js` y tocá el lápiz (*Edit this file*).
+2. Hacé el cambio:
+   - **Quitar un tema:** en su línea, cambiá `usar:'si'` por `usar:'no'`.
+   - **Cambiar un tema por otro:** subí el mp3 nuevo a la carpeta `audio/marchas/` (*Add file > Upload files*) y en la línea del tema poné su nombre en `archivo:'...'`.
+   - **Cambiar qué tema suena en un nivel:** en la parte `porNivel`, cambiá el número del tema. Con `0`, ese nivel suena con la música arcade.
+3. Tocá *Commit changes*. En un par de minutos el juego publicado ya suena distinto.
+
+Si un tema queda en `'no'`, o su archivo no está, el nivel no se rompe: suena la música arcade del juego en su lugar. Por eso, si el reclamo pide sacar el archivo, también podés borrar el mp3 de la carpeta `audio/` y listo. Ojo: el archivo borrado queda en el historial de GitHub; si el reclamo pide sacarlo también de ahí, hay que limpiar el historial.
+
+Respetá las comillas `' '` y la coma del final de cada línea. En `musica.js` también están la marcha del jefe (`jefe`), el mensaje del final (`final`) y los "temas de siempre".
 
 ## Cómo jugar
 
@@ -46,21 +61,23 @@ En el celular se usan los botones táctiles (se pueden ocultar o volver transpar
 
 ```
 manifest.webmanifest, sw.js, icons/   lo que permite instalarlo como app
-index.html                 el juego publicado (generado: incluye la marcha)
+musica.js                  qué tema suena en cada nivel (editá este para cambiar la música)
+index.html                 el juego publicado (copia de src/juego.html)
 src/juego.html             código del juego (editá este)
+audio/marchas/             versiones de la Marcha Peronista, una por nivel
 audio/marcha.mp3           fragmento de 30 s que suena al vencer a un jefe
 audio/marcha_completa.mp3  original completo (respaldo)
 audio/LEEME.txt            cómo cambiar el fragmento
-dist/                      versión de un solo archivo con la marcha embebida
-tools/embed_audio.py       regenera la versión de dist/
+dist/                      versión de un solo archivo (lleva adentro musica.js y la marcha del jefe)
+tools/embed_audio.py       regenera index.html y la versión de dist/
 docs/FUENTES.md            fuentes históricas
 ```
 
-Después de cambiar el juego (`src/juego.html`) o el audio, corré `python3 tools/embed_audio.py`: regenera `index.html` y la copia de `dist/`.
+Después de cambiar el juego (`src/juego.html`), corré `python3 tools/embed_audio.py`: regenera `index.html` y la copia de `dist/`. Para cambiar la música alcanza con editar `musica.js`; el script solo hace falta para actualizar la copia de `dist/`.
 
 ## Aclaraciones
 
 - Los datos históricos son un resumen escolar: conviene contrastarlos con la bibliografía (ver `docs/FUENTES.md`).
 - Los aliados son personajes ilustrativos y sus frases son ficticias. Los enemigos representan obstáculos sociales, no personas.
-- **Derechos del audio:** la grabación de la Marcha Peronista que está en `audio/` es de terceros. Antes de publicar el repositorio, conviene revisar que su uso en tu proyecto sea compatible con la licencia o los permisos de esa grabación.
+- **Derechos del audio:** las grabaciones de la Marcha Peronista que están en `audio/` son de terceros. Antes de publicar con donaciones o publicidad, conviene revisar sus permisos (por ejemplo, con una consulta en SADAIC). Si hay un reclamo, se cambian o se quitan desde `musica.js` (ver arriba).
 - Todavía no tiene licencia de código. Cuando decidas una (por ejemplo MIT), agregá un archivo `LICENSE`.

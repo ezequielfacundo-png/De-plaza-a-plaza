@@ -1,3 +1,11 @@
+IMPORTANTE: QUÉ TEMA SUENA EN CADA NIVEL SE ELIGE EN musica.js
+================================================================
+Toda la música del juego (marchas por nivel, temas de siempre, marcha del jefe y
+mensaje del final) se elige en el archivo musica.js, en la raíz del repositorio.
+Para quitar un tema: usar:'no'. Para cambiarlo: poné el mp3 nuevo en esta carpeta
+y su nombre en archivo:'...'. Si un tema falta, suena una música arcade del juego.
+Más detalle en el README.
+
 CARPETA DE AUDIO
 ================
 

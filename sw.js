@@ -1,7 +1,7 @@
 /* Service worker de "De Plaza a Plaza": permite instalar el juego y jugarlo sin internet.
    Estrategia: primero la red (así las actualizaciones llegan solas) y, si no hay internet, lo guardado. */
-var CACHE = 'dpap-v4';
-var BASE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
+var CACHE = 'dpap-v5';
+var BASE = ['./', 'index.html', 'manifest.webmanifest', 'musica.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BASE); }).then(function () { return self.skipWaiting(); }));
