@@ -26,6 +26,8 @@ Juego de historia argentina para el celular y la compu, al estilo de los clásic
   | Tirador de lejos | Se queda lejos y retrocede si te acercás. Apunta con una línea roja y tira un tiro rápido. Tiene casco. | Con la pistola: solo le entran los tiros fuertes. Cuando ves la línea roja, saltá o agachate. |
   | Patota | Un grupo rápido que entra por los dos lados. Cada impacto les saca uno solo y el de adelante tapa a los de atrás. | Con la ametralladora, que además los frena con la ráfaga. La escopeta de cerca también sirve. |
 
+- **Munición contada:** la ametralladora nunca se queda sin balas. La pistola y la escopeta tienen una reserva (arrancás cada nivel con 20 balas de pistola y 14 cartuchos, además del cargador) y al recargar se descuenta de ahí. Abajo del nombre del arma se ve el cargador y lo que queda en reserva. Las cajas de munición (+10 de pistola y +7 cartuchos) están antes de cada enemigo con escudo y cada tirador, a mitad del nivel y antes del jefe; el escudo y el tirador sueltan otra la mitad de las veces. Si te quedás sin nada en un arma, volvés solo a la ametralladora. Si tenés un escudo enfrente y no te queda ningún cartucho, al rato te tiran una caja. Para comparar con balas infinitas, agregá `?municion=libre` al link.
+
 - **Potenciadores:** cápsulas voladoras que, al romperlas, sueltan un arma temporal (unos 16 segundos) con un concepto histórico detrás. Solo cambian lo que tira la ametralladora: la pistola y la escopeta tiran siempre lo suyo. Para probar el juego sin ningún potenciador (ni estrellas ni rayo), agregá `?potenciadores=no` al link.
 
   | Potenciador | Arma |
