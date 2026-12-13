@@ -50,6 +50,14 @@ Hay una versión aparte del nivel 1 con 8 fondos nuevos empalmados en una sola c
 - Se arman con `python3 tools/empalmar_nivel1_nuevo.py CARPETA_CON_1_A_8 CARPETA_SALIDA`: deja todas las imágenes a la misma altura, pone la vereda a la altura del piso del juego y funde las uniones.
 - Si gusta, se puede dejar como nivel 1 de siempre; si no, alcanza con no usar el parámetro (o borrar la carpeta).
 
+
+## Nivel 2 nuevo (de prueba)
+
+Versión aparte del nivel 2 con 6 fondos nuevos (fábrica textil, patio, telares, Caja de Jubilaciones y plaza) en una sola tira continua. Se ve con `nivel2=nuevo` en la dirección, y también al llegar al nivel 2 jugando con `nivel1=nuevo`. Sin eso, el nivel 2 de siempre no cambia.
+
+- Los fondos están en `fondos/nivel2-nuevo/` (6 piezas). Orden: 02, 06, 05, 01, 03, 04 de las imágenes originales.
+- Se arman con `python3 tools/empalmar_nivel_nuevo.py CARPETA CARPETA_SALIDA 88 4`; la carpeta lleva un `orden.json` con el orden, la línea de vereda de cada imagen (`walk`), su tamaño relativo (`esc`: la 01 y la 03 van más chicas para que entren los carteles), el largo del nivel (`len`: 9900) y el nombre de las piezas (`pref`: `n2_`).
+- Usado: `{"names":["02.png","06.png","05.png","01.png","03.png","04.png"],"walk":[0.875,0.885,0.9,0.865,0.865,0.895],"esc":[1,1,1,0.63,0.63,1],"len":9900,"pref":"n2_"}` (la 01 y la 03 recortadas antes: sin las franjas blancas de arriba y abajo).
 ## Cómo jugar
 
 | | |
@@ -83,6 +91,8 @@ dist/                      versión de un solo archivo (lleva adentro musica.js 
 tools/embed_audio.py       regenera index.html y la versión de dist/
 fondos/nivel1-nuevo/       fondos del nivel 1 nuevo (se activa con ?nivel1=nuevo)
 tools/empalmar_nivel1_nuevo.py  arma esos fondos a partir de las 8 imágenes
+fondos/nivel2-nuevo/       fondos del nivel 2 nuevo (se activa con ?nivel2=nuevo o ?nivel1=nuevo)
+tools/empalmar_nivel_nuevo.py   arma los fondos de un nivel nuevo a partir de un orden.json
 docs/FUENTES.md            fuentes históricas
 ```
 
