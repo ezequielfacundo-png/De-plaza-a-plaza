@@ -1,0 +1,81 @@
+"""Arma el fondo continuo del nivel 1 nuevo a partir de las 8 imagenes (1.jpg ... 8.jpeg).
+Uso: python3 -I stitch.py CARPETA_ENTRADA CARPETA_SALIDA
+- Todas quedan a la misma altura y con la vereda a la altura del piso del juego (GY=300 de 360).
+- Las uniones se funden con un corte que busca las zonas parecidas (cielo, calle) y un empalme de color suave.
+"""
+import sys, json, math
+from PIL import Image, ImageFilter
+import numpy as np
+src = sys.argv[1]; out = sys.argv[2]
+names = ['1.jpg', '2.jpeg', '3.jpg', '4.jpeg', '5.jpg', '6.jpeg', '7.jpg', '8.jpeg']
+walk = [0.86, 0.86, 0.85, 0.835, 0.845, 0.85, 0.815, 0.81]  # linea de la vereda donde camina (fraccion de la altura)
+LEN = 11300; GY = 300; H = 360; O = 220; SIG = 18; K = 1.25; MARGIN = 40; F = 10; CR = 320
+ims = [Image.open(src + '/' + n).convert('RGB') for n in names]
+A = [im.width / im.height for im in ims]
+Hd = (LEN + MARGIN + 7 * O) / sum(A)
+BH = int(round(H * K))
+segs = []; X = 0.0
+for i in range(8):
+    D = A[i] * Hd; segs.append((X, D)); X += D - O
+total = segs[-1][0] + segs[-1][1]
+TW = int(round(total * K))
+canvas = np.zeros((BH, TW, 3), np.float32)
+starts = [0]
+
+
+def smooth(a, n):
+    k = np.ones(n) / n
+    return np.apply_along_axis(lambda r: np.convolve(r, k, mode='same'), 1, a)
+
+
+for i, im in enumerate(ims):
+    X, D = segs[i]
+    w = int(round(D * K)); h = int(round(Hd * K))
+    r = im.resize((w, h), Image.LANCZOS)
+    top = int(round((walk[i] * Hd - GY) * K))
+    band = np.asarray(r.crop((0, top, w, top + BH)), np.float32)
+    x0 = int(round(X * K)); x1 = min(TW, x0 + w); band = band[:, :x1 - x0].copy()
+    if i == 0:
+        canvas[:, x0:x1] = band; continue
+    ov = int(round(O * K)); cr = int(CR * K)
+    L = canvas[:, x0:x0 + ov]; R = band[:, :ov]
+    # empalme de color: cada lado se acerca un poco a la mitad del camino cerca de la union
+    mL = L.reshape(-1, 3).mean(0); mR = R.reshape(-1, 3).mean(0); mid = (mL + mR) / 2
+    gL = (mid / np.maximum(mL, 1)) ** 0.6; gR = (mid / np.maximum(mR, 1)) ** 0.6
+    a0 = max(0, x0 - cr)
+    tl = np.clip((np.arange(a0, x0 + ov) - a0) / max(1, (x0 - a0)), 0, 1)
+    canvas[:, a0:x0 + ov] *= (1 + (gL - 1) * tl[None, :, None])
+    tr = np.clip(1 - (np.arange(band.shape[1]) - ov) / cr, 0, 1)
+    band *= (1 + (gR - 1) * tr[None, :, None])
+    L = canvas[:, x0:x0 + ov]; R = band[:, :ov]
+    # corte por el camino de menor diferencia
+    cost = np.abs(L - R).sum(2); cost = smooth(cost, 5)
+    edge = np.minimum(np.arange(ov), ov - 1 - np.arange(ov)); cost += np.where(edge < F + 4, 1e5, 0)[None, :]
+    acc = cost.copy(); back = np.zeros(acc.shape, dtype=np.int32)
+    for y in range(1, BH):
+        p = acc[y - 1]; c = np.stack([np.r_[np.inf, p[:-1]], p, np.r_[p[1:], np.inf]])
+        j = c.argmin(0); acc[y] += c[j, np.arange(ov)]; back[y] = j - 1
+    path = np.zeros(BH, np.int32); path[-1] = acc[-1].argmin()
+    for y in range(BH - 1, 0, -1):
+        path[y - 1] = path[y] + back[y, path[y]]
+    xs = np.arange(ov)[None, :]
+    t = np.clip((xs - (path[:, None] - F)) / (2 * F), 0, 1); a = (t * t * (3 - 2 * t))[:, :, None]
+    # dos bandas: lo fino se corta por el camino, lo grueso (color y luz) se funde en todo el ancho
+    def blur(arr):
+        return np.asarray(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(SIG)), np.float32)
+    pad = int(SIG * 3)
+    lo_L = blur(canvas[:, x0 - pad:x0 + ov])[:, pad:]
+    lo_R = blur(band[:, :ov + pad])[:, :ov]
+    tw = np.linspace(0, 1, ov); aw = (tw * tw * (3 - 2 * tw))[None, :, None]
+    canvas[:, x0:x0 + ov] = (L - lo_L) * (1 - a) + (R - lo_R) * a + lo_L * (1 - aw) + lo_R * aw
+    canvas[:, x0 + ov:x1] = band[:, ov:]
+    starts.append(round(X + O / 2))
+img = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
+img.save(out + '/full.png')
+n = math.ceil(TW / 2000); TILE = math.ceil(TW / n); tiles = []
+for j in range(n):
+    x = j * TILE; p = img.crop((x, 0, min(TW, x + TILE), BH)); fn = 'n1_%d.jpg' % (j + 1)
+    p.save(out + '/' + fn, quality=84, optimize=True, progressive=True)
+    tiles.append([fn, round(x / K, 2), round(p.width / K, 2)])
+info = {'total': round(total, 1), 'k': K, 'tiles': tiles, 'starts': starts, 'Hd': round(Hd, 1)}
+json.dump(info, open(out + '/n1.json', 'w')); print(json.dumps(info))

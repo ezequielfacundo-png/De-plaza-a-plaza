@@ -39,6 +39,14 @@ Si un tema queda en `'no'`, o su archivo no está, el nivel no se rompe: suena l
 
 Respetá las comillas `' '` y la coma del final de cada línea. En `musica.js` también están la marcha del jefe (`jefe`), el mensaje del final (`final`) y los "temas de siempre".
 
+## Nivel 1 nuevo (de prueba)
+
+Hay una versión aparte del nivel 1 con 8 fondos nuevos empalmados en una sola calle continua, sin cortes a negro entre tramos. El nivel 1 de siempre no cambia: el nuevo se ve solo si la dirección lleva `nivel1=nuevo`, por ejemplo `.../?nivel1=nuevo` o `.../?corrido=1&nivel1=nuevo`.
+
+- Los fondos están en `fondos/nivel1-nuevo/` (8 piezas de una misma tira).
+- Se arman con `python3 tools/empalmar_nivel1_nuevo.py CARPETA_CON_1_A_8 CARPETA_SALIDA`: deja todas las imágenes a la misma altura, pone la vereda a la altura del piso del juego y funde las uniones.
+- Si gusta, se puede dejar como nivel 1 de siempre; si no, alcanza con no usar el parámetro (o borrar la carpeta).
+
 ## Cómo jugar
 
 | | |
@@ -70,6 +78,8 @@ audio/marcha_completa.mp3  original completo (respaldo)
 audio/LEEME.txt            cómo cambiar el fragmento
 dist/                      versión de un solo archivo (lleva adentro musica.js y la marcha del jefe)
 tools/embed_audio.py       regenera index.html y la versión de dist/
+fondos/nivel1-nuevo/       fondos del nivel 1 nuevo (se activa con ?nivel1=nuevo)
+tools/empalmar_nivel1_nuevo.py  arma esos fondos a partir de las 8 imágenes
 docs/FUENTES.md            fuentes históricas
 ```
 
