@@ -2111,11 +2111,12 @@ function drawAmmo(q,x,y,barOnly){var g=gunOf(q),n=ammoOf(q,g),m=MAG[g],pw=(g==='
    - cosas del escenario que se rompen: barriles, tanques de nafta, cajones, carteles y vidrieras
    ?impacto=no apaga sacudida, vuelo y freno (para comparar). ?rompibles=no saca las cosas que se rompen. */
 var hstop=0,hsCd=0,flung=[],props=[],debris=[],kbD=0,kbP=0;
-var SINIMP=/[?&]impacto=no/.test(location.search),SINROMP=/[?&]rompibles=no/.test(location.search),SINCERCA=/[?&]cerca=no/.test(location.search),SINBARR=/[?&]barrida=no/.test(location.search);
+var SINIMP=/[?&]impacto=no/.test(location.search),SINROMP=/[?&]rompibles=no/.test(location.search),SINCERCA=/[?&]cerca=no/.test(location.search),VUELAN=false,SINBARR=/[?&]barrida=no/.test(location.search);
 function kbSet(d,p){kbD=d;kbP=p;}
 function hStop(n){if(SINIMP||(hsCd>0&&n<5))return;hstop=Math.max(hstop,n);hsCd=n+9;}
 function flingE(e){
-  if(SINIMP||e.__f||e.dz||e.conv>0||state!=='play'||e.t==='boss'||e.t==='carrier'||e.t==='flag')return false;
+  /* v250: Ezequiel prefiere que al morir se desvanezcan como antes (sin salir volando ni girar) */
+  if(!VUELAN||SINIMP||e.__f||e.dz||e.conv>0||state!=='play'||e.t==='boss'||e.t==='carrier'||e.t==='flag')return false;
   e.__f=1;
   if(flung.length>16)flung.shift();
   var d=kbD||((P&&P.x<e.x)?1:-1),p=kbP||0.5,bg=e.big?0.55:1,c={},k;
@@ -5187,15 +5188,9 @@ function drawFlag0(e,sx){
 }
 function drawEnemy(e){
   if(e.__f)return;
-  var kd=(e.kdn>0),jt=(e.jt>0&&!SINIMP);
-  if(!kd&&!jt){drawEnemyBase(e);return;}
-  ctx.save();
-  if(jt){var jj=e.jt*(e.t==='boss'?0.35:0.75);ctx.translate(rnd(-jj,jj),rnd(-jj*0.4,jj*0.4));}
-  if(kd){var t0=(e.kdT||44)-e.kdn,a=Math.min(1,t0/5)*Math.min(1,e.kdn/9),sx=e.x-camX,sy=e.y,zz=(miniOn?MZ:1)*1.2;
-    if(e.w>=e.h*0.8){var hh=e.h*0.5*zz;ctx.translate(sx,sy-hh);ctx.rotate((e.kdD||1)*a*3.1416);ctx.translate(-sx,-sy+hh);} /* bichos anchos: quedan panza arriba */
-    else{var lf=e.w*0.45*a*zz;ctx.translate(sx,sy-lf);ctx.rotate((e.kdD||1)*a*1.5);ctx.translate(-sx,-sy);}}
-  drawEnemyBase(e);ctx.restore();
-  if(kd&&e.kdn>9){var sx2=e.x-camX+((e.w>=e.h*0.8)?0:(e.kdD||1)*e.h*0.55),sy2=e.y-((e.w>=e.h*0.8)?e.h*1.1:10);ctx.fillStyle='#ffd24a';ctx.strokeStyle='#0f1224';ctx.lineWidth=1;
+  drawEnemyBase(e);
+  /* volteado por una pina, patada o barrida: queda quieto y mareado (estrellitas) */
+  if(e.kdn>9){var sx2=e.x-camX,sy2=e.y-e.h*((miniOn?MZ:1)*1.2)-6;ctx.fillStyle='#ffd24a';ctx.strokeStyle='#0f1224';ctx.lineWidth=1;
     for(var si=0;si<3;si++){var aa=frame*0.18+si*2.09;ctx.beginPath();ctx.arc(sx2+Math.cos(aa)*9,sy2+Math.sin(aa)*3,2.2,0,6.3);ctx.fill();ctx.stroke();}}
 }
 function drawEnemyBase(e){
