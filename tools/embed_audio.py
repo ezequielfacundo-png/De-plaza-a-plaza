@@ -27,6 +27,14 @@ if etiqueta not in html:
     sys.exit("No encontré " + etiqueta + " en src/juego.html")
 final = html.replace(etiqueta, "<script>\n" + musica.replace("</script", "<\\/script") + "\n</script>")
 
+# fondos de los niveles (fondos/niveles/, ver tools/sacar_fondos.py): en dist van adentro
+def meter_fondo(mm):
+    archivo = raiz / mm.group(1)
+    if not archivo.exists():
+        return mm.group(0)
+    return "'data:image/jpeg;base64," + base64.b64encode(archivo.read_bytes()).decode("ascii") + "'"
+final = re.sub(r"'(fondos/niveles/[\w-]+\.jpg)'", meter_fondo, final)
+
 # marcha del jefe, solo si está en 'si' en musica.js y el archivo existe
 m = re.search(r"jefe\s*:\s*\{([^}]*)\}", musica)
 usar = archivo = None

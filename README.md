@@ -103,7 +103,9 @@ audio/marchas/             versiones de la Marcha Peronista, una por nivel
 audio/marcha.mp3           fragmento de 30 s que suena al vencer a un jefe
 audio/marcha_completa.mp3  original completo (respaldo)
 audio/LEEME.txt            cómo cambiar el fragmento
-dist/                      versión de un solo archivo (lleva adentro musica.js y la marcha del jefe)
+dist/                      versión de un solo archivo (lleva adentro musica.js, la marcha del jefe y los fondos)
+fondos/niveles/            fondos de cada nivel: se bajan recién al jugar ese nivel (y el siguiente mientras se juega)
+tools/sacar_fondos.py      saca a fondos/niveles/ los fondos grandes que estén dentro de src/juego.html
 tools/embed_audio.py       regenera index.html y la versión de dist/
 fondos/nivel1-nuevo/       fondos del nivel 1 nuevo (se activa con ?nivel1=nuevo)
 tools/empalmar_nivel1_nuevo.py  arma esos fondos a partir de las 8 imágenes
