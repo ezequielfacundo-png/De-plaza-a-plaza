@@ -4295,9 +4295,9 @@ var ZB=[7,101,102,103,0];
    (fondos/nivel1-nuevo/, armada con tools/empalmar_nivel1_nuevo.py; v230: cada pieza a la resolucion de su original; 3 y 5 en version mejorada). Sin el parametro, el nivel 1 de siempre queda igual. */
 var N1NEW=/[?&]nivel1=nuevo/i.test(location.search);
 var N1BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],
-  starts:[0,875,1948,4525,5598,8319,9392,10157],zon:[0,0,1,1,2,2,3,4]};/* donde empieza cada imagen y que cartel de lugar le toca */
-if(N1NEW){(function(){var T=[['n1_1.jpg',0,875],['n1_2.jpg',875,1073],['n1_3.jpg',1948,2577],['n1_4.jpg',4525,1073],['n1_5.jpg',5598,2721],['n1_6.jpg',8319,1073],['n1_7.jpg',9392,765],['n1_8.jpg',10157,1183.0]];
-  /* v233: un solo juego de fondos para todos los aparatos (celu, notebook, tele), hecho con las imagenes agrandadas con Upscayl,
+  starts:[0,956,2134,3313,4492,5670,6849,8027,9206,10052],zon:[0,0,1,1,1,2,2,2,3,4]};/* donde empieza cada imagen y que cartel de lugar le toca */
+if(N1NEW){(function(){var T=[['n1_1.jpg',0,956],['n1_2.jpg',956,1178],['n1_3.jpg',2134,1179],['n1_4.jpg',3313,1179],['n1_5.jpg',4492,1178],['n1_6.jpg',5670,1179],['n1_7.jpg',6849,1178],['n1_8.jpg',8027,1179],['n1_9.jpg',9206,846],['n1_10.jpg',10052,1288]];
+  /* v233: un solo juego de fondos para todos los aparatos (celu, notebook, tele), hecho con las imagenes agrandadas con Upscayl (la 3 y la 5 redibujadas en dos imagenes cada una: 10 piezas),
      a su resolucion completa (hasta 1440 px de alto, que es lo maximo que dibuja el lienzo). No hay otro juego ni otra ruta. */
   T.forEach(function(t){var o={im:new Image(),x:t[1],w:t[2]};o.im.decoding='async';o.im.src='fondos/nivel1-nuevo/'+t[0];N1BG.tiles.push(o);});})();}
 function drawN1BG(B){/* v233: tira continua; se dibujan todas las imagenes que entran en pantalla, una al lado de la otra */

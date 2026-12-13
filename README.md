@@ -43,7 +43,8 @@ Respetá las comillas `' '` y la coma del final de cada línea. En `musica.js` t
 
 Hay una versión aparte del nivel 1 con 8 fondos nuevos empalmados en una sola calle continua, sin cortes a negro entre tramos. El nivel 1 de siempre no cambia: el nuevo se ve solo si la dirección lleva `nivel1=nuevo`, por ejemplo `.../?nivel1=nuevo` o `.../?corrido=1&nivel1=nuevo`.
 
-- Los fondos están en `fondos/nivel1-nuevo/` (8 piezas de una misma tira).
+- Los fondos están en `fondos/nivel1-nuevo/` (10 piezas de una misma tira: la 3 y la 5 originales se reemplazaron por dos imágenes redibujadas cada una).
+- Para usar otras imágenes u otro orden, poné un `orden.json` en la carpeta de entrada con `names` (archivos en orden) y `walk` (altura de la vereda de cada una, como fracción del alto).
 - Un solo juego de fondos para todos los aparatos (celu, notebook, tele), armado con las imágenes agrandadas con Upscayl, a resolución completa (hasta 1440 px de alto, lo máximo que dibuja el lienzo).
 - Comando usado: `python3 tools/empalmar_nivel1_nuevo.py CARPETA_AGRANDADAS CARPETA_SALIDA 90 4` (el 4 tope 1440 px de alto).
 - Se arman con `python3 tools/empalmar_nivel1_nuevo.py CARPETA_CON_1_A_8 CARPETA_SALIDA`: deja todas las imágenes a la misma altura, pone la vereda a la altura del piso del juego y funde las uniones.
