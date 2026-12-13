@@ -2519,7 +2519,7 @@ function updatePlay(){
     }
     if(e.kdn>0){e.kdn--;e.x+=e.kdv||0;e.kdv=(e.kdv||0)*0.82;if(e.x<camX-80)enemies.splice(i,1);continue;}
     if(e.esp)espTick(e);
-    else if(e.t==='carrier'){if(e.rz){var rtx=camX+W*0.72;if(e.x>rtx)e.x+=e.vx;else e.x=rtx;}else e.x+=e.vx;e.y=e.y0+Math.sin(frame/22+e.ph)*14;}
+    else if(e.t==='carrier'){if(e.rz){/* v257: la capsula del rayo entra, frena y queda quieta en el lugar (antes seguia a la camara y no se podia alcanzar); baja a la altura del tiro derecho y se rompe tambien tocandola */var rtx=camX+W*0.72;if(!e.park){e.x+=e.vx;if(e.x<=rtx)e.park=1;}else if(e.x<camX+30)e.x=camX+30;e.y0+=((GY-60)-e.y0)*0.03;e.y=e.y0+Math.sin(frame/22+e.ph)*7;var cb=ebox(e);cb={x:cb.x-6,y:cb.y-6,w:cb.w+12,h:cb.h+24};if(whoHit(cb)>=0){e.hp=0;killE(e);continue;}}else{e.x+=e.vx;e.y=e.y0+Math.sin(frame/22+e.ph)*14;}}
     else if(e.t==='walker'&&e.sp){
       var dd=Math.abs(P.x-e.x);
       if(e.chg>0){e.chg--;e.x+=e.cdir*5.2;e.x=Math.max(camX+16,Math.min(camX+W-16,e.x));}
