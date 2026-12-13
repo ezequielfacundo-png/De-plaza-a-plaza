@@ -669,7 +669,7 @@ function drawEsp(e,sx){
     ctx.globalAlpha=wr?(0.88+0.12*Math.sin(frame/5)):0.95;rr(sx-bw/2,by-11,bw,14,6,E.c,INK);ctx.fillStyle='#ffffff';ctx.fillText(E.b,sx,by);ctx.restore();
   }
 }
-var MAG={mg:30,pi:10,sg:7},RLT={mg:100,pi:62,sg:95},SINPOT=/[?&]potenciadores=no/.test(location.search);
+var MAG={mg:30,pi:10,sg:7},RLT={mg:100,pi:62,sg:95},SINPOT=/[?&](potenciadores|rayo)=no/.test(location.search);
 /* municion contada: la ametralladora nunca se queda sin balas; pistola y escopeta tienen reserva y se cargan con cajas */
 var MLIBRE=/[?&]municion=libre/.test(location.search),RES0={pi:20,sg:14},RESMAX={pi:40,sg:28},CAJA={pi:10,sg:7};
 function ammoOf(q,g){if(!q.ammo)q.ammo={mg:MAG.mg,pi:MAG.pi,sg:MAG.sg};return q.ammo[g];}
@@ -2260,8 +2260,9 @@ function updatePlay(){
   }
   var i,j,e,b;
   /* capsulas voladoras con potenciadores */
+  /* ya no hay potenciadores: las capsulas comunes no salen; solo la azul del rayo, una vez por nivel */
   carrierT--;
-  if(carrierT<=0&&!bossOn){
+  if(false&&carrierT<=0&&!bossOn){
     carrierT=rint(780,1100);
     var dk=Math.random()<0.55?pickW():pick(WKEYS);
     var ce={t:'carrier',x:camX+W+30,y:120,y0:rnd(80,150),w:32,h:38,hp:2,vx:-1.1,vy:0,cd:0,ph:Math.random()*6.28,fl:0,tag:'',drop:dk};
@@ -2403,7 +2404,7 @@ function updatePlay(){
   updHz();
   /* pickups */
   for(i=pickups.length-1;i>=0;i--){var k=pickups[i];k.life--;
-    if(SINPOT&&(k.k==='spread'||k.k==='rayo'||WEAPONS[k.k]))k.k=(Math.random()<0.55?'heal':'gren');
+    if(k.k==='spread'||(WEAPONS[k.k]&&(k.k!=='rayo'||SINPOT)))k.k=(Math.random()<0.55?'heal':'gren');
     if(k.fall){k.vy+=0.2;k.y+=k.vy;if(k.y>=GY-12){k.y=GY-12;k.vy=0;k.fall=false;}}
     if(k.life<=0){pickups.splice(i,1);continue;}
     var pw=whoHit({x:k.x-8,y:k.y-8,w:16,h:16});
@@ -2449,7 +2450,7 @@ function updatePlay(){
     if(al.t>0)al.t--;
     if(!al.done&&state==='play'&&nearAny(al.x,34)>=0){
       al.done=true;sfx('pick');
-      if(NPCS[al.i][al.k].ally){forP(function(){P.hp=10;P.spread=900;});}
+      if(NPCS[al.i][al.k].ally){forP(function(){P.hp=10;});}
       openTalk(al);break;
     }
   }
@@ -2928,7 +2929,7 @@ function showTitle(){
   var h=(CARDIMG.p?'<img class="cimg" alt="" src="'+CARDIMG.p+'">':'')+'<span class="tag">Historia Argentina Reciente · 1945-1955</span><h2>Peroncito y Evita contra el liberalismo</h2>'+
   '<p>Empieza con una Plaza de Mayo llena de trabajadores el 17 de octubre de 1945 y termina con otra Plaza de Mayo, bombardeada, el 16 de junio de 1955. En el medio, diez años que cambiaron la Argentina.</p>'+
   '<p>En las quince etapas avanzás, saltás y enfrentás <b>obstáculos sociales</b> y personajes de la época: despidos, salarios bajos, exclusión, enfermedad y barreras de clase. Podés disparar o pelear a golpes. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
-  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X, botones superiores o gatillos para disparar, Y para cambiar entre arma y golpe, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z, J, C, F, Ctrl o Shift para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Potenciadores:</b> rompé las cápsulas voladoras y agarrá lo que suelten: aguinaldo (triángulos), vacaciones pagas (sombrillitas), derecho jubilatorio (bastones que persiguen), derecho sanitario (cruces), que cambian lo que tira la ametralladora, y el rayo peronizador (sale una sola vez por nivel: durante 5 segundos un rayo azul dispara solo y desintegra lo que toca). <b>Armas</b> (Q cambia de arma): la ametralladora tira ráfagas de 30 balas que se abren si mantenés apretado; la pistola tiene 10 balas, es precisa, pega fuerte y atraviesa (si tocás rápido, tira más rápido); la escopeta tiene 7 cartuchos: cada escopetazo larga 5 perdigones y una onda de choque que empuja a los que están cerca. Cuando se vacía, el arma recarga sola; también recarga si dejás de tirar un ratito, o con la tecla R.<br><b>Ayuda:</b> los panes recuperan vida y las estrellas refuerzan tus balas. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
+  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X, botones superiores o gatillos para disparar, Y para cambiar entre arma y golpe, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z, J, C, F, Ctrl o Shift para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Rayo peronizador:</b> sale una sola vez por nivel en una cápsula azul voladora. Rompela y agarralo: durante 5 segundos un rayo azul dispara solo y desintegra lo que toca. <b>Armas</b> (Q cambia de arma): la ametralladora tira ráfagas de 30 balas que se abren si mantenés apretado; la pistola tiene 10 balas, es precisa, pega fuerte y atraviesa (si tocás rápido, tira más rápido); la escopeta tiene 7 cartuchos: cada escopetazo larga 5 perdigones y una onda de choque que empuja a los que están cerca. Cuando se vacía, el arma recarga sola; también recarga si dejás de tirar un ratito, o con la tecla R.<br><b>Ayuda:</b> los panes recuperan vida. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
   '<div style="margin-top:6px"><b>Elegí tu personaje</b></div>'+charHtml()+plHtml()+
   '<div class="note"><b>Instalarlo como app (gratis):</b> en Android con Chrome, tocá el menú ⋮ y «Instalar app» (o el botón «Instalar en el celu» si aparece). En iPhone, abrilo en Safari, tocá Compartir y «Agregar a inicio». Una vez instalado funciona sin internet.</div>'+
   '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button> <button class="go alt" data-act="net:menu">Jugar online (2 celulares)</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
@@ -4898,7 +4899,7 @@ function drawShots(){
     }else if(hd.t<110){ctx.save();ctx.textAlign='center';ctx.font='bold 10px DM Sans, sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(15,18,36,.9)';ctx.fillStyle='#fff';ctx.globalAlpha=Math.min(1,(110-hd.t)/30);
       ctx.strokeText(hd.say,hsx,GY-62-hd.t*0.12);ctx.fillText(hd.say,hsx,GY-62-hd.t*0.12);ctx.restore();}
   }
-  for(i=0;i<pickups.length;i++){var k=pickups[i],px=k.x-camX;if(SINPOT&&(k.k==='spread'||k.k==='rayo'||WEAPONS[k.k]))k.k=(Math.random()<0.55?'heal':'gren');
+  for(i=0;i<pickups.length;i++){var k=pickups[i],px=k.x-camX;if(k.k==='spread'||(WEAPONS[k.k]&&(k.k!=='rayo'||SINPOT)))k.k=(Math.random()<0.55?'heal':'gren');
     if(k.life<120&&Math.floor(frame/5)%2===0)continue;
     if(k.k==='heal'){ctx.fillStyle='#e8c08a';ctx.beginPath();ctx.ellipse(px,k.y,9,6,0,0,6.3);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=INK;ctx.font='bold 8px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('PAN',px,k.y+3);ctx.textAlign='left';}
     else if(k.k==='am'){drawCaja(px,k.y,k.fix);}
@@ -5087,7 +5088,7 @@ function startMini(){
 function endMini(win){
   var v=miniSave;st=v.st;enemies=v.enemies;bullets=[];ebullets=[];hz=[];pickups=v.pickups;expl=[];plats=v.plats;spawns=v.spawns;gates=v.gates;gateOn=v.gateOn;gateX=v.gateX;waveN=v.waveN;carrierT=v.carrierT;bossOn=v.bossOn;allies=v.allies;beams=[];
   camX=v.camX;miniOn=false;PLY.forEach(function(q,qi){q.x=doorX()+36-qi*18;q.y=GY;q.vy=0;});miniSave=null;doorDone=true;sfx('pick');
-  if(win){forP(function(){P.hp=10;P.spread=900;});announce={w:{name:curMini().no,txt:curMini().to,col:'#e8c86a'},t:300};}
+  if(win){forP(function(){P.hp=10;});announce={w:{name:curMini().no,txt:curMini().to,col:'#e8c86a'},t:300};}
 }
 function miniTick(){
   var live=0,i;

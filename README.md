@@ -28,17 +28,8 @@ Juego de historia argentina para el celular y la compu, al estilo de los clásic
 
 - **Munición contada:** la ametralladora nunca se queda sin balas. La pistola y la escopeta tienen una reserva (arrancás cada nivel con 20 balas de pistola y 14 cartuchos, además del cargador) y al recargar se descuenta de ahí. Abajo del nombre del arma se ve el cargador y lo que queda en reserva. Las cajas de munición (+10 de pistola y +7 cartuchos) están antes de cada enemigo con escudo y cada tirador, a mitad del nivel y antes del jefe; el escudo y el tirador sueltan otra la mitad de las veces. Si te quedás sin nada en un arma, volvés solo a la ametralladora. Si tenés un escudo enfrente y no te queda ningún cartucho, al rato te tiran una caja. Para comparar con balas infinitas, agregá `?municion=libre` al link.
 
-- **Potenciadores:** cápsulas voladoras que, al romperlas, sueltan un arma temporal (unos 16 segundos) con un concepto histórico detrás. Solo cambian lo que tira la ametralladora: la pistola y la escopeta tiran siempre lo suyo. Para probar el juego sin ningún potenciador (ni estrellas ni rayo), agregá `?potenciadores=no` al link.
-
-  | Potenciador | Arma |
-  |---|---|
-  | Aguinaldo | Triángulos dorados pesados y lentos que pegan el triple y empujan |
-  | Vacaciones pagas | Sombrillitas en arco que al caer revientan y golpean a todos los que estén cerca |
-  | Derecho jubilatorio | Bastones lentos que buscan solos al obstáculo más cercano y pegan fuerte |
-  | Derecho sanitario | Cruces rápidas que atraviesan a dos obstáculos y devuelven corazones |
-  | Rayo peronizador | Sale **una sola vez por nivel**, en una cápsula azul a mitad de camino. Durante 5 segundos un rayo azul dispara solo, busca a los obstáculos y los desintegra. Con `?rayo=onda` en el link, en vez del rayo salen ondas expansivas (para comparar). |
-
-  Cada arma tira una sola cosa por disparo. Las estrellas ya no dan disparo triple: refuerzan las balas (pegan uno más). Para sumar un potenciador nuevo, agregá una entrada en `WEAPONS` y un caso en `fireP()` dentro de `src/juego.html`.
+- **Sin potenciadores:** ya no salen cápsulas con armas temporales ni estrellas. Lo único que queda es el **rayo peronizador**: sale una sola vez por nivel, en una cápsula azul a mitad de camino. Durante 5 segundos un rayo azul dispara solo, busca a los obstáculos y los desintegra. Con `?rayo=onda` en el link, en vez del rayo salen ondas expansivas (para comparar); con `?rayo=no` o `?potenciadores=no` no sale ni el rayo. El código de los potenciadores viejos (`WEAPONS`) sigue en `src/juego.html` por si se quieren volver a usar.
+- **Recarga animada:** mientras recarga, Peroncito tiene su propia animación para cada arma (6 cuadros, dibujos hechos con Gemini). Con `?recarga=sin` se apaga para comparar.
 - **3 protagonistas:** Descamisado, Obrera y Peón rural.
 - **Música:** cada nivel tiene su versión de la Marcha Peronista y al derrotar a un jefe suena la marcha. Toda la música se elige en un solo archivo, `musica.js` (ver abajo). Si falta un tema, suena una melodía arcade hecha por el propio juego, sin derechos de autor.
 - **Opciones:** vida infinita (viene activada), dificultad, disparo automático, controles en pantalla (mostrar, ocultar, transparencia y tamaño), volumen de música y efectos.
