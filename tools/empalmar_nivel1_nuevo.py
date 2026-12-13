@@ -1,5 +1,6 @@
 """Arma el fondo continuo del nivel 1 nuevo a partir de las 8 imagenes (1.jpg ... 8.jpeg).
-Uso: python3 -I stitch.py CARPETA_ENTRADA CARPETA_SALIDA
+Uso: python3 -I empalmar_nivel1_nuevo.py CARPETA_ENTRADA CARPETA_SALIDA [CALIDAD] [TOPE_ESCALA]
+  Version celu: sin tope. Version tele: TOPE_ESCALA 3 (1080 px de alto), con las imagenes agrandadas.
 - Todas quedan a la misma altura y con la vereda a la altura del piso del juego (GY=300 de 360).
 - Las uniones se funden con un corte que busca las zonas parecidas (cielo, calle) y un empalme de color suave.
 """
@@ -14,6 +15,7 @@ ims = [Image.open(src + '/' + n).convert('RGB') for n in names]
 A = [im.width / im.height for im in ims]
 Hd = (LEN + MARGIN + 7 * O) / sum(A)
 K = max(im.height for im in ims) / Hd  # escala de trabajo: la mas alta de las originales
+TOPE = float(sys.argv[4]) if len(sys.argv) > 4 else 99  # tope de alto de cada pieza (ej. 3 = 1080 px, version tele)
 KN = [im.height / Hd for im in ims]  # cada pieza se guarda a la resolucion de su original, sin agrandar
 SIG = SIG * K / 1.25
 BH = int(round(H * K))
@@ -80,7 +82,7 @@ tiles = []
 for j in range(8):
     xa = bounds[j]; xb = bounds[j + 1]
     p = img.crop((int(round(xa * K)), 0, min(TW, int(round(xb * K))), BH))
-    kn = min(K, KN[j]); th = int(round(H * kn)); tw = int(round((xb - xa) * kn))
+    kn = min(K, KN[j], TOPE); th = int(round(H * kn)); tw = int(round((xb - xa) * kn))
     if (tw, th) != p.size:
         p = p.resize((tw, th), Image.LANCZOS)
     fn = 'n1_%d.jpg' % (j + 1)

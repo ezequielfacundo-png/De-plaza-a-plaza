@@ -44,6 +44,8 @@ Respetá las comillas `' '` y la coma del final de cada línea. En `musica.js` t
 Hay una versión aparte del nivel 1 con 8 fondos nuevos empalmados en una sola calle continua, sin cortes a negro entre tramos. El nivel 1 de siempre no cambia: el nuevo se ve solo si la dirección lleva `nivel1=nuevo`, por ejemplo `.../?nivel1=nuevo` o `.../?corrido=1&nivel1=nuevo`.
 
 - Los fondos están en `fondos/nivel1-nuevo/` (8 piezas de una misma tira).
+- En pantallas grandes (tele o compu Full HD, sin pantalla táctil) usa los de `fondos/nivel1-nuevo/tele/`, de 1080 px de alto, armados con las imágenes agrandadas con Upscayl. En celus y tablets esos no se descargan. Para probar a mano: `&fondos=tele` o `&fondos=celu`.
+- Versión tele: `python3 tools/empalmar_nivel1_nuevo.py CARPETA_AGRANDADAS CARPETA_SALIDA 88 3` (el 3 deja cada pieza en 1080 px de alto).
 - Se arman con `python3 tools/empalmar_nivel1_nuevo.py CARPETA_CON_1_A_8 CARPETA_SALIDA`: deja todas las imágenes a la misma altura, pone la vereda a la altura del piso del juego y funde las uniones.
 - Si gusta, se puede dejar como nivel 1 de siempre; si no, alcanza con no usar el parámetro (o borrar la carpeta).
 

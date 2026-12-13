@@ -4297,7 +4297,15 @@ var N1NEW=/[?&]nivel1=nuevo/i.test(location.search);
 var N1BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],
   starts:[0,875,1948,4525,5598,8319,9392,10157],zon:[0,0,1,1,2,2,3,4]};/* donde empieza cada imagen y que cartel de lugar le toca */
 if(N1NEW){(function(){var T=[['n1_1.jpg',0,875],['n1_2.jpg',875,1073],['n1_3.jpg',1948,2577],['n1_4.jpg',4525,1073],['n1_5.jpg',5598,2721],['n1_6.jpg',8319,1073],['n1_7.jpg',9392,765],['n1_8.jpg',10157,1183.0]];
-  T.forEach(function(t){var im=new Image();im.src='fondos/nivel1-nuevo/'+t[0];N1BG.tiles.push({im:im,x:t[1],w:t[2]});});})();}
+  /* v231: en pantallas grandes (tele, compu con pantalla Full HD) usa los fondos de 1080 px de alto de fondos/nivel1-nuevo/tele/;
+     en celus y tablets (pantalla tactil) o pantallas chicas usa los de siempre y los de tele no se descargan.
+     Para probar a mano: &fondos=tele o &fondos=celu. Si un fondo de tele no carga, usa el de celu. */
+  var q=location.search,d=window.devicePixelRatio||1,tact=!!(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches),
+    alto=Math.min(screen.width||0,screen.height||0)*d,tele=/[?&]fondos=tele/i.test(q)||(!/[?&]fondos=celu/i.test(q)&&!tact&&alto>=1000);
+  N1BG.tele=tele;
+  T.forEach(function(t){var o={im:new Image(),x:t[1],w:t[2],hd:tele};
+    o.im.onerror=function(){if(o.hd){o.hd=false;o.im=new Image();o.im.src='fondos/nivel1-nuevo/'+t[0];}};
+    o.im.src='fondos/nivel1-nuevo/'+(tele?'tele/':'')+t[0];N1BG.tiles.push(o);});})();}
 function drawN1(B){
   var i,t,x;ctx.fillStyle=B.fill;ctx.fillRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   for(i=0;i<B.tiles.length;i++){t=B.tiles[i];x=Math.floor(t.x-camX);if(x>W||x+t.w<0)continue;
