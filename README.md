@@ -8,17 +8,25 @@ Juego de historia argentina para el celular y la compu, al estilo de los clásic
 - **Personajes que hablan:** 3 por etapa, vestidos según la época (peón rural, obrera, ferroviaria, enfermera, estudiante, etc.). Al acercarte te cuentan cómo era la vida antes y qué cambió, incluyendo críticas y debates. En la etapa del voto femenino la aliada es una delegada rubia con peinado de los años cuarenta. Son personajes ilustrativos, no personas reales. Hay que leer todo para poder seguir.
 - **Instalable:** funciona como app (PWA) en Android, iPhone y compu, y sin internet una vez instalada. Los archivos `manifest.webmanifest`, `sw.js` e `icons/` lo hacen posible.
 - **Autoevaluación:** los carteles y las charlas no tienen reloj. El texto queda a la vista y, para seguir, hay que contestar una pregunta de opción múltiple (si te equivocás, releés y probás de nuevo). Las preguntas están en `QS` y `QN` dentro de `src/juego.html`. Funciona con toque, teclado (flechas, 1/2/3, Enter) y joystick.
+- **Armas de base:** se cambian con el botón de arma (o la tecla Q) y cada una sirve para algo distinto. Cada disparo tiene fogonazo, vaina que salta, retroceso e impacto que empuja al enemigo.
+
+  | Arma | Cómo se siente |
+  |---|---|
+  | Ametralladora | Ráfaga de balas chicas (unas 8 por segundo). Si mantenés apretado, la ráfaga se va abriendo. Buena contra muchos enemigos débiles. |
+  | Pistola | Precisa y de largo alcance: cada tiro pega como tres y atraviesa a dos enemigos. Si tocás rápido, tira más rápido. |
+  | Escopeta | Destroza de cerca y empuja fuerte, pero de lejos casi no hace nada. Lenta de recargar. |
+
 - **Potenciadores:** cápsulas voladoras que, al romperlas, sueltan un arma temporal (unos 16 segundos) con un concepto histórico detrás:
 
   | Potenciador | Arma |
   |---|---|
-  | Aguinaldo | Triángulos dorados que pegan el doble |
-  | Vacaciones pagas | Sombrillitas lanzadas en arco que atraviesan varios obstáculos |
-  | Derecho jubilatorio | Bastones de jubilados que giran y persiguen a los obstáculos |
-  | Derecho sanitario | Cruces que atraviesan obstáculos y devuelven 2 corazones |
-  | Rayo peronizador | Rayo azul: los obstáculos tocados dejan de atacarte y se pasan de tu lado |
+  | Aguinaldo | Triángulos dorados pesados y lentos que pegan el triple y empujan |
+  | Vacaciones pagas | Sombrillitas en arco que al caer revientan y golpean a todos los que estén cerca |
+  | Derecho jubilatorio | Bastones lentos que buscan solos al obstáculo más cercano y pegan fuerte |
+  | Derecho sanitario | Cruces rápidas que atraviesan a dos obstáculos y devuelven corazones |
+  | Rayo peronizador | Sale **una sola vez por nivel**, en una cápsula azul a mitad de camino. Durante 5 segundos un rayo azul dispara solo, busca a los obstáculos y los desintegra. Con `?rayo=onda` en el link, en vez del rayo salen ondas expansivas (para comparar). |
 
-  Para sumar uno nuevo, agregá una entrada en `WEAPONS` y un caso en `fireP()` dentro de `src/juego.html`.
+  Cada arma tira una sola cosa por disparo. Las estrellas ya no dan disparo triple: refuerzan las balas (pegan uno más). Para sumar un potenciador nuevo, agregá una entrada en `WEAPONS` y un caso en `fireP()` dentro de `src/juego.html`.
 - **3 protagonistas:** Descamisado, Obrera y Peón rural.
 - **Música:** cada nivel tiene su versión de la Marcha Peronista y al derrotar a un jefe suena la marcha. Toda la música se elige en un solo archivo, `musica.js` (ver abajo). Si falta un tema, suena una melodía arcade hecha por el propio juego, sin derechos de autor.
 - **Opciones:** vida infinita (viene activada), dificultad, disparo automático, controles en pantalla (mostrar, ocultar, transparencia y tamaño), volumen de música y efectos.
