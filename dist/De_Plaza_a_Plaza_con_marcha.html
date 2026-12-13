@@ -4292,14 +4292,14 @@ function drawImgBG(B){
 }
 var ZB=[7,101,102,103,0];
 /* v229: nivel 1 nuevo, de prueba (?nivel1=nuevo). Los 8 fondos de Gemini empalmados en una sola tira continua
-   (fondos/nivel1-nuevo/, armada con tools/empalmar_nivel1_nuevo.py). Sin el parametro, el nivel 1 de siempre queda igual. */
+   (fondos/nivel1-nuevo/, armada con tools/empalmar_nivel1_nuevo.py; v230: cada pieza a la resolucion de su original). Sin el parametro, el nivel 1 de siempre queda igual. */
 var N1NEW=/[?&]nivel1=nuevo/i.test(location.search);
 var N1BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],
   starts:[0,876,1951,4523,5597,8315,9389,10156],zon:[0,0,1,1,2,2,3,4]};/* donde empieza cada imagen y que cartel de lugar le toca */
-if(N1NEW){(function(){var T=[['n1_1.jpg',0.0,1417.6],['n1_2.jpg',1417.6,1417.6],['n1_3.jpg',2835.2,1417.6],['n1_4.jpg',4252.8,1417.6],['n1_5.jpg',5670.4,1417.6],['n1_6.jpg',7088.0,1417.6],['n1_7.jpg',8505.6,1417.6],['n1_8.jpg',9923.2,1416.8]];
+if(N1NEW){(function(){var T=[['n1_1.jpg',0,876],['n1_2.jpg',876,1075],['n1_3.jpg',1951,2572],['n1_4.jpg',4523,1074],['n1_5.jpg',5597,2718],['n1_6.jpg',8315,1074],['n1_7.jpg',9389,767],['n1_8.jpg',10156,1184.0]];
   T.forEach(function(t){var im=new Image();im.src='fondos/nivel1-nuevo/'+t[0];N1BG.tiles.push({im:im,x:t[1],w:t[2]});});})();}
 function drawN1(B){
-  var i,t,x;ctx.fillStyle=B.fill;ctx.fillRect(0,0,W,H);ctx.imageSmoothingEnabled=true;
+  var i,t,x;ctx.fillStyle=B.fill;ctx.fillRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   for(i=0;i<B.tiles.length;i++){t=B.tiles[i];x=Math.floor(t.x-camX);if(x>W||x+t.w<0)continue;
     if(t.im.complete&&t.im.naturalWidth)ctx.drawImage(t.im,x,0,Math.ceil(t.w)+1,H);}
   ctx.imageSmoothingEnabled=false;

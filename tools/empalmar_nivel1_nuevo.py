@@ -9,10 +9,13 @@ import numpy as np
 src = sys.argv[1]; out = sys.argv[2]
 names = ['1.jpg', '2.jpeg', '3.jpg', '4.jpeg', '5.jpg', '6.jpeg', '7.jpg', '8.jpeg']
 walk = [0.86, 0.86, 0.85, 0.835, 0.845, 0.85, 0.815, 0.81]  # linea de la vereda donde camina (fraccion de la altura)
-LEN = 11300; GY = 300; H = 360; O = 220; SIG = 18; K = 1.25; MARGIN = 40; F = 10; CR = 320
+LEN = 11300; GY = 300; H = 360; O = 220; SIG = 18; QUAL = int(sys.argv[3]) if len(sys.argv) > 3 else 88; K = 1.25; MARGIN = 40; F = 10; CR = 320
 ims = [Image.open(src + '/' + n).convert('RGB') for n in names]
 A = [im.width / im.height for im in ims]
 Hd = (LEN + MARGIN + 7 * O) / sum(A)
+K = max(im.height for im in ims) / Hd  # escala de trabajo: la mas alta de las originales
+KN = [im.height / Hd for im in ims]  # cada pieza se guarda a la resolucion de su original, sin agrandar
+SIG = SIG * K / 1.25
 BH = int(round(H * K))
 segs = []; X = 0.0
 for i in range(8):
@@ -71,11 +74,17 @@ for i, im in enumerate(ims):
     canvas[:, x0 + ov:x1] = band[:, ov:]
     starts.append(round(X + O / 2))
 img = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
-img.save(out + '/full.png')
-n = math.ceil(TW / 2000); TILE = math.ceil(TW / n); tiles = []
-for j in range(n):
-    x = j * TILE; p = img.crop((x, 0, min(TW, x + TILE), BH)); fn = 'n1_%d.jpg' % (j + 1)
-    p.save(out + '/' + fn, quality=84, optimize=True, progressive=True)
-    tiles.append([fn, round(x / K, 2), round(p.width / K, 2)])
-info = {'total': round(total, 1), 'k': K, 'tiles': tiles, 'starts': starts, 'Hd': round(Hd, 1)}
+img.resize((int(TW * 1.25 / K), int(BH * 1.25 / K)), Image.LANCZOS).save(out + '/full.png')
+bounds = starts + [total]
+tiles = []
+for j in range(8):
+    xa = bounds[j]; xb = bounds[j + 1]
+    p = img.crop((int(round(xa * K)), 0, min(TW, int(round(xb * K))), BH))
+    kn = min(K, KN[j]); th = int(round(H * kn)); tw = int(round((xb - xa) * kn))
+    if (tw, th) != p.size:
+        p = p.resize((tw, th), Image.LANCZOS)
+    fn = 'n1_%d.jpg' % (j + 1)
+    p.save(out + '/' + fn, quality=QUAL, subsampling=0, optimize=True, progressive=True)
+    tiles.append([fn, round(xa, 2), round(xb - xa, 2), tw, th])
+info = {'total': round(total, 1), 'k': 1.25, 'tiles': tiles, 'starts': starts, 'Hd': round(Hd, 1)}
 json.dump(info, open(out + '/n1.json', 'w')); print(json.dumps(info))
