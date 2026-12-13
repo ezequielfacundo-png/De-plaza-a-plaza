@@ -53,11 +53,11 @@ Hay una versión aparte del nivel 1 con 8 fondos nuevos empalmados en una sola c
 
 ## Nivel 2 nuevo (de prueba)
 
-Versión aparte del nivel 2 con fondos nuevos (fábrica textil, telares, Caja de Jubilaciones y plaza) en una sola tira continua. Se ve con `nivel2=nuevo` en la dirección, y también al llegar al nivel 2 jugando con `nivel1=nuevo`. Sin eso, el nivel 2 de siempre no cambia.
+Versión aparte del nivel 2 con fondos nuevos (fábrica textil, calle de fábricas, Caja de Jubilaciones y plaza) en una sola tira continua. Se ve con `nivel2=nuevo` en la dirección, y también al llegar al nivel 2 jugando con `nivel1=nuevo`. Sin eso, el nivel 2 de siempre no cambia.
 
-- Los fondos están en `fondos/nivel2-nuevo/` (5 piezas). Orden: 02, 05, 01, 03, 04 de las imágenes originales (la 06, el patio con la camioneta y los galpones, se sacó en la v235 porque quedaba muy grande). Para que las demás se vean igual, el nivel 2 nuevo mide 8422 en vez de 9900.
-- Se arman con `python3 tools/empalmar_nivel_nuevo.py CARPETA CARPETA_SALIDA 88 4`; la carpeta lleva un `orden.json` con el orden, la línea de vereda de cada imagen (`walk`), su tamaño relativo (`esc`: la 01 y la 03 van más chicas para que entren los carteles), el largo del nivel (`len`: 8422) y el nombre de las piezas (`pref`: `n2_`).
-- Usado: `{"names":["02.png","05.png","01.png","03.png","04.png"],"walk":[0.875,0.9,0.865,0.865,0.895],"esc":[1,1,0.63,0.63,1],"len":8422,"pref":"n2_"}` (la 01 y la 03 recortadas antes: sin las franjas blancas de arriba y abajo).
+- Los fondos están en `fondos/nivel2-nuevo/` (4 piezas, 1,9 MB). Desde la v235 usa las 4 imágenes que eligió Ezequiel, en este orden: 1 (fábrica La Unión con la Caja de previsión), 2 (calle de fábricas), 3 (Caja de Jubilaciones) y 4 (plaza). El patio con la camioneta y los telares se sacaron. Para que se vean del mismo tamaño que en la v234, el nivel 2 nuevo mide 6986 en vez de 9900.
+- Se arman con `python3 tools/empalmar_nivel_nuevo.py CARPETA CARPETA_SALIDA 88 4`; la carpeta lleva un `orden.json` con el orden, la línea de vereda de cada imagen (`walk`), su tamaño relativo (`esc`: la 1 y la 3 van más chicas para que entren los carteles), el largo del nivel (`len`) y el nombre de las piezas (`pref`: `n2_`).
+- Usado: `{"names":["1.jpg","2.jpg","3.jpg","4.jpg"],"walk":[0.865,0.875,0.862,0.895],"esc":[0.63,1,0.63,1],"len":6986,"pref":"n2_"}`.
 ## Cómo jugar
 
 | | |
