@@ -18,13 +18,15 @@ Juego de historia argentina para el celular y la compu, al estilo de los clásic
 
   Cuando el cargador se vacía, el arma recarga sola (aparece «RECARGANDO» arriba del personaje). También recarga si dejás de tirar un ratito, o con la tecla R. Las balas que quedan se ven abajo del nombre del arma.
 
-- **Enemigos que piden otra arma:** en cada nivel aparecen tres enemigos especiales, con un cartelito arriba que dice qué arma conviene (titila si tenés otra). La primera vez que aparece cada uno, un aviso explica cómo vencerlo. Primero sale uno de cada, separados, y en los niveles de más adelante salen más.
+- **Enemigos especiales:** en cada nivel aparecen tres enemigos especiales. No tienen ningún cartel que diga con qué tirarles: cada arma les hace distinto daño y se descubre jugando. La primera vez que aparece cada uno, un aviso cuenta qué hace (sin decir el arma). Primero sale uno de cada, separados, y en los niveles de más adelante salen más.
 
-  | Enemigo | Qué hace | Cómo se vence |
+  | Enemigo | Qué hace | Cómo le pega cada arma |
   |---|---|---|
-  | Con escudo de chapa | Camina despacio con un escudo adelante. De frente, las balas le rebotan. | Con la escopeta (rompe el escudo), con una granada, o saltándolo y tirándole por la espalda mientras se da vuelta. |
-  | Tirador de lejos | Se queda lejos y retrocede si te acercás. Apunta con una línea roja y tira un tiro rápido. Tiene casco. | Con la pistola: solo le entran los tiros fuertes. Cuando ves la línea roja, saltá o agachate. |
-  | Patota | Un grupo rápido que entra por los dos lados. Cada impacto les saca uno solo y el de adelante tapa a los de atrás. | Con la ametralladora, que además los frena con la ráfaga. La escopeta de cerca también sirve. |
+  | Con escudo de chapa | Camina despacio con un escudo adelante y se da vuelta despacio. | Cualquier arma rompe el escudo: la escopeta enseguida, la pistola en unos tiros y la ametralladora es la que más tarda. Por la espalda le entra todo. Una granada lo rompe de una. |
+  | Tirador de lejos | Se queda lejos y retrocede si te acercás. Apunta con una línea roja y tira un tiro rápido. Tiene casco. | El casco frena parte del daño: la pistola le pega entero, la escopeta y la ametralladora le sacan menos. Cuando ves la línea roja, saltá o agachate. |
+  | Patota | Un grupo rápido que entra por los dos lados. Cada impacto les saca uno solo y el de adelante tapa a los de atrás. | La ametralladora además los frena con la ráfaga; la escopeta de cerca también sirve. |
+
+- **Jefes por etapas:** primero hay que romper las dos luces rojas. Cuando le queda la mitad de la vida (la rayita en la barra), el jefe se enoja: se mueve más, avisa con un "!" y te embiste, y encadena ataques. Además se cubre con una coraza que hace rebotar los tiros: solo queda al descubierto (brilla en rojo) mientras ataca o embiste, y ahí hay que pegarle.
 
 - **Munición contada:** la ametralladora nunca se queda sin balas. La pistola y la escopeta tienen una reserva (arrancás cada nivel con 20 balas de pistola y 14 cartuchos, además del cargador) y al recargar se descuenta de ahí. Abajo del nombre del arma se ve el cargador y lo que queda en reserva. Las cajas de munición (+10 de pistola y +7 cartuchos) están antes de cada enemigo con escudo y cada tirador, a mitad del nivel y antes del jefe; el escudo y el tirador sueltan otra la mitad de las veces. Si te quedás sin nada en un arma, volvés solo a la ametralladora. Si tenés un escudo enfrente y no te queda ningún cartucho, al rato te tiran una caja. Para comparar con balas infinitas, agregá `?municion=libre` al link.
 
