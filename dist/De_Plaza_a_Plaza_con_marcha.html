@@ -99,6 +99,7 @@ body.fs #ctl .stick{pointer-events:auto;width:112px;height:112px}
 .go{display:inline-block;margin-top:10px;padding:12px 20px;border:3px solid var(--ink);background:var(--gold);color:var(--ink);font:700 16px 'DM Sans',system-ui,sans-serif;border-radius:12px;cursor:pointer}
 .go.alt{background:var(--sky)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.gpf{outline:4px solid #ffd24a!important;outline-offset:3px;box-shadow:0 0 0 7px rgba(27,31,58,.55)!important}
 .chip{padding:7px 10px;border:2px solid var(--ink);background:var(--bone);border-radius:10px;font:700 12px 'DM Sans',system-ui,sans-serif;cursor:pointer}
 .ctrlhelp{font-size:13px;background:var(--sky);padding:8px 12px;border-radius:8px;margin:8px 0;line-height:1.5;text-align:left}
 noscript{display:block;padding:20px;text-align:center}
@@ -1027,11 +1028,11 @@ function hitAll(bx){var r=false;forP(function(){if(hit(bx,pbox())){r=true;hurtP(
 function newPlayer(x){return {x:x,y:GY,vx:0,vy:0,face:1,hp:10,inv:0,cd:0,spread:0,wp:'base',wt:0,onGround:true,jh:false,aimx:1,aimy:0,moving:false,duck:false};}
 
 /* joystick / control de consola (Gamepad API): stick o cruceta, A/B saltar, X/gatillos disparar, Y arma/golpe, Start pausa */
-var gp2={left:false,right:false,jump:false,fire:false,up:false,down:false},gpMW2=false;
-var gp={left:false,right:false,jump:false,fire:false,up:false,down:false,start:false},gpWas=false,gpUpWas=false,gpDnWas=false,gpJWas=false,gpMWas=false;
+var gp2={left:false,right:false,jump:false,fire:false,up:false,down:false,slide:false},gpMW2=false,padLB=[],padRB=[],gmNav={w:0,a:0,b:0,el:null};
+var gp={left:false,right:false,jump:false,fire:false,up:false,down:false,start:false,slide:false},gpWas=false,gpUpWas=false,gpDnWas=false,gpJWas=false,gpMWas=false;
 function pollPad(){
   var pads=null;try{pads=navigator.getGamepads?navigator.getGamepads():null;}catch(e){}
-  var G=[gp,gp2],st0=false,dn0=false,mb0=false,mb1=false,cnt=0,gk;for(gk=0;gk<2;gk++){G[gk].left=G[gk].right=G[gk].jump=G[gk].fire=G[gk].up=G[gk].down=false;}
+  var G=[gp,gp2],st0=false,dn0=false,mb0=false,mb1=false,cnt=0,gk;for(gk=0;gk<2;gk++){G[gk].left=G[gk].right=G[gk].jump=G[gk].fire=G[gk].up=G[gk].down=G[gk].slide=false;}var mA=false,mB=false,mD=0;
   if(pads){for(var i=0;i<pads.length;i++){var g=pads[i];if(!g||!g.connected)continue;var T=(opt.pl===2&&cnt>0)?1:0,gg=G[T];cnt++;
     var ax=g.axes[0]||0,ay=g.axes[1]||0,bt=function(n){return g.buttons[n]&&g.buttons[n].pressed;};
     if(bt(8)){if(!popeH[i]){popeH[i]=true;if((state==='play'||state==='final')&&PLY[T]&&!NET.role)cycleGun(T);}}else popeH[i]=false;
@@ -1049,8 +1050,15 @@ function pollPad(){
     if(ax>0.4||bt(15))gg.right=true;
     if(ay<-0.5||bt(12))gg.up=true;
     if(ay>0.5||bt(13)){gg.down=true;dn0=true;}
-    if(bt(0)||bt(1))gg.jump=true;
-    if(bt(2)||bt(4)||bt(5)||bt(6)||bt(7))gg.fire=true;
+    var std=(g.mapping==='standard');
+    if(bt(0)||(!std&&bt(1)))gg.jump=true;
+    if(std&&bt(1))gg.slide=true;
+    if(bt(2)||bt(6)||bt(7)||(!std&&(bt(4)||bt(5))))gg.fire=true;
+    if(std){var plq=PLY[T],pOk=(state==='play'||state==='final')&&plq&&!NET.role;
+      if(bt(4)){if(!padLB[i]&&pOk)cycleGun(T);padLB[i]=true;}else padLB[i]=false;
+      if(bt(5)){if(!padRB[i]&&pOk&&!plq.melee)startRl(plq);padRB[i]=true;}else padRB[i]=false;}
+    if(bt(0))mA=true;if(bt(1))mB=true;
+    if(ay<-0.5||bt(12)||ax<-0.5||bt(14))mD=-1;else if(ay>0.5||bt(13)||ax>0.5||bt(15))mD=1;
     if(bt(3)){if(T)mb1=true;else mb0=true;}
     if(bt(9))st0=true;
   }}
@@ -1069,24 +1077,43 @@ function pollPad(){
     if(gp.jump&&!gpJWas)trySkipSign();
   }
   else if(state==='teach'&&gp.jump&&!gpJWas)trySkipSign();
+  else if(state==='final'&&gp.jump&&!gpJWas&&typeof finalContinue==='function')finalContinue();
   gpUpWas=gp.up;gpDnWas=dn0;gpJWas=gp.jump;
   gpWas=st0;
+  gpMenu(mA,mB,mD,cnt>0);
 }
+/* v253: menus con joystick: cruceta o palanca eligen el boton, A lo aprieta, B vuelve */
+function gpMenu(a,b,d,pad){
+  var on=pad&&ov&&ov.style.display!=='none';
+  if(!on){if(gmNav.el){gmNav.el.classList.remove('gpf');gmNav.el=null;gmNav.act=null;}gmNav.w=d;gmNav.a=a;gmNav.b=b;return;}
+  var list=[].slice.call(card.querySelectorAll('button,[data-act]')).filter(function(el){return el.offsetParent!==null&&!el.disabled;});
+  if(!list.length){gmNav.w=d;gmNav.a=a;gmNav.b=b;return;}
+  var ix=list.indexOf(gmNav.el);
+  if(ix<0&&gmNav.act){for(var mi=0;mi<list.length;mi++)if(list[mi].getAttribute('data-act')===gmNav.act){ix=mi;setGpf(list[mi]);break;}}
+  if(ix<0){var go=card.querySelector('.go');ix=Math.max(0,list.indexOf(go));setGpf(list[ix]);}
+  if(d&&d!==gmNav.w){ix=(ix+d+list.length)%list.length;setGpf(list[ix]);}
+  if(a&&!gmNav.a&&gmNav.el&&list.indexOf(gmNav.el)>=0){var el=gmNav.el;el.click();}
+  if(b&&!gmNav.b){var bk=null,pref=['optback','net:back','net:menu'];for(var pi=0;pi<pref.length&&!bk;pi++)bk=card.querySelector('[data-act="'+pref[pi]+'"]');
+    if(!bk)bk=list.filter(function(el){return /^\s*(Volver|Cancelar)\s*$/i.test(el.textContent||'');})[0];if(bk&&bk.offsetParent!==null)bk.click();}
+  gmNav.w=d;gmNav.a=a;gmNav.b=b;
+}
+function setGpf(el){if(gmNav.el)gmNav.el.classList.remove('gpf');gmNav.el=el;gmNav.act=el?el.getAttribute('data-act'):null;if(el){el.classList.add('gpf');try{el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});}catch(e){}}}
 function inp(k){
   var K=keys;
+  if(k==='slide'){if(NET.role)return false;return (PLY.length===2&&PI===1)?gp2.slide:gp.slide;}
   if(NET.role==='host'&&NET.open&&PLY.length===2&&PI===1){var g=NET.gIn;return !!g[k];}
   if(PLY.length===2&&!NET.role){
     if(PI===0){
       if(k==='left')return K.ArrowLeft||touch.left||gp.left;
       if(k==='right')return K.ArrowRight||touch.right||gp.right;
-      if(k==='jump')return K.ArrowUp||K.Numpad8||touch.jump||gp.jump||gp.up;
+      if(k==='jump')return K.ArrowUp||K.Numpad8||touch.jump||gp.jump;
       if(k==='fire')return K.ControlRight||K.ShiftRight||K.KeyM||K.Period||K.Numpad0||touch.fire||gp.fire;
       if(k==='up')return K.ArrowUp||touch.up||gp.up;
       if(k==='down')return K.ArrowDown||touch.down||gp.down;
     }else{
       if(k==='left')return K.KeyA||gp2.left;
       if(k==='right')return K.KeyD||gp2.right;
-      if(k==='jump')return K.KeyW||K.Space||gp2.jump||gp2.up;
+      if(k==='jump')return K.KeyW||K.Space||gp2.jump;
       if(k==='fire')return K.KeyF||K.KeyG||K.KeyC||K.ShiftLeft||K.ControlLeft||gp2.fire;
       if(k==='up')return K.KeyW||gp2.up;
       if(k==='down')return K.KeyS||gp2.down;
@@ -1095,7 +1122,7 @@ function inp(k){
   }
   if(k==='left')return keys.ArrowLeft||keys.KeyA||touch.left||gp.left;
   if(k==='right')return keys.ArrowRight||keys.KeyD||touch.right||gp.right;
-  if(k==='jump')return keys.Space||keys.KeyX||keys.KeyK||touch.jump||gp.jump||keys.ArrowUp||keys.KeyW||gp.up;
+  if(k==='jump')return keys.Space||keys.KeyX||keys.KeyK||touch.jump||gp.jump||keys.ArrowUp||keys.KeyW;
   if(k==='fire')return keys.KeyZ||keys.KeyJ||keys.KeyC||keys.KeyF||keys.KeyN||keys.ControlLeft||keys.ControlRight||keys.ShiftLeft||keys.ShiftRight||touch.fire||gp.fire;
   if(k==='up')return keys.ArrowUp||keys.KeyW||touch.up||gp.up;
   if(k==='down')return keys.ArrowDown||keys.KeyS||touch.down||gp.down;
@@ -2399,7 +2426,8 @@ function moveP(minX,maxX){
   var l=inp('left'),r=inp('right');
   if(P.slc>0)P.slc--;
   if(P.sl>0){if(SINBARR||P.veh||!P.onGround)P.sl=0;else slideTick();}
-  else if(!SINBARR&&P.onGround&&!P.veh&&inp('down')&&inp('jump')&&!P.jh&&!(P.slc>0)&&state==='play')slideStart();
+  else if(!SINBARR&&P.onGround&&!P.veh&&((inp('down')&&inp('jump')&&!P.jh)||(inp('slide')&&!P.sbH))&&!(P.slc>0)&&state==='play')slideStart();
+  P.sbH=inp('slide');
   P.duck=!!(P.onGround&&inp('down')&&!inp('jump')&&!inp('up'));
   if(P.sl>0){P.duck=true;l=r=false;}
   if(P.duck){if(l)P.face=-1;if(r)P.face=1;l=r=false;}
@@ -3133,7 +3161,7 @@ function showTitle(){
   var h=(CARDIMG.p?'<img class="cimg" alt="" src="'+CARDIMG.p+'">':'')+'<span class="tag">Historia Argentina Reciente · 1945-1955</span><h2>Peroncito y Evita contra el liberalismo</h2>'+
   '<p>Empieza con una Plaza de Mayo llena de trabajadores el 17 de octubre de 1945 y termina con otra Plaza de Mayo, bombardeada, el 16 de junio de 1955. En el medio, diez años que cambiaron la Argentina.</p>'+
   '<p>En las quince etapas avanzás, saltás y enfrentás <b>obstáculos sociales</b> y personajes de la época: despidos, salarios bajos, exclusión, enfermedad y barreras de clase. Podés disparar o pelear a golpes. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
-  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Stick o cruceta para moverte (abajo te agachás), A/B para saltar, X, botones superiores o gatillos para disparar, Y para cambiar entre arma y golpe, Start para pausar.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z, J, C, F, Ctrl o Shift para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Rayo peronizador:</b> sale una sola vez por nivel en una cápsula azul voladora. Rompela y agarralo: durante 5 segundos un rayo azul dispara solo y desintegra lo que toca. <b>Armas</b> (Q cambia de arma): la ametralladora tira ráfagas de 30 balas que se abren si mantenés apretado; la pistola tiene 10 balas, es precisa, pega fuerte y atraviesa (si tocás rápido, tira más rápido); la escopeta tiene 7 cartuchos: cada escopetazo larga 5 perdigones y una onda de choque que empuja a los que están cerca. Cuando se vacía, el arma recarga sola; también recarga si dejás de tirar un ratito, o con la tecla R.<br><b>Ayuda:</b> los panes recuperan vida. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
+  '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Con uno de Xbox (o parecido): palanca o cruceta para moverte, arriba apunta hacia arriba y abajo te agachás; <b>A</b> salta; <b>B</b> hace la barrida; <b>X</b> o los gatillos (<b>RT</b>, <b>LT</b>) disparan; <b>Y</b> cambia entre arma y golpe; <b>LB</b> cambia de arma; <b>RB</b> recarga; <b>Menú</b> (Start) pausa. En los menús, la cruceta elige el botón, <b>A</b> lo aprieta y <b>B</b> vuelve.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z, J, C, F, Ctrl o Shift para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Rayo peronizador:</b> sale una sola vez por nivel en una cápsula azul voladora. Rompela y agarralo: durante 5 segundos un rayo azul dispara solo y desintegra lo que toca. <b>Armas</b> (Q cambia de arma): la ametralladora tira ráfagas de 30 balas que se abren si mantenés apretado; la pistola tiene 10 balas, es precisa, pega fuerte y atraviesa (si tocás rápido, tira más rápido); la escopeta tiene 7 cartuchos: cada escopetazo larga 5 perdigones y una onda de choque que empuja a los que están cerca. Cuando se vacía, el arma recarga sola; también recarga si dejás de tirar un ratito, o con la tecla R.<br><b>Ayuda:</b> los panes recuperan vida. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div>'+
   '<div style="margin-top:6px"><b>Elegí tu personaje</b></div>'+charHtml()+plHtml()+
   '<div class="note"><b>Instalarlo como app (gratis):</b> en Android con Chrome, tocá el menú ⋮ y «Instalar app» (o el botón «Instalar en el celu» si aparece). En iPhone, abrilo en Safari, tocá Compartir y «Agregar a inicio». Una vez instalado funciona sin internet.</div>'+
   '<button class="go" data-act="primer">Empezar</button> <button class="go alt" data-act="opts">Opciones</button> <button class="go alt" data-act="net:menu">Jugar online (2 celulares)</button>'+(deferredInstall?' <button class="go alt" data-act="install">Instalar en el celu</button>':'')+
@@ -3149,7 +3177,7 @@ function dlHtml(){
   return h+'</div></details>';
 }
 function plHtml(){return '<div style="margin-top:6px"><b>Jugadores</b></div><div class="chips">'+chip('pl:1','1 jugador',opt.pl!==2)+chip('pl:2','2 jugadores · misma pantalla',opt.pl===2)+'</div>'+
- '<div class="ctrlhelp"><b>Con 2 jugadores</b> (en compu o tablet con teclado, o con joysticks): el <b>jugador 1</b> usa las <b>flechas</b>, dispara con <b>Ctrl derecho</b>, <b>Shift derecho</b>, <b>M</b> o <b>.</b> (punto) cambia de arma con <b>L</b>, recarga con <b>K</b> y cambia entre arma y golpe con <b>N</b>. El <b>jugador 2</b> usa <b>A D W S</b>, dispara con <b>F</b>, <b>G</b>, <b>C</b> o <b>Shift izquierdo</b>, también salta con <b>Espacio</b>, cambia de arma con <b>Q</b>, recarga con <b>R</b> y cambia arma/golpe con <b>V</b>. Con los dos, agachado + saltar hace la barrida. En el joystick, <b>Select</b> cambia de arma. Sirven <b>dos joysticks</b> (el primero que se conecta es el jugador 1) o <b>un joystick y un teclado</b>. Peroncito juega junto a Evita. Si uno cae, el otro sigue y a los 8 segundos el que cayó vuelve al lado de su compañero; la etapa se pierde solo si caen los dos a la vez. La escena final de 1955 se juega de a uno. Se aplica al empezar una etapa.</div>';}
+ '<div class="ctrlhelp"><b>Con 2 jugadores</b> (en compu o tablet con teclado, o con joysticks): el <b>jugador 1</b> usa las <b>flechas</b>, dispara con <b>Ctrl derecho</b>, <b>Shift derecho</b>, <b>M</b> o <b>.</b> (punto) cambia de arma con <b>L</b>, recarga con <b>K</b> y cambia entre arma y golpe con <b>N</b>. El <b>jugador 2</b> usa <b>A D W S</b>, dispara con <b>F</b>, <b>G</b>, <b>C</b> o <b>Shift izquierdo</b>, también salta con <b>Espacio</b>, cambia de arma con <b>Q</b>, recarga con <b>R</b> y cambia arma/golpe con <b>V</b>. Con los dos, agachado + saltar hace la barrida. Con dos joysticks, cada uno maneja a su jugador con los mismos botones. Sirven <b>dos joysticks</b> (el primero que se conecta es el jugador 1) o <b>un joystick y un teclado</b>. Peroncito juega junto a Evita. Si uno cae, el otro sigue y a los 8 segundos el que cayó vuelve al lado de su compañero; la etapa se pierde solo si caen los dos a la vez. La escena final de 1955 se juega de a uno. Se aplica al empezar una etapa.</div>';}
 function chip(act,label,on){return '<button class="chip'+(on?' sel':'')+'" data-act="'+act+'">'+label+'</button>';}
 function optionsHtml(){
   var h='<span class="tag">Opciones</span><h2>Ajustes del juego</h2>';
