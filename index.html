@@ -104,7 +104,7 @@ body.fs #ctl .stick{pointer-events:auto;width:112px;height:112px}
 .chip{padding:7px 10px;border:2px solid var(--ink);background:var(--bone);border-radius:10px;font:700 12px 'DM Sans',system-ui,sans-serif;cursor:pointer}
 .ctrlhelp{font-size:13px;background:var(--sky);padding:8px 12px;border-radius:8px;margin:8px 0;line-height:1.5;text-align:left}
 noscript{display:block;padding:20px;text-align:center}
-/* v254: filtros de imagen (Opciones > Filtro de imagen). Todo con CSS sobre el lienzo, menos el pixelado, que se arma en el juego */
+/* v254-255: filtros de imagen (Opciones > Filtro de imagen). Todo con CSS sobre el lienzo */
 #fx{display:none;position:absolute;left:0;top:0;width:100%;aspect-ratio:var(--ar,1.7778);pointer-events:none;overflow:hidden;border-radius:10px}
 #fx i{display:none;position:absolute;pointer-events:none}
 body.fx-crt #fx,body.fx-ant #fx{display:block}
@@ -124,7 +124,7 @@ body.fx-ant #fx i.s{display:block;left:0;top:0;width:100%;height:100%;opacity:.5
 @keyframes fxant{0%{opacity:1}12%{opacity:.86}25%{opacity:1}37%{opacity:.93}50%{opacity:1}62%{opacity:.88}75%{opacity:.97}87%{opacity:.9}100%{opacity:1}}
 @keyframes fxgr{0%{transform:translate(0,0)}25%{transform:translate(-37px,23px)}50%{transform:translate(19px,-41px)}75%{transform:translate(-11px,-17px)}100%{transform:translate(29px,31px)}}
 @keyframes fxsc{0%{transform:translateX(0);opacity:.55}20%{transform:translateX(-9%);opacity:0}35%{transform:translateX(14%);opacity:.5}55%{transform:translateX(4%);opacity:.3}75%{transform:translateX(-17%);opacity:0}90%{transform:translateX(9%);opacity:.45}}
-body.fx-pix canvas{image-rendering:pixelated}
+body.fx-sep canvas{filter:sepia(.85) contrast(1.06) brightness(1.02) saturate(1.1)}
 @media (prefers-reduced-motion:reduce){#fx,#fx i{animation:none!important}}
 </style>
 </head>
@@ -698,9 +698,9 @@ function pickW(){var a=(WTHEME[stageIdx]||WKEYS).filter(function(k){return k!=='
 var DIFF={easy:{sp:0.8,hp:0.7,bsp:0.8,bomb:58,name:'Fácil'},normal:{sp:1,hp:1,bsp:1,bomb:44,name:'Normal'},hard:{sp:1.2,hp:1.5,bsp:1.2,bomb:34,name:'Difícil'}};
 var touchCap=false;try{touchCap=window.matchMedia('(hover:none),(pointer:coarse)').matches;}catch(e){}
 var NET={role:null,pc:null,dc:null,dr:null,open:false,gIn:{},sx:[],curOv:null,snap:null,saved:null,wait:false,gkey:'',gcl:false,fmsg:false,es:null,room:''};
-var FXN=['no','crt','ant','pix'],FXL={no:'Sin filtro',crt:'Tele vieja (CRT)',ant:'Antiguo (noticiero de los 40)',pix:'Pixelado (bloques)'};
-/* ?filtro=crt|antiguo|pixelado|no prueba un filtro sin guardarlo */
-var FXURL=(function(){var m=location.search.match(/[?&]filtro=([a-z]+)/i);if(!m)return '';var v=m[1].toLowerCase();return {crt:'crt',tele:'crt',antiguo:'ant',ant:'ant',sepia:'ant',pixelado:'pix',pix:'pix',no:'no',sin:'no'}[v]||'';})();
+var FXN=['no','crt','ant','sep'],FXL={no:'Sin filtro',crt:'Tele vieja (CRT)',ant:'Antiguo (noticiero de los 40)',sep:'Sepia'};/* v255: sale el pixelado, entra el sepia */
+/* ?filtro=crt|antiguo|sepia|no prueba un filtro sin guardarlo */
+var FXURL=(function(){var m=location.search.match(/[?&]filtro=([a-z]+)/i);if(!m)return '';var v=m[1].toLowerCase();return {crt:'crt',tele:'crt',antiguo:'ant',ant:'ant',sepia:'sep',sep:'sep',pixelado:'no',pix:'no',no:'no',sin:'no'}[v]||'';})();
 var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,nf:false,mm:'niv',pl:1,gm:'kill',mv:3,fx:'no'};
 try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}if(sv0.mv!==3){opt.mm='niv';opt.mv=3;}}}catch(e){}
 if(!(opt.ch>=0&&opt.ch<4))opt.ch=0;if(opt.mm!=='mar'&&opt.mm!=='niv'&&opt.mm!=='tem')opt.mm='mar';if(opt.pl!==2)opt.pl=1;if(opt.gm!=='soft')opt.gm='kill';if(FXN.indexOf(opt.fx)<0)opt.fx='no';
@@ -3142,7 +3142,7 @@ function chip(act,label,on){return '<button class="chip'+(on?' sel':'')+'" data-
 function optionsHtml(){
   var h='<span class="tag">Opciones</span><h2>Ajustes del juego</h2>';
   h+='<div class="opt"><b>Personaje</b>'+charHtml()+'</div>';
-  h+='<div class="opt"><b>Filtro de imagen</b><div class="chips">'+chip('fx:no',FXL.no,FX==='no')+chip('fx:crt',FXL.crt,FX==='crt')+chip('fx:ant',FXL.ant,FX==='ant')+chip('fx:pix',FXL.pix,FX==='pix')+'</div><small>Cambia cómo se ve el juego, sin tocar los dibujos. <b>Tele vieja:</b> rayas de televisor, bordes curvos y más brillo. <b>Antiguo:</b> sepia con grano y rayas, como un noticiero de cine. <b>Pixelado:</b> todo en bloques y con menos colores (los carteles y la barra de vida siguen nítidos). Queda guardado en este dispositivo.</small></div>';
+  h+='<div class="opt"><b>Filtro de imagen</b><div class="chips">'+chip('fx:no',FXL.no,FX==='no')+chip('fx:crt',FXL.crt,FX==='crt')+chip('fx:ant',FXL.ant,FX==='ant')+chip('fx:sep',FXL.sep,FX==='sep')+'</div><small>Cambia cómo se ve el juego, sin tocar los dibujos. <b>Tele vieja:</b> rayas de televisor, bordes curvos y más brillo. <b>Antiguo:</b> sepia con grano y rayas, como un noticiero de cine. <b>Sepia:</b> tonos de foto vieja, limpio, sin grano ni rayas. Queda guardado en este dispositivo.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oInf"'+(opt.inf?' checked':'')+'> Vida infinita</label><small>Podés recibir golpes sin perder. Ideal para recorrer las etapas y leer las fichas. Sacala para jugar en serio.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oSg"'+(opt.sg?' checked':'')+'> Carteles y diálogos</label><small>Al llegar a un cartel o a un personaje el juego se detiene y aparece una explicación histórica. Sacalo si solo querés jugar.</small></div>';
   h+='<div class="opt"><label><input type="checkbox" id="oBig"'+(opt.big?' checked':'')+'> Personaje 30% más grande</label><small>Opcional: agranda al personaje y al vehículo un 30%.</small></div>';
@@ -5665,56 +5665,6 @@ function drawPlanes(){
     ctx.restore();
   }
 }
-/* ===== v254 filtro pixelado =====
-   El mundo se baja a bloques de PXB pixeles del juego y a pocos colores por canal; despues se dibujan
-   encima el HUD, los carteles y los textos, que quedan nitidos. Con WebGL (rapido, en la placa de video);
-   si no hay WebGL, solo bloques (sin bajar colores) con dos drawImage. */
-var PXB=3,PXL=10.0,pxGL=null,pxGLbad=false,px2=null;
-function pxGLmk(){
-  var c=document.createElement('canvas'),gl=null;
-  try{gl=c.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:true})||c.getContext('experimental-webgl');}catch(e){gl=null;}
-  if(!gl)return null;
-  function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error('sh');return o;}
-  var vs='attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
-  var fs='precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 b;uniform float L;'+
-    'void main(){vec3 c=texture2D(t,v).rgb*0.4;'+
-    'c+=texture2D(t,v+b*vec2(-0.3,-0.3)).rgb*0.15;c+=texture2D(t,v+b*vec2(0.3,-0.3)).rgb*0.15;'+
-    'c+=texture2D(t,v+b*vec2(-0.3,0.3)).rgb*0.15;c+=texture2D(t,v+b*vec2(0.3,0.3)).rgb*0.15;'+
-    'float m=dot(c,vec3(0.299,0.587,0.114));c=clamp(mix(vec3(m),c,1.15),0.0,1.0);'+
-    'c=floor(c*(L-1.0)+0.5)/(L-1.0);gl_FragColor=vec4(c,1.0);}';
-  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
-  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('link');
-  gl.useProgram(pr);
-  var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-  var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
-  var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
-  gl.uniform1i(gl.getUniformLocation(pr,'t'),0);
-  return {c:c,gl:gl,ub:gl.getUniformLocation(pr,'b'),uL:gl.getUniformLocation(pr,'L')};
-}
-function fxPix(){
-  if(FX!=='pix')return;
-  var bw=Math.ceil(W/PXB),bh=Math.ceil(H/PXB),ow=cv.width,oh=cv.height;
-  if(!pxGLbad){
-    try{
-      if(!pxGL){pxGL=pxGLmk();if(!pxGL)throw new Error('nogl');}
-      var gl=pxGL.gl;if(gl.isContextLost&&gl.isContextLost())throw new Error('lost');
-      if(pxGL.c.width!==bw||pxGL.c.height!==bh){pxGL.c.width=bw;pxGL.c.height=bh;}
-      gl.viewport(0,0,bw,bh);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
-      gl.uniform2f(pxGL.ub,1/bw,1/bh);gl.uniform1f(pxGL.uL,PXL);
-      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-      ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(pxGL.c,0,0,bw,bh,0,0,ow,oh);ctx.restore();
-      return;
-    }catch(e){pxGLbad=true;pxGL=null;}
-  }
-  if(!px2){px2=document.createElement('canvas');}
-  if(px2.width!==bw||px2.height!==bh){px2.width=bw;px2.height=bh;}
-  var g=px2.getContext('2d');g.imageSmoothingEnabled=true;g.clearRect(0,0,bw,bh);g.drawImage(cv,0,0,ow,oh,0,0,bw,bh);
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(px2,0,0,bw,bh,0,0,ow,oh);ctx.restore();
-}
 var SC=1;
 /* nitidez: el lienzo se dibuja a la resolucion real de la pantalla (entero 1x a 4x), asi el texto no se ve borroso */
 function fitCanvas(){
@@ -5732,7 +5682,7 @@ function render(){
   var rs=(state==='paused'||state==='sign'||state==='talk'||state==='ghost'||state==='teach')?prevState:state;
   var wantGear=(state==='play'||state==='final')&&NET.role!=='guest';
   if(wantGear!==gearOn){gearOn=wantGear;gear.style.display=gearOn?'block':'none';}
-  if(state==='title'){camX=0;st=null;drawBG();drawFigure(120,GY,1,false,1,0);drawReflect();drawLight();fxPix();return;}
+  if(state==='title'){camX=0;st=null;drawBG();drawFigure(120,GY,1,false,1,0);drawReflect();drawLight();return;}
   if(rs==='final'||(rs==='over'&&stageIdx===9)){
     var sk=(shake>0&&state==='final')?shake:0;
     if(sk>0){ctx.save();ctx.translate(rnd(-sk,sk)/3,rnd(-sk,sk)/3);}
@@ -5743,7 +5693,7 @@ function render(){
     drawParts();
     ctx.restore();drawLight();
     if(sk>0)ctx.restore();
-    fxPix();drawHUD();
+    drawHUD();
     if(state==='final'&&!P.dead&&finalT>=CARPET-150&&Math.floor(frame/10)%2===0){ctx.fillStyle='#a3212b';ctx.font='bold 22px Playfair Display, Georgia, serif';ctx.textAlign='center';ctx.fillText('¡BOMBAS!',W/2,70);ctx.textAlign='left';}
     if(P&&P.dead){
       if(deathT<8){ctx.fillStyle='rgba(255,236,230,'+((8-deathT)/8*.85)+')';ctx.fillRect(0,0,W,H);}
@@ -5772,7 +5722,7 @@ function render(){
   drawFlung();
   drawHz();
   drawGhostWorld();drawPope();
-  drawPlayers();drawShots();drawFG();if(skp>0)ctx.restore();drawRain();drawReflect();drawLight();drawZoom();fxPix();drawHUD();drawPopeHud();drawPhaseFx();
+  drawPlayers();drawShots();drawFG();if(skp>0)ctx.restore();drawRain();drawReflect();drawLight();drawZoom();drawHUD();drawPopeHud();drawPhaseFx();
   drawAnnounce();
   drawBanner('Etapa '+st.n+' · '+st.year,[st.name,'Buscá a tu aliado y vencé al jefe final']);
   drawLoc();
