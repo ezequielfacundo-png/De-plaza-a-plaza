@@ -1115,7 +1115,7 @@ function startStage(i){
   for(var sx=520;sx<st.len-330;sx+=rint(105,170)){spawns.push({x:sx,t:pick(st.mix),done:false});if(Math.random()<0.28)spawns.push({x:sx+rint(40,70),t:pick(st.mix),done:false});}
   espPlan();
   initL1();L1.fen=[];ghostReset();
-  signSeen=[];gates=[{x:Math.round(st.len*0.33),done:false,cur:false},{x:Math.round(st.len*0.66),done:false,cur:false}];gateOn=false;gateX=0;waveN=0;
+  signSeen=[];gates=[];/* sin encierros: Ezequiel saco las oleadas */gateOn=false;gateX=0;waveN=0;
   allies=[];hostages=[];hostN=0;vpick=null;vresp=0;crates=[];fsc=FSL[ORDER.indexOf(i)+1]?{x0:Math.round(st.len*0.4),x1:Math.round(st.len*0.62),on:false,done:false,sp:30}:null;grens=[];combo=0;comboT=0;forP(function(){P.veh=null;});
   if(i!==16)vpick={x:Math.round(st.len*0.27),done:false,t:0};
   if(i!==16){var hx0=[0.16,0.4,0.62];for(var hq=0;hq<3;hq++)hostages.push({x:Math.round(st.len*hx0[hq])+rint(-60,60),done:false,t:0,n:1+((i+hq*2)%6),say:HSAY[(i+hq)%5]});}
@@ -2445,65 +2445,6 @@ function moveP(minX,maxX){
   P.fPrev=fNow;
 }
 
-/* ===== oleadas en lugares cerrados ===== */
-var OL={n:0,tot:3,q:[],t:0,pz:0,g:0,ot:0};
-function olStart(g){
-  var o=Math.max(0,ORDER.indexOf(stageIdx));
-  OL.g=g;OL.n=0;OL.tot=3;OL.pz=70;OL.ot=0;OL.q=[];waveN=0;gateT=0;
-  if(!espSeen.ol){espSeen.ol=1;announce={w:{name:'¡Encerrados!',txt:'La pantalla se traba y te vienen de los dos lados en tres oleadas. Fijate de qué lado entra cada uno y qué arma te conviene.',col:'#c8102e'},t:300};}
-  else{toastTx='¡Encerrados! Aguantá tres oleadas';toastT=110;}
-}
-function olFill(){
-  var o=Math.max(0,ORDER.indexOf(stageIdx)),c=2+Math.floor(o/5)+OL.g,i,side=(Math.random()<0.5)?-1:1;
-  OL.q=[];
-  for(i=0;i<c;i++){OL.q.push({k:'n',s:side});side=-side;}
-  /* el especial entra por un costado distinto en cada oleada */
-  if(stageIdx!==9){
-    if(OL.n===2)OL.q.splice(1,0,{k:'esc',s:(Math.random()<0.5)?-1:1});
-    if(OL.n===3){var sp=(OL.g===1&&o>=3)?'pat':'tir';OL.q.splice(2,0,{k:sp,s:1});}
-  }
-}
-function olSpawn(it){
-  var n0=enemies.length,e,i;
-  if(it.k==='n'){
-    var wt=pick(st.mix);
-    if(it.s<0&&wt==='flyer')wt='walker';
-    e=mkEnemy(wt,it.s<0?(wt==='shooter'?camX+85:camX-24):(camX+W+(wt==='shooter'?-85:10)));
-    enemies.push(e);
-  }else espSpawn(it.k,it.s<0?camX-24:camX+W+12);
-  for(i=n0;i<enemies.length;i++)enemies[i].wave=true;
-}
-function olLeft(){var c=0,i;for(i=0;i<enemies.length;i++)if(enemies[i].wave&&!enemies[i].conv&&enemies[i].hp>0)c++;return c;}
-function olEnd(){gateOn=false;var gi;for(gi=0;gi<gates.length;gi++)if(gates[gi].cur){gates[gi].done=true;gates[gi].cur=false;}sfx('pick');toastTx='¡Despejado! Seguí avanzando';toastT=90;}
-function drawVallas(){
-  if(!gateOn||miniOn)return;
-  var sd,x,yy,k,a=Math.min(1,gateT/25);
-  ctx.save();ctx.globalAlpha=a;
-  for(sd=0;sd<2;sd++){x=sd?W-16:2;
-    ctx.fillStyle='rgba(0,0,0,0.35)';ctx.fillRect(x-2,GY-150,18,152);
-    for(k=0;k<9;k++){yy=GY-148+k*16;ctx.fillStyle=(k%2)?'#1a1a1a':'#f2c230';ctx.fillRect(x,yy,14,16);}
-    ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.strokeRect(x,GY-148,14,148);
-    ctx.fillStyle=(frame%30<15)?'#ff3b30':'#7a1410';ctx.beginPath();ctx.arc(x+7,GY-156,5,0,6.29);ctx.fill();ctx.stroke();}
-  /* aviso de por donde entra el proximo */
-  if(OL.q.length&&OL.pz===0&&OL.t<=26){var s0=OL.q[0].s,ax=s0<0?22:W-22,ay=GY-188,pu=0.6+0.4*Math.sin(frame/3);
-    ctx.globalAlpha=pu;ctx.fillStyle='#ff3b30';ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();
-    if(s0<0){ctx.moveTo(ax-14,ay);ctx.lineTo(ax+8,ay-14);ctx.lineTo(ax+8,ay+14);}else{ctx.moveTo(ax+14,ay);ctx.lineTo(ax-8,ay-14);ctx.lineTo(ax-8,ay+14);}
-    ctx.closePath();ctx.fill();ctx.stroke();}
-  ctx.restore();
-}
-function olTick(){
-  gateT++;
-  if(OL.pz>0){OL.pz--;
-    if(OL.pz===0){OL.n++;olFill();OL.t=20;OL.ot=0;
-      if(OL.n>1)sfx('alert');
-      /* antes de la ultima cae una caja de balas */
-      if(OL.n===OL.tot&&!MLIBRE)pickups.push({k:'am',x:camX+W*0.5+rint(-60,60),y:40,life:900,fall:true,vy:0});}
-    return;}
-  OL.ot++;
-  if(OL.q.length){OL.t--;if(OL.t<=0){olSpawn(OL.q.shift());OL.t=34;}return;}
-  if(olLeft()===0||OL.ot>1500){
-    if(OL.n>=OL.tot)olEnd();else OL.pz=90;}
-}
 function updatePlay(){
   updateL1();
   if(miniOn){setP(miP);miniTick();}
@@ -2516,12 +2457,6 @@ function updatePlay(){
       var anyV=false;forP(function(){if(P.veh)anyV=true;});if(!anyV)vpick={x:camX+W-110,done:false,t:0};}
     if(fsc.on){if(camX>=fsc.x1){fsc.on=false;fsc.done=true;toastTx='¡Tramo superado!';toastT=90;}
       else{camX=Math.min(st.len-W,camX+1.25);fsc.sp--;if(fsc.sp<=0){fsc.sp=44;var ft=pick(st.mix),fe=mkEnemy(ft,camX+W+10);enemies.push(fe);}}}}
-  /* lugares cerrados: la pantalla se traba y entran oleadas por los dos lados */
-  var gi;
-  for(gi=0;gi<gates.length;gi++){var gq=gates[gi];
-    if(!gq.done&&!gateOn&&camX>=gq.x&&camX<st.len-W-300){gateOn=true;gateX=camX;gq.cur=true;olStart(gi);sfx('alert');}
-  }
-  if(gateOn)olTick();
   var i,j,e,b;
   /* capsulas voladoras con potenciadores */
   /* ya no hay potenciadores: las capsulas comunes no salen; solo la azul del rayo, una vez por nivel */
@@ -5779,8 +5714,7 @@ function render(){
   drawFlung();
   drawHz();
   drawGhostWorld();drawPope();
-  drawPlayers();drawShots();drawFG();drawVallas();if(skp>0)ctx.restore();drawRain();drawReflect();drawLight();drawZoom();drawHUD();drawPopeHud();drawPhaseFx();
-  if(gateOn&&state!=='over'){rr(W/2-190,44,380,26,8,'#fff3c4',INK);ctx.fillStyle=INK;ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText(OL.pz>0&&OL.n===0?'¡Encerrados! Se vienen de los dos lados':(OL.pz>0?'¡Bien! Ya viene la oleada '+(OL.n+1)+' de '+OL.tot:'Oleada '+OL.n+' de '+OL.tot+' · quedan '+(olLeft()+OL.q.length)),W/2,61);ctx.textAlign='left';}
+  drawPlayers();drawShots();drawFG();if(skp>0)ctx.restore();drawRain();drawReflect();drawLight();drawZoom();drawHUD();drawPopeHud();drawPhaseFx();
   drawAnnounce();
   drawBanner('Etapa '+st.n+' · '+st.year,[st.name,'Buscá a tu aliado y vencé al jefe final']);
   drawLoc();
