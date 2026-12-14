@@ -4948,10 +4948,12 @@ function drawImgBG(B){
 var ZB=[7,101,102,103,0];
 /* v229: nivel 1 nuevo, de prueba (?nivel1=nuevo). Los 8 fondos de Gemini empalmados en una sola tira continua
    (fondos/nivel1-nuevo/, armada con tools/empalmar_nivel1_nuevo.py; v230: cada pieza a la resolucion de su original; 3 y 5 en version mejorada). Sin el parametro, el nivel 1 de siempre queda igual. */
-var N1NEW=/[?&]nivel1=nuevo/i.test(location.search);
+var N1NEW=true;/* v259: el nivel 1 es siempre el nuevo, hecho solo con las 8 imagenes que mando Ezequiel (ninguna de antes); ya no hace falta ?nivel1=nuevo */
 var N1BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],
-  starts:[0,956,2134,3313,4492,5670,6849,8027,9206,10052],zon:[0,0,1,1,1,2,2,2,3,4]};/* donde empieza cada imagen y que cartel de lugar le toca */
-if(N1NEW){(function(){var T=[['n1_1.jpg',0,956],['n1_2.jpg',956,1178],['n1_3.jpg',2134,1179],['n1_4.jpg',3313,1179],['n1_5.jpg',4492,1178],['n1_6.jpg',5670,1179],['n1_7.jpg',6849,1178],['n1_8.jpg',8027,1179],['n1_9.jpg',9206,846],['n1_10.jpg',10052,1288]];
+  starts:[0,716,1682,2549,3339,4166,5119,6072],zon:[0,1,1,1,2,2,2,3]};/* donde empieza cada imagen y que cartel de lugar le toca */
+if(N1NEW){(function(){var T=[['n1_1.jpg',0,716],['n1_2.jpg',716,966],['n1_3.jpg',1682,867],['n1_4.jpg',2549,790],['n1_5.jpg',3339,827],['n1_6.jpg',4166,953],['n1_7.jpg',5119,953],['n1_8.jpg',6072,988]];
+  /* v259: 8 piezas (tools/empalmar_nivel_nuevo.py con crop y ov): la 1 y la 2 repetian el conventillo y la 4 y la 5 el galpon con tanques, asi que se cortan donde empieza lo repetido (la 3 tambien, antes del auto viejo); a todas se les saca el borde claro de papel; las demas se unen casi sin solaparse.
+     Se ve casi toda la imagen (del 10% al 95% de su alto, mas o menos), por eso el nivel 1 mide 7020 (como el nivel 2 nuevo). */
   /* v233: un solo juego de fondos para todos los aparatos (celu, notebook, tele), hecho con las imagenes agrandadas con Upscayl (la 3 y la 5 redibujadas en dos imagenes cada una: 10 piezas),
      a su resolucion completa (hasta 1440 px de alto, que es lo maximo que dibuja el lienzo). No hay otro juego ni otra ruta. */
   T.forEach(function(t){var o={im:new Image(),x:t[1],w:t[2]};o.im.decoding='async';o.im.src='fondos/nivel1-nuevo/'+t[0];N1BG.tiles.push(o);});})();}
@@ -4967,7 +4969,8 @@ function nZone(B){var z=0,c=camX+W*0.5,q;for(q=0;q<B.starts.length;q++)if(c>=B.s
    Caja de Jubilaciones, plaza) empalmados en una tira continua, como el nivel 1 nuevo (tools/empalmar_nivel_nuevo.py, fondos/nivel2-nuevo/).
    Orden (v235, las 4 que mando Ezequiel): fabrica La Union, calle de fabricas, Caja de Jubilaciones, plaza. Sin el parametro, el nivel 2 de siempre queda igual.
    Las piezas se bajan al empezar a jugar, mientras se juega el nivel 1. */
-var N2NEW=N1NEW||/[?&]nivel2=nuevo/i.test(location.search);
+var N2NEW=/[?&]nivel[12]=nuevo/i.test(location.search);/* v259: el nivel 1 nuevo ya es el de siempre; el nivel 2 nuevo sigue de prueba */
+if(N1NEW)STAGES[0].len=7020;
 var N2BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],starts:[0,3517],zon:[0,1],carga:false,
   T:[['n2_1.jpg',0,2028],['n2_2.jpg',2028,1489],['n2_3.jpg',3517,1909],['n2_4.jpg',5426,1600]]};
 /* v235: 4 imagenes (sin el patio ni los telares). Para que se vean del mismo tamano que en la v234, el nivel 2 nuevo mide 6986 en vez de 9900. */

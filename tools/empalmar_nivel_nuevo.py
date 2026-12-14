@@ -16,8 +16,13 @@ _o = json.load(open(src + '/orden.json')); names = _o['names']; walk = _o['walk'
 N = len(names); ESC = _o.get('esc', [1.0] * N); PREF = _o.get('pref', 'n_')
 LEN = _o['len']; GY = 300; H = 360; O = 220; SIG = 18; QUAL = int(sys.argv[3]) if len(sys.argv) > 3 else 88; K = 1.25; MARGIN = 40; F = 10; CR = 320
 ims = [Image.open(src + '/' + n).convert('RGB') for n in names]
+# v259: "crop" (opcional): [x0, x1] en px de la imagen original para recortar los costados (ej. cuando dos imagenes repiten el mismo edificio)
+for _i, _c in enumerate(_o.get('crop', [None] * N)):
+    if _c:
+        ims[_i] = ims[_i].crop((_c[0], 0, _c[1] if _c[1] else ims[_i].width, ims[_i].height))
 A = [im.width / im.height for im in ims]
-Hd0 = (LEN + MARGIN + (N - 1) * O) / sum(a * e for a, e in zip(A, ESC))
+OV = _o.get('ov', [O] * (N - 1))  # v259: ancho del empalme de cada union (en px de pantalla); chico cuando las imagenes siguen una a la otra sin repetirse
+Hd0 = (LEN + MARGIN + sum(OV)) / sum(a * e for a, e in zip(A, ESC))
 HD = [Hd0 * e for e in ESC]  # alto en pantalla de cada imagen entera (la pantalla mide 360)
 K = max(im.height / h for im, h in zip(ims, HD))  # escala de trabajo: la de mas detalle
 TOPE = float(sys.argv[4]) if len(sys.argv) > 4 else 99  # tope de alto de cada pieza (ej. 3 = 1080 px, version tele)
@@ -26,7 +31,7 @@ SIG = SIG * K / 1.25
 BH = int(round(H * K))
 segs = []; X = 0.0
 for i in range(N):
-    D = A[i] * HD[i]; segs.append((X, D)); X += D - O
+    D = A[i] * HD[i]; segs.append((X, D)); X += D - (OV[i] if i < N - 1 else 0)
 total = segs[-1][0] + segs[-1][1]
 TW = int(round(total * K))
 canvas = np.zeros((BH, TW, 3), np.float32)
@@ -49,7 +54,7 @@ for i, im in enumerate(ims):
     x0 = int(round(X * K)); x1 = min(TW, x0 + w); band = band[:, :x1 - x0].copy()
     if i == 0:
         canvas[:, x0:x1] = band; continue
-    ov = int(round(O * K)); cr = int(CR * K)
+    Oi = OV[i - 1]; ov = int(round(Oi * K)); cr = int(CR * K)
     L = canvas[:, x0:x0 + ov]; R = band[:, :ov]
     # empalme de color: cada lado se acerca un poco a la mitad del camino cerca de la union
     mL = L.reshape(-1, 3).mean(0); mR = R.reshape(-1, 3).mean(0); mid = (mL + mR) / 2
@@ -81,7 +86,7 @@ for i, im in enumerate(ims):
     tw = np.linspace(0, 1, ov); aw = (tw * tw * (3 - 2 * tw))[None, :, None]
     canvas[:, x0:x0 + ov] = (L - lo_L) * (1 - a) + (R - lo_R) * a + lo_L * (1 - aw) + lo_R * aw
     canvas[:, x0 + ov:x1] = band[:, ov:]
-    starts.append(round(X + O / 2))
+    starts.append(round(X + Oi / 2))
 img = Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8))
 img.resize((int(TW * 1.25 / K), int(BH * 1.25 / K)), Image.LANCZOS).save(out + '/full.png')
 bounds = starts + [total]
