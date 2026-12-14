@@ -4000,6 +4000,17 @@ function drawBgTraffic(){
    Para comparar: &capas=no  &particulas=no  (&altos=si suma postes, faroles y arboles altos delante, de prueba) */
 var CAPAS=!/[?&]capas=no/i.test(location.search),ALTOS=/[?&]altos=si/i.test(location.search),PARTIC=!/[?&]particulas=no/i.test(location.search);
 var SKY={t:[]},SKYC=null,SKYG=null,SKYM=null,SKYMG=null,CLOUDS=null,SKYN=0;
+/* v260: en celus y tablets (pantalla tactil) se ahorra trabajo por cuadro para que no vaya a tirones */
+var LIVIANO=((navigator.maxTouchPoints||0)>0)||!!(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches);
+/* v260: cada pieza de fondo se decodifica y se le calcula la mascara del cielo apenas baja, de a una y con pausas,
+   y no recien cuando entra en pantalla (eso trababa el juego un instante en cada imagen nueva) */
+var PREPQ=[],PREPON=false;
+function prepTile(o){var im=o.im;function go(){PREPQ.push(o);if(!PREPON){PREPON=true;setTimeout(prepNext,120);}}
+  if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',go);}
+function prepNext(){var o=PREPQ.shift();if(!o){PREPON=false;return;}
+  var done=function(){try{if(CAPAS&&o.im.__sm===undefined){var k=SKYN;SKYN=0;skyMaskOf(o.im);SKYN=k;}}catch(e){}setTimeout(prepNext,90);};
+  try{if(window.createImageBitmap){createImageBitmap(o.im).then(function(b){o.bm=b;done();},done);return;}}catch(e){}
+  try{if(o.im.decode){o.im.decode().then(done,done);return;}}catch(e){}done();}
 function skyTile(im,x,y,w,h,fl){if(CAPAS&&im)SKY.t.push({im:im,x:x,y:y,w:w,h:h,fl:fl});}
 /* mascara del cielo de una pintura: por columna, desde arriba, mientras el color siga siendo cielo */
 function skyMaskOf(im){
@@ -4048,6 +4059,7 @@ function mkClouds(){
 function hsh(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
 function drawSkyLayer(){
   if(!CAPAS||!SKY.t.length||miniOn||!st)return;
+  if(LIVIANO&&(frame&1)&&SKY.ok&&SKY.st===stageIdx&&Math.abs(camX-SKY.cx)<40){ctx.save();ctx.imageSmoothingEnabled=true;ctx.globalAlpha=SKY.al;ctx.drawImage(SKYC,SKY.cx-camX,0,W,SKYC.height/0.5);ctx.restore();return;}
   var s=0.5,cw=Math.ceil(W*s),chh=Math.ceil(H*0.7*s),i,t,m,ref=null,any=false;
   if(!SKYC||SKYC.width!==cw){SKYC=document.createElement('canvas');SKYC.width=cw;SKYC.height=chh;SKYG=SKYC.getContext('2d');SKYM=document.createElement('canvas');SKYM.width=cw;SKYM.height=chh;SKYMG=SKYM.getContext('2d');}
   SKYMG.setTransform(1,0,0,1,0,0);SKYMG.clearRect(0,0,cw,chh);SKYMG.imageSmoothingEnabled=true;
@@ -4069,6 +4081,7 @@ function drawSkyLayer(){
   g.globalCompositeOperation='destination-in';g.drawImage(SKYM,0,0);
   g.globalCompositeOperation='source-over';
   ctx.save();ctx.imageSmoothingEnabled=true;ctx.globalAlpha=ref.dark?0.35:0.9;ctx.drawImage(SKYC,0,0,W,chh/s);ctx.restore();
+  SKY.ok=true;SKY.cx=camX;SKY.st=stageIdx;SKY.al=ref.dark?0.35:0.9;
 }
 /* ---- primer plano desenfocado ---- */
 var FGT={0:'ciudad',1:'fabrica',2:'ciudad',3:'campo',5:'ciudad',4:'parque',6:'campo',10:'fabrica',11:'ciudad',12:'parque',13:'ciudad',14:'fabrica',15:'ciudad',16:'ciudad',17:'ciudad'};
@@ -4872,11 +4885,11 @@ if(N1NEW){(function(){var T=[['n1_1.jpg',0,716],['n1_2.jpg',716,966],['n1_3.jpg'
      Se ve casi toda la imagen (del 10% al 95% de su alto, mas o menos), por eso el nivel 1 mide 7020 (como el nivel 2 nuevo). */
   /* v233: un solo juego de fondos para todos los aparatos (celu, notebook, tele), hecho con las imagenes agrandadas con Upscayl (la 3 y la 5 redibujadas en dos imagenes cada una: 10 piezas),
      a su resolucion completa (hasta 1440 px de alto, que es lo maximo que dibuja el lienzo). No hay otro juego ni otra ruta. */
-  T.forEach(function(t){var o={im:new Image(),x:t[1],w:t[2]};o.im.decoding='async';o.im.src='fondos/nivel1-nuevo/'+t[0];N1BG.tiles.push(o);});})();}
+  T.forEach(function(t){var o={im:new Image(),x:t[1],w:t[2]};o.im.decoding='async';o.im.src='fondos/nivel1-nuevo/'+t[0];N1BG.tiles.push(o);prepTile(o);});})();}
 function drawN1BG(B){/* v233: tira continua; se dibujan todas las imagenes que entran en pantalla, una al lado de la otra */
-  var i,t,x;ctx.fillStyle=B.fill;ctx.fillRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  var i,t,x;ctx.fillStyle=B.fill;ctx.fillRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=LIVIANO?'low':'high';
   for(i=0;i<B.tiles.length;i++){t=B.tiles[i];x=Math.floor(t.x-camX);if(x>W||x+t.w<0)continue;
-    if(t.im.complete&&t.im.naturalWidth){ctx.drawImage(t.im,x,0,Math.ceil(t.w)+1,H);skyTile(t.im,x,0,Math.ceil(t.w)+1,H,0);}}
+    if(t.bm||(t.im.complete&&t.im.naturalWidth)){ctx.drawImage(t.bm||t.im,x,0,Math.ceil(t.w)+1,H);skyTile(t.im,x,0,Math.ceil(t.w)+1,H,0);}}
   ctx.imageSmoothingEnabled=false;
 }
 function n1Zone(){return nZone(N1BG);}
@@ -4891,7 +4904,7 @@ var N2BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:
   T:[['n2_1.jpg',0,2028],['n2_2.jpg',2028,1489],['n2_3.jpg',3517,1909],['n2_4.jpg',5426,1600]]};
 /* v235: 4 imagenes (sin el patio ni los telares). Para que se vean del mismo tamano que en la v234, el nivel 2 nuevo mide 6986 en vez de 9900. */
 if(N2NEW)STAGES[1].len=6986;/* starts: la zona 2 (Caja) empieza con la imagen de la Caja de Jubilaciones */
-function loadN2(){if(!N2NEW||N2BG.carga)return;N2BG.carga=true;N2BG.T.forEach(function(t){var o={im:new Image(),x:t[1],w:t[2]};o.im.decoding='async';o.im.src='fondos/nivel2-nuevo/'+t[0];N2BG.tiles.push(o);});}
+function loadN2(){if(!N2NEW||N2BG.carga)return;N2BG.carga=true;N2BG.T.forEach(function(t){var o={im:new Image(),x:t[1],w:t[2]};o.im.decoding='async';o.im.src='fondos/nivel2-nuevo/'+t[0];N2BG.tiles.push(o);prepTile(o);});}
 function imgBG(i){if(N2NEW&&stageIdx===1&&i===1&&st)return N2BG;if(stageIdx>0&&ZBG[stageIdx]&&i===stageIdx&&st){var Bz2=BGIMG[1000+stageIdx*2+zoneNow];bgL(Bz2);return (Bz2&&Bz2.ok)?Bz2:null;}if(stageIdx===0&&st&&(i===0||i===7)){if(N1NEW)return N1BG;var Bz=BGIMG[ZB[zoneNow]];bgL(Bz);return (Bz&&Bz.ok)?Bz:null;}var B=BGIMG[i];bgL(B);return (B&&B.ok)?B:null;}
 function person(x,y,face,moving,ax,ay,o){
   var sw=moving?Math.sin(frame/3)*3:0,SK=o.skin,HAIR=o.hair,hx=x-face*0.8;
@@ -5859,7 +5872,7 @@ function fitCanvas(){
   var mob=window.matchMedia&&window.matchMedia('(orientation:landscape) and (max-height:520px)').matches;
   var ar=mob?Math.max(16/9,Math.min(2.8,window.innerWidth/Math.max(1,window.innerHeight))):16/9,nw=Math.round(H*ar/2)*2;
   if(nw!==W){W=nw;TEXC={};VIG=null;document.documentElement.style.setProperty('--ar',(W/H).toFixed(4));}
-  var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,n=Math.max(1,Math.min(4,((N1NEW&&stageIdx===0)||(N2NEW&&stageIdx===1))?Math.ceil(r.width*d/W-0.08):Math.round(r.width*d/W)));/* v232: en el nivel 1 nuevo redondea para arriba, asi el dibujo nunca queda mas chico que la pantalla y estirado */
+  var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,n=Math.max(1,Math.min((LIVIANO&&((N1NEW&&stageIdx===0)||(N2NEW&&stageIdx===1)))?3:4,((N1NEW&&stageIdx===0)||(N2NEW&&stageIdx===1))?Math.ceil(r.width*d/W-0.08):Math.round(r.width*d/W)));/* v232: en el nivel 1 nuevo redondea para arriba, asi el dibujo nunca queda mas chico que la pantalla y estirado */
   if(n!==SC||cv.width!==W*n){SC=n;cv.width=W*n;cv.height=H*n;}
 }
 window.addEventListener('resize',fitCanvas);window.addEventListener('orientationchange',fitCanvas);
