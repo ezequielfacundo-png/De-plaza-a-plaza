@@ -131,7 +131,7 @@ body.fx-sep canvas{filter:sepia(.85) contrast(1.06) brightness(1.02) saturate(1.
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 265 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 266 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -4900,8 +4900,8 @@ function nZone(B){var z=0,c=camX+W*0.5,q;for(q=0;q<B.starts.length;q++)if(c>=B.s
    Las piezas se bajan al empezar a jugar, mientras se juega el nivel 1. */
 var N2NEW=true;/* v261: el nivel 2 es siempre el nuevo, hecho solo con las 9 imagenes que mando Ezequiel (ninguna de antes); ya no hace falta ?nivel2=nuevo */
 if(N1NEW)STAGES[0].len=7401;/* v265: nivel 1 con las 8 imagenes nuevas de 300 ppp (conventillos, puerto, fabricas, barrio, avenida, Plaza de Mayo y Casa Rosada) */
-var N2BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],starts:[0,937,1850,2751,3621,4472,5485,6477,7500],zon:[1,1,1,0,0,0,0,0,0],carga:false,
-  T:[['n2_1.jpg',0,937],['n2_2.jpg',937,913],['n2_3.jpg',1850,901],['n2_4.jpg',2751,870],['n2_5.jpg',3621,851],['n2_6.jpg',4472,1013],['n2_7.jpg',5485,992],['n2_8.jpg',6477,1023],['n2_9.jpg',7500,1040]]};
+var N2BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],starts:[0,736,1710,2684,3658,4632,5606,6580,7554],zon:[0,0,0,0,0,0,0,1,1],carga:false,
+  T:[['n2_1.jpg',0,736],['n2_2.jpg',736,974],['n2_3.jpg',1710,974],['n2_4.jpg',2684,974],['n2_5.jpg',3658,974],['n2_6.jpg',4632,974],['n2_7.jpg',5606,974],['n2_8.jpg',6580,974],['n2_9.jpg',7554,986]]};
 /* v261: 9 imagenes nuevas (tools/empalmar_nivel_nuevo.py + tools/orden_nivel2_v261.json). Cada una repetia el final de la anterior;
    se corta donde empieza lo repetido. La 1 a la 3 (edificios publicos y viviendas) llevan el cartel de la Caja de Jubilaciones; de la 4 en adelante, el de la fabrica. */
 if(N2NEW)STAGES[1].len=8500;/* v261: con 9 imagenes el nivel 2 mide 8500 (el de siempre medía 9900) */
@@ -5427,7 +5427,7 @@ function drawHUD(){
 var DOORX=2050,miniFlag=false,miniOn=false,doorDone=false,miniSave=null,miniWave=0,miniSpawnT=0,miniDoneT=0,doorDownPrev=false;
 var MINI={
  0:{dx:796,flag:true,lab:'CUARTO OSCURO',kinds:['walker','walker','jumper','shooter'],ni:'Cuarto oscuro',ti:'Entraste a una mesa de votación trucada. Vencé a los punteros y a las urnas amañadas para poder salir.',no:'¡Votos recuperados!',to:'Salís con la vida completa y disparo triple. Sin fraude, cada voto vale lo mismo.'},
- 1:{dx:2500,lab:'FRIGORÍFICO',kinds:['shooter','walker','shooter'],ni:'El frigorífico',ti:'Un frigorífico donde se trabaja sin descanso ni paga justa. Vencé a los capataces para salir.',no:'¡Derechos conquistados!',to:'Salís con la vida completa y disparo triple. Entre 1945 y 1946 el aguinaldo se extendió a todos los trabajadores y crecieron las vacaciones pagas y las jubilaciones.'},
+ 1:{dx:1055,lab:'FRIGORÍFICO',kinds:['shooter','walker','shooter'],ni:'El frigorífico',ti:'Un frigorífico donde se trabaja sin descanso ni paga justa. Vencé a los capataces para salir.',no:'¡Derechos conquistados!',to:'Salís con la vida completa y disparo triple. Entre 1945 y 1946 el aguinaldo se extendió a todos los trabajadores y crecieron las vacaciones pagas y las jubilaciones.'},
  3:{dx:5212,lab:'HOSPITAL',kinds:['walker','shooter','walker'],ni:'El hospital',ti:'Antes, atenderse dependía de la caridad o del bolsillo. Abrite paso hasta la sala de atención.',no:'¡Salud para todos!',to:'Salís con la vida completa y disparo triple. Con Ramón Carrillo como ministro (1946-1954) se construyeron hospitales y se multiplicaron las camas disponibles.'},
  2:{dx:4507,lab:'CUARTO DE VOTO',kinds:['walker','shooter','walker','shooter'],ni:'El cuarto de votación',ti:'Hasta 1947 las mujeres no podían votar. Abrite paso hasta la urna.',no:'¡Voto conquistado!',to:'Salís con la vida completa y disparo triple. La ley 13.010 (1947) les dio derechos políticos a las mujeres.'},
  4:{dx:3520,lab:'ESCUELA',kinds:['walker','shooter','walker','shooter'],ni:'La escuela',ti:'Para muchos chicos y jóvenes estudiar era un privilegio. Abrite paso hasta el aula.',no:'¡Educación para más gente!',to:'Salís con la vida completa y disparo triple. En 1948 se creó la Universidad Obrera Nacional y en 1949 se suprimieron los aranceles universitarios.'},
