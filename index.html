@@ -2190,7 +2190,7 @@ function hurtP(){
   if(P.inv>0||P.dead||P.out||P.sl>0)return;
   if(P.veh&&state!=='final'){
     P.veh.hp--;P.inv=55;sfx('hurt');expl.push({x:P.x+P.face*20,y:P.y-8,r:2,mr:16,c:'#f6c9c9'});
-    if(P.veh.hp<=0){expl.push({x:P.x,y:P.y+4,r:3,mr:44,c:'#f6a04a'});expl.push({x:P.x-14,y:P.y-6,r:2,mr:30,c:'#ffd24a'});sfx('bossdie');shake=Math.max(shake,6);P.veh=null;P.vy=-5.5;P.onGround=false;P.inv=120;if(vresp<2&&state==='play'&&st){vresp++;vpick={x:Math.min(st.len-320,Math.round(P.x)+360),done:false,t:0};toastTx='Más adelante hay otro vehículo';toastT=110;}}
+    if(P.veh.hp<=0){expl.push({x:P.x,y:P.y+4,r:3,mr:44,c:'#f6a04a'});expl.push({x:P.x-14,y:P.y-6,r:2,mr:30,c:'#ffd24a'});sfx('bossdie');shake=Math.max(shake,6);P.veh=null;P.vy=-5.5;P.onGround=false;P.inv=120;vresp=9;/* un solo Rastrojero por nivel: si lo rompen, no aparece otro */}
     return;}
   if(!opt.inf||state==='final')P.hp--;
   if(state==='final')blood(P.x,P.y-14,14,3.5);
@@ -2437,7 +2437,7 @@ function updatePlay(){
   /* tramo a toda marcha: la camara avanza sola */
   if(fsc&&!fsc.done&&state==='play'&&!gateOn&&!bossOn&&!miniOn){
     if(!fsc.on&&camX>=fsc.x0){fsc.on=true;announce={w:{name:'¡A TODA MARCHA!',txt:'La pantalla avanza sola. No te quedes atrás, disparale a todo lo que aparezca.',col:'#c8102e'},t:240};sfx('alert');
-      var anyV=false;forP(function(){if(P.veh)anyV=true;});if(!anyV)vpick={x:camX+W-110,done:false,t:0};}
+      var anyV=false;forP(function(){if(P.veh)anyV=true;});if(!anyV&&!vresp)vpick={x:camX+W-110,done:false,t:0};/* un solo Rastrojero: solo acerca el mismo vehiculo si todavia no lo rompieron */}
     if(fsc.on){if(camX>=fsc.x1){fsc.on=false;fsc.done=true;toastTx='¡Tramo superado!';toastT=90;}
       else{camX=Math.min(st.len-W,camX+1.25);fsc.sp--;if(fsc.sp<=0){fsc.sp=44;var ft=pick(st.mix),fe=mkEnemy(ft,camX+W+10);enemies.push(fe);}}}}
   var i,j,e,b;
