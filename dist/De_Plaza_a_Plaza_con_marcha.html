@@ -3857,7 +3857,7 @@ function initL1a(){
     return;
   }
   var P1=signX(3),len=st.len,R=len-P1,i,f;
-  MINI0B.dx=P1+Math.round(R*0.38);
+  MINI0B.dx=N1NEW?5462:P1+Math.round(R*0.38);/* v262: en el nivel 1 nuevo la puerta del sindicato va sobre la puerta chica de la fabrica de ladrillo (antes caia en el paso a nivel) */
   [0.14,0.33,0.55,0.78].forEach(function(q){L1.pud.push({x:Math.round(P1*q),w:74});});
   [P1*0.22,P1*0.46,P1*0.7,P1+R*0.18,P1+R*0.58,P1+R*0.74].forEach(function(q){L1.fen.push({x:awayL1(q,150),w:40,h:30,hp:4,alive:true,t:0});});
   var dp=[[P1*0.1,0],[P1*0.4,0],[P1*0.72,1],[P1+R*0.28,0],[P1+R*0.66,1]];
@@ -5582,7 +5582,7 @@ function drawDoor(){
     gr.addColorStop(0,'rgba(255,226,120,'+gl*1.6+')');gr.addColorStop(1,'rgba(255,214,90,0)');
     ctx.fillStyle=gr;ctx.fillRect(sx-dh,GY-dh*1.5,dh*2,dh*1.7);
   }
-  if(doorDone){ctx.globalAlpha=0.55;}
+  /* v262: la puerta abierta queda firme (antes quedaba medio transparente y parecia flotar) */
   if(di&&di.complete&&di.naturalWidth){ctx.drawImage(di,sx-dw/2,GY+4-dh,dw,dh);}
   else{rr(sx-20,GY-58,40,58,3,'#6b5846',INK);rr(sx-15,GY-52,30,50,2,doorDone?'#6a655e':'#2b2a28',INK);}
   var ly=GY-dh-8;
