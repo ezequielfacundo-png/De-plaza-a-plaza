@@ -1176,7 +1176,7 @@ function startStage(i){
   stageIdx=i;st=STAGES[i];musicStart();state='play';phase2=(i!==0);phaseT=0;phaseX=0;zoomZ=1;
   miniOn=false;doorDone=false;miniSave=null;doorDownPrev=false;
   initPlayers(60);enemies=[];bullets=[];ebullets=[];hz=[];pickups=[];expl=[];plats=[];spawns=[];
-  camX=0;bossOn=false;clearT=0;bannerT=170;fadeA=1;fadeD=-1;fadeCb=null;zoneReset();locT=(i===0||ZBG[i])?260:0;locTx=zname(0,i);
+  camX=0;bossOn=false;clearT=0;bannerT=170;fadeA=1;fadeD=-1;fadeCb=null;zoneReset();locT=(i===0||ZBG[i])?260:0;locTx=zname((i===1&&N2NEW)?N2BG.zon[0]:0,i);/* v261: el nivel 2 nuevo arranca con el cartel de la Caja */
   if(false){for(var x=420;x<st.len-520;x+=rint(380,560)){plats.push({x:x,y:GY-rint(58,80),w:rint(90,130)});}}
   for(var sx=520;sx<st.len-330;sx+=rint(105,170)){spawns.push({x:sx,t:pick(st.mix),done:false});if(Math.random()<0.28)spawns.push({x:sx+rint(40,70),t:pick(st.mix),done:false});}
   espPlan();
@@ -4982,12 +4982,13 @@ function nZone(B){var z=0,c=camX+W*0.5,q;for(q=0;q<B.starts.length;q++)if(c>=B.s
    Caja de Jubilaciones, plaza) empalmados en una tira continua, como el nivel 1 nuevo (tools/empalmar_nivel_nuevo.py, fondos/nivel2-nuevo/).
    Orden (v235, las 4 que mando Ezequiel): fabrica La Union, calle de fabricas, Caja de Jubilaciones, plaza. Sin el parametro, el nivel 2 de siempre queda igual.
    Las piezas se bajan al empezar a jugar, mientras se juega el nivel 1. */
-var N2NEW=/[?&]nivel[12]=nuevo/i.test(location.search);/* v259: el nivel 1 nuevo ya es el de siempre; el nivel 2 nuevo sigue de prueba */
+var N2NEW=true;/* v261: el nivel 2 es siempre el nuevo, hecho solo con las 9 imagenes que mando Ezequiel (ninguna de antes); ya no hace falta ?nivel2=nuevo */
 if(N1NEW)STAGES[0].len=7020;
-var N2BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],starts:[0,3517],zon:[0,1],carga:false,
-  T:[['n2_1.jpg',0,2028],['n2_2.jpg',2028,1489],['n2_3.jpg',3517,1909],['n2_4.jpg',5426,1600]]};
-/* v235: 4 imagenes (sin el patio ni los telares). Para que se vean del mismo tamano que en la v234, el nivel 2 nuevo mide 6986 en vez de 9900. */
-if(N2NEW)STAGES[1].len=6986;/* starts: la zona 2 (Caja) empieza con la imagen de la Caja de Jubilaciones */
+var N2BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],starts:[0,937,1850,2751,3621,4472,5485,6477,7500],zon:[1,1,1,0,0,0,0,0,0],carga:false,
+  T:[['n2_1.jpg',0,937],['n2_2.jpg',937,913],['n2_3.jpg',1850,901],['n2_4.jpg',2751,870],['n2_5.jpg',3621,851],['n2_6.jpg',4472,1013],['n2_7.jpg',5485,992],['n2_8.jpg',6477,1023],['n2_9.jpg',7500,1040]]};
+/* v261: 9 imagenes nuevas (tools/empalmar_nivel_nuevo.py + tools/orden_nivel2_v261.json). Cada una repetia el final de la anterior;
+   se corta donde empieza lo repetido. La 1 a la 3 (edificios publicos y viviendas) llevan el cartel de la Caja de Jubilaciones; de la 4 en adelante, el de la fabrica. */
+if(N2NEW)STAGES[1].len=8500;/* v261: con 9 imagenes el nivel 2 mide 8500 (el de siempre medía 9900) */
 function loadN2(){if(!N2NEW||N2BG.carga)return;N2BG.carga=true;N2BG.T.forEach(function(t){var o={im:new Image(),x:t[1],w:t[2]};o.im.decoding='async';o.im.src='fondos/nivel2-nuevo/'+t[0];N2BG.tiles.push(o);prepTile(o);});}
 function imgBG(i){if(N2NEW&&stageIdx===1&&i===1&&st)return N2BG;if(stageIdx>0&&ZBG[stageIdx]&&i===stageIdx&&st){var Bz2=BGIMG[1000+stageIdx*2+zoneNow];bgL(Bz2);return (Bz2&&Bz2.ok)?Bz2:null;}if(stageIdx===0&&st&&(i===0||i===7)){if(N1NEW)return N1BG;var Bz=BGIMG[ZB[zoneNow]];bgL(Bz);return (Bz&&Bz.ok)?Bz:null;}var B=BGIMG[i];bgL(B);return (B&&B.ok)?B:null;}
 function person(x,y,face,moving,ax,ay,o){
