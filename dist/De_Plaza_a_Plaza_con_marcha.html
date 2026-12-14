@@ -131,7 +131,7 @@ body.fx-sep canvas{filter:sepia(.85) contrast(1.06) brightness(1.02) saturate(1.
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 228 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 265 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -3857,7 +3857,7 @@ function initL1a(){
     return;
   }
   var P1=signX(3),len=st.len,R=len-P1,i,f;
-  MINI0B.dx=N1NEW?5462:P1+Math.round(R*0.38);/* v262: en el nivel 1 nuevo la puerta del sindicato va sobre la puerta chica de la fabrica de ladrillo (antes caia en el paso a nivel) */
+  MINI0B.dx=N1NEW?3470:P1+Math.round(R*0.38);/* v262: en el nivel 1 nuevo la puerta del sindicato va sobre la puerta chica de la fabrica de ladrillo (antes caia en el paso a nivel) */
   [0.14,0.33,0.55,0.78].forEach(function(q){L1.pud.push({x:Math.round(P1*q),w:74});});
   [P1*0.22,P1*0.46,P1*0.7,P1+R*0.18,P1+R*0.58,P1+R*0.74].forEach(function(q){L1.fen.push({x:awayL1(q,150),w:40,h:30,hp:4,alive:true,t:0});});
   var dp=[[P1*0.1,0],[P1*0.4,0],[P1*0.72,1],[P1+R*0.28,0],[P1+R*0.66,1]];
@@ -4963,8 +4963,8 @@ var ZB=[7,101,102,103,0];
    (fondos/nivel1-nuevo/, armada con tools/empalmar_nivel1_nuevo.py; v230: cada pieza a la resolucion de su original; 3 y 5 en version mejorada). Sin el parametro, el nivel 1 de siempre queda igual. */
 var N1NEW=true;/* v259: el nivel 1 es siempre el nuevo, hecho solo con las 8 imagenes que mando Ezequiel (ninguna de antes); ya no hace falta ?nivel1=nuevo */
 var N1BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],
-  starts:[0,716,1682,2549,3339,4166,5119,6072],zon:[0,1,1,1,2,2,2,3]};/* donde empieza cada imagen y que cartel de lugar le toca */
-if(N1NEW){(function(){var T=[['n1_1.jpg',0,716],['n1_2.jpg',716,966],['n1_3.jpg',1682,867],['n1_4.jpg',2549,790],['n1_5.jpg',3339,827],['n1_6.jpg',4166,953],['n1_7.jpg',5119,953],['n1_8.jpg',6072,988]];
+  starts:[0,1004,1892,2853,3758,4718,5675,6480],zon:[0,1,2,3,4,4,4,4]};/* donde empieza cada imagen y que cartel de lugar le toca */
+if(N1NEW){(function(){var T=[['n1_1.jpg',0,1004],['n1_2.jpg',1004,888],['n1_3.jpg',1892,961],['n1_4.jpg',2853,905],['n1_5.jpg',3758,960],['n1_6.jpg',4718,957],['n1_7.jpg',5675,805],['n1_8.jpg',6480,961]];
   /* v259: 8 piezas (tools/empalmar_nivel_nuevo.py con crop y ov): la 1 y la 2 repetian el conventillo y la 4 y la 5 el galpon con tanques, asi que se cortan donde empieza lo repetido (la 3 tambien, antes del auto viejo); a todas se les saca el borde claro de papel; las demas se unen casi sin solaparse.
      Se ve casi toda la imagen (del 10% al 95% de su alto, mas o menos), por eso el nivel 1 mide 7020 (como el nivel 2 nuevo). */
   /* v233: un solo juego de fondos para todos los aparatos (celu, notebook, tele), hecho con las imagenes agrandadas con Upscayl (la 3 y la 5 redibujadas en dos imagenes cada una: 10 piezas),
@@ -4983,7 +4983,7 @@ function nZone(B){var z=0,c=camX+W*0.5,q;for(q=0;q<B.starts.length;q++)if(c>=B.s
    Orden (v235, las 4 que mando Ezequiel): fabrica La Union, calle de fabricas, Caja de Jubilaciones, plaza. Sin el parametro, el nivel 2 de siempre queda igual.
    Las piezas se bajan al empezar a jugar, mientras se juega el nivel 1. */
 var N2NEW=true;/* v261: el nivel 2 es siempre el nuevo, hecho solo con las 9 imagenes que mando Ezequiel (ninguna de antes); ya no hace falta ?nivel2=nuevo */
-if(N1NEW)STAGES[0].len=7020;
+if(N1NEW)STAGES[0].len=7401;/* v265: nivel 1 con las 8 imagenes nuevas de 300 ppp (conventillos, puerto, fabricas, barrio, avenida, Plaza de Mayo y Casa Rosada) */
 var N2BG={full:true,n1:true,ok:true,f:1,dy:0,dw:640,dh:360,fill:'#4a4a52',tiles:[],starts:[0,937,1850,2751,3621,4472,5485,6477,7500],zon:[1,1,1,0,0,0,0,0,0],carga:false,
   T:[['n2_1.jpg',0,937],['n2_2.jpg',937,913],['n2_3.jpg',1850,901],['n2_4.jpg',2751,870],['n2_5.jpg',3621,851],['n2_6.jpg',4472,1013],['n2_7.jpg',5485,992],['n2_8.jpg',6477,1023],['n2_9.jpg',7500,1040]]};
 /* v261: 9 imagenes nuevas (tools/empalmar_nivel_nuevo.py + tools/orden_nivel2_v261.json). Cada una repetia el final de la anterior;
@@ -5510,7 +5510,7 @@ function drawHUD(){
 /* ===== puerta a la sala de votacion trucada (mini escena de la Decada Infame) ===== */
 var DOORX=2050,miniFlag=false,miniOn=false,doorDone=false,miniSave=null,miniWave=0,miniSpawnT=0,miniDoneT=0,doorDownPrev=false;
 var MINI={
- 0:{dx:2050,flag:true,lab:'CUARTO OSCURO',kinds:['walker','walker','jumper','shooter'],ni:'Cuarto oscuro',ti:'Entraste a una mesa de votación trucada. Vencé a los punteros y a las urnas amañadas para poder salir.',no:'¡Votos recuperados!',to:'Salís con la vida completa y disparo triple. Sin fraude, cada voto vale lo mismo.'},
+ 0:{dx:796,flag:true,lab:'CUARTO OSCURO',kinds:['walker','walker','jumper','shooter'],ni:'Cuarto oscuro',ti:'Entraste a una mesa de votación trucada. Vencé a los punteros y a las urnas amañadas para poder salir.',no:'¡Votos recuperados!',to:'Salís con la vida completa y disparo triple. Sin fraude, cada voto vale lo mismo.'},
  1:{dx:2500,lab:'FRIGORÍFICO',kinds:['shooter','walker','shooter'],ni:'El frigorífico',ti:'Un frigorífico donde se trabaja sin descanso ni paga justa. Vencé a los capataces para salir.',no:'¡Derechos conquistados!',to:'Salís con la vida completa y disparo triple. Entre 1945 y 1946 el aguinaldo se extendió a todos los trabajadores y crecieron las vacaciones pagas y las jubilaciones.'},
  3:{dx:5212,lab:'HOSPITAL',kinds:['walker','shooter','walker'],ni:'El hospital',ti:'Antes, atenderse dependía de la caridad o del bolsillo. Abrite paso hasta la sala de atención.',no:'¡Salud para todos!',to:'Salís con la vida completa y disparo triple. Con Ramón Carrillo como ministro (1946-1954) se construyeron hospitales y se multiplicaron las camas disponibles.'},
  2:{dx:4507,lab:'CUARTO DE VOTO',kinds:['walker','shooter','walker','shooter'],ni:'El cuarto de votación',ti:'Hasta 1947 las mujeres no podían votar. Abrite paso hasta la urna.',no:'¡Voto conquistado!',to:'Salís con la vida completa y disparo triple. La ley 13.010 (1947) les dio derechos políticos a las mujeres.'},
