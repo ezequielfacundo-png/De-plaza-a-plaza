@@ -135,7 +135,7 @@ body.fx-crt #c2,body.fs.fx-crt #c2{border-radius:28px/40px}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 290 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 291 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2706,7 +2706,7 @@ function killP(){
   P.dead=true;deathT=0;P.hp=0;
   blood(P.x,P.y-14,46,4.6);addSplat(P.x,36);addSplat(P.x-14,20);addSplat(P.x+14,20);
   sfx('bomb');sfx('hurt');shake=20;
-  bullets=[];tracers=[];
+  bullets=[];tracers=[];shells=[];
 }
 var finalVoiceP=null,vInfo=null;
 function finalVoice(){
@@ -2797,6 +2797,8 @@ function updateFinal(){
       dust(t.x,GY-2,2);tracers.splice(i,1);
     }
   }
+  /* v291: las vainas ahora caen tambien en la escena final (antes quedaban flotando en el aire) */
+  for(i=shells.length-1;i>=0;i--){var sh=shells[i];sh.vy+=0.28;sh.x+=sh.vx;sh.y+=sh.vy;sh.r+=sh.vx*0.3;if(sh.y>=GY){sh.y=GY;sh.vy*=-0.35;sh.vx*=0.55;}if(--sh.t<=0)shells.splice(i,1);}
   /* disparos del jugador */
   for(i=bullets.length-1;i>=0;i--){b=bullets[i];b.x+=b.vx;b.y+=b.vy;b.life--;
     if(b.life<=0||b.x<-10||b.x>W+10||b.y<-10||b.y>GY+5){bullets.splice(i,1);continue;}

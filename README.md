@@ -155,6 +155,7 @@ Después de cambiar el juego (`src/juego.html`), corré `python3 tools/embed_aud
 - v281: carteles que ya no se espejan (jefes y enemigos con texto), escudo del jefe nuevo (burbuja) y puntos débiles sin cruces, rayo horizontal, rayo peronista casi sin cajas, apuntado arriba consistente, sin topadoras en nivel 9, sin ataque de rejas en jefe 3, salto y arranque de música sin ruidos.
 - v282: nivel 13 (Derechos del trabajador) con fondos nuevos: el barrio y la sede sindical, termina en el COMEDOR.
 - v283: nivel 14 (el luto por Eva, 1952) con fondos nuevos: primero los barrios en luto (con el salón de duelo) y despues la ciudad bajo la lluvia (Callao, cortejo, Congreso, CGT y cementerio).
+- v291: en la escena final las vainas de las balas caen al piso (antes quedaban suspendidas en el aire).
 - v290: al apuntar recto arriba el personaje inclina el torso hasta quedar vertical (la animacion coincide con las balas, que salen rectas arriba).
 - v289: nuevo fondo para la escena final del bombardeo (Plaza de Mayo, 16 de junio de 1955).
 - v288: nivel 15 (bombardeo de Plaza de Mayo) rehecho con 10 fondos nuevos: camino al golpe y el bombardeo del 16 de junio.
