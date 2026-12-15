@@ -131,7 +131,7 @@ body.fx-sep canvas{filter:sepia(.85) contrast(1.06) brightness(1.02) saturate(1.
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 284 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 285 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -698,7 +698,7 @@ var FXN=['no','crt','ant','sep'],FXL={no:'Sin filtro',crt:'Tele vieja (CRT)',ant
 var FXURL=(function(){var m=location.search.match(/[?&]filtro=([a-z]+)/i);if(!m)return '';var v=m[1].toLowerCase();return {crt:'crt',tele:'crt',antiguo:'ant',ant:'ant',sepia:'sep',sep:'sep',pixelado:'no',pix:'no',no:'no',sin:'no'}[v]||'';})();
 var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,nf:false,mm:'niv',pl:1,gm:'kill',mv:3,fx:'no'};
 try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}if(sv0.mv!==3){opt.mm='niv';opt.mv=3;}}}catch(e){}
-if(!(opt.ch>=0&&opt.ch<4))opt.ch=0;if(opt.mm!=='mar'&&opt.mm!=='niv'&&opt.mm!=='tem')opt.mm='mar';if(opt.pl!==2)opt.pl=1;if(opt.gm!=='soft')opt.gm='kill';if(FXN.indexOf(opt.fx)<0)opt.fx='no';
+if(!(opt.ch>=0&&opt.ch<4)||opt.ch===2)opt.ch=0;if(opt.mm!=='mar'&&opt.mm!=='niv'&&opt.mm!=='tem')opt.mm='mar';if(opt.pl!==2)opt.pl=1;if(opt.gm!=='soft')opt.gm='kill';if(FXN.indexOf(opt.fx)<0)opt.fx='no';
 var CORRIDO=/[?&]corrido/.test(location.search);if(CORRIDO)opt.sg=false;/* ?corrido=1: sin carteles ni preguntas, para probar el juego de corrido */
 function saveOpt(){var a0=opt.sg,b0=opt.pl;if(NET.saved){opt.sg=NET.saved.sg;opt.pl=NET.saved.pl;}try{localStorage.setItem('dpap_opts',JSON.stringify(opt));}catch(e){}opt.sg=a0;opt.pl=b0;}
 function applyOpt(){
@@ -2893,7 +2893,7 @@ nx;
 /* ---------- tarjetas y menú ---------- */
 function charHtml(){
   var h='<div class="chips" style="gap:8px">';
-  for(var i=0;i<PLN.length;i++)h+='<button class="charbtn'+(opt.ch===i?' sel':'')+'" data-act="ch:'+i+'"><canvas class="pv" data-n="'+i+'" width="72" height="90"></canvas>'+PLN[i]+'</button>';
+  for(var i=0;i<PLN.length;i++)if(i!==2)h+='<button class="charbtn'+(opt.ch===i?' sel':'')+'" data-act="ch:'+i+'"><canvas class="pv" data-n="'+i+'" width="72" height="90"></canvas>'+PLN[i]+'</button>';
   return h+'</div>';
 }
 function drawPreviews(){
@@ -4509,7 +4509,7 @@ var CHS={h0:0.5,h0p:0.5,h0s:0.5,h1:0.5,h1p:0.5,h1s:0.5,per:0.5,evi:0.5,h0m:0.5,h
 var CHR=[
  {k:'h0',nm:'h0m',kp:'h0p',ks:'h0s',mk:'per',ml:'per',ev:0,walk:[0,1,2,3,4,5],up:7,down:8,shoot:[9,10,11],duck:[12,13],idle:6,sup:14,sdg:15},
  {k:'h1',nm:'h1m',kp:'h1p',ks:'h1s',mk:'evi',ml:'evi',ev:1,walk:[0,1,2,3,4,5],up:7,down:8,shoot:[9,10,11],duck:[12,13],idle:6,sup:14,sdg:15},
- {k:'h2',nm:'h2m',kp:'h2p',ks:'h2s',mk:'m2',ml:'m2',ev:0,walk:[0,1,2,3,4,5],up:7,down:8,shoot:[9,10,11],duck:[12,13],idle:6,sup:14,sdg:15},
+ {k:'h0',nm:'h0m',kp:'h0p',ks:'h0s',mk:'per',ml:'per',ev:0,walk:[0,1,2,3,4,5],up:7,down:8,shoot:[9,10,11],duck:[12,13],idle:6,sup:14,sdg:15},
  {k:'h3',kp:'h3p',ks:'h3s',mk:'m3',ml:'m3',ev:1,walk:[0,1,2,3,4,5],up:7,down:8,shoot:[9,10,11],duck:[12,13],idle:6,sup:14,sdg:15}];
 function isEv(ch){var c=CHR[ch];return !!(c&&c.ev);}
 /* punta de la metralleta (px de juego sin escala, relativa a los pies) segun la pose */
