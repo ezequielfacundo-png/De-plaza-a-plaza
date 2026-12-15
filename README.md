@@ -155,6 +155,7 @@ Después de cambiar el juego (`src/juego.html`), corré `python3 tools/embed_aud
 - v281: carteles que ya no se espejan (jefes y enemigos con texto), escudo del jefe nuevo (burbuja) y puntos débiles sin cruces, rayo horizontal, rayo peronista casi sin cajas, apuntado arriba consistente, sin topadoras en nivel 9, sin ataque de rejas en jefe 3, salto y arranque de música sin ruidos.
 - v282: nivel 13 (Derechos del trabajador) con fondos nuevos: el barrio y la sede sindical, termina en el COMEDOR.
 - v283: nivel 14 (el luto por Eva, 1952) con fondos nuevos: primero los barrios en luto (con el salón de duelo) y despues la ciudad bajo la lluvia (Callao, cortejo, Congreso, CGT y cementerio).
+- v295: quedan dos personajes (Peroncito civil y Evita de gala); se saca Evita obrera del selector.
 - v294: el escudo justicialista reemplaza al Sol de Mayo en la portada.
 - v293: portada ilustrada, emblema del Sol de Mayo y textura de papel de Gemini en la portada y las fichas.
 - v292: estetica premium en la portada, las opciones y las fichas (papel, filete dorado, bordo, interruptores, portada con foto grande y secciones plegables).
