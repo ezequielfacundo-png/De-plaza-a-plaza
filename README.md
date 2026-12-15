@@ -155,6 +155,7 @@ Después de cambiar el juego (`src/juego.html`), corré `python3 tools/embed_aud
 - v281: carteles que ya no se espejan (jefes y enemigos con texto), escudo del jefe nuevo (burbuja) y puntos débiles sin cruces, rayo horizontal, rayo peronista casi sin cajas, apuntado arriba consistente, sin topadoras en nivel 9, sin ataque de rejas en jefe 3, salto y arranque de música sin ruidos.
 - v282: nivel 13 (Derechos del trabajador) con fondos nuevos: el barrio y la sede sindical, termina en el COMEDOR.
 - v283: nivel 14 (el luto por Eva, 1952) con fondos nuevos: primero los barrios en luto (con el salón de duelo) y despues la ciudad bajo la lluvia (Callao, cortejo, Congreso, CGT y cementerio).
+- v289: nuevo fondo para la escena final del bombardeo (Plaza de Mayo, 16 de junio de 1955).
 - v288: nivel 15 (bombardeo de Plaza de Mayo) rehecho con 10 fondos nuevos: camino al golpe y el bombardeo del 16 de junio.
 - v287: cuervos y pintor del nivel 14 giran bien; el cartel 'Viva el cancer' se mantiene legible al girar; Evita caminando y disparando ya no se corta en la cintura.
 - v286: filtro de imagen solo sobre el juego (HUD, carteles y preguntas siempre a color); el rayo suelta casi 0 cajas; apuntar arriba es vertical (arriba + costado = diagonal); jefes 20% mas chicos en los recuadros.
