@@ -198,13 +198,20 @@ canvas{border:2px solid #2b2622;box-shadow:0 10px 30px rgba(43,34,22,.28),0 0 0 
 .prev{background:#f3ead3;border-radius:12px;padding:12px 6px 8px;margin-top:10px}
 @media (max-width:560px){#card{padding:20px 16px 18px;border-radius:14px}#card h2{font-size:25px}#card .heroin h2{font-size:23px}#card .hero{margin:-2px -2px 12px}.go.big{width:100%;text-align:center}.actions .go{flex:1 1 auto;text-align:center}}
 
+
+/* v293: papel real, emblema (Sol de Mayo) y portada de Gemini */
+#ov{background-image:url(fondos/papel.jpg);background-size:520px;background-color:#efe5cc}
+#ov::before{opacity:.12}
+#card{background-image:url(fondos/papel.jpg);background-size:520px;background-color:var(--paper)}
+#card .hero .emblem{position:absolute;top:14px;right:14px;width:84px;height:84px;border-radius:50%;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 0 2px rgba(251,243,220,.85);background:#f6efdc}
+@media (max-width:560px){#card .hero .cimg{aspect-ratio:1/1;object-fit:cover;object-position:30% 50%}#card .heroin{padding:14px 14px 12px}#card .heroin .tag{font-size:9px;padding:3px 9px;letter-spacing:.1em}#card .hero .emblem{width:56px;height:56px;top:8px;right:8px}}
 @media (prefers-reduced-motion:reduce){#fx,#fx i{animation:none!important}}
 </style>
 </head>
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 292 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 293 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -3212,7 +3219,7 @@ function showFinalWarn(){
 }
 function showTitle(){
   state='title';stopMarcha();musicStop();
-  var h='<div class="hero">'+(CARDIMG.p?'<img class="cimg" alt="" src="fondos/portada.jpg">':'')+'<div class="heroin"><span class="tag">Historia Argentina Reciente · 1945-1955</span><h2>Peroncito y Evita contra el liberalismo</h2></div></div>'+
+  var h='<div class="hero"><img class="emblem" alt="" src="fondos/emblema.jpg" onerror="this.style.display=\'none\'">'+(CARDIMG.p?'<img class="cimg" alt="" src="fondos/portada.jpg">':'')+'<div class="heroin"><span class="tag">Historia Argentina Reciente · 1945-1955</span><h2>Peroncito y Evita contra el liberalismo</h2></div></div>'+
   '<p class="lead">Empieza con una Plaza de Mayo llena de trabajadores el 17 de octubre de 1945 y termina con otra Plaza de Mayo, bombardeada, el 16 de junio de 1955. En el medio, diez años que cambiaron la Argentina.</p>'+
   '<details class="fold"><summary>De qué trata y cómo se juega</summary><p>En las quince etapas avanzás, saltás y enfrentás <b>obstáculos sociales</b> y personajes de la época: despidos, salarios bajos, exclusión, enfermedad y barreras de clase. Podés disparar o pelear a golpes. En el camino hay carteles que explican la historia, y al final de cada etapa desbloqueás una conquista con su ficha. La etapa final es distinta y muy dura.</p>'+
   '<div class="ctrlhelp"><b>Celular:</b> usá los botones de la pantalla. Conviene girar el celu en horizontal. El botón <b>ARMA</b> cambia entre disparar y golpear (puño; Evita da patadas).<br><b>Joystick o control:</b> conectalo (USB o Bluetooth) y apretá un botón. Con uno de Xbox (o parecido): palanca o cruceta para moverte, arriba apunta hacia arriba y abajo te agachás; <b>A</b> salta; <b>B</b> hace la barrida; <b>X</b> o los gatillos (<b>RT</b>, <b>LT</b>) disparan; <b>Y</b> cambia entre arma y golpe; <b>LB</b> cambia de arma; <b>RB</b> recarga; <b>Menú</b> (Start) pausa. En los menús, la cruceta elige el botón, <b>A</b> lo aprieta y <b>B</b> vuelve.<br><b>Teclado:</b> flechas o A/D para moverte, espacio o X para saltar, Z, J, C, F, Ctrl o Shift para disparar, flecha arriba o W para apuntar hacia arriba, flecha abajo o S para agacharte, V para cambiar entre arma y golpe.<br><b>Rayo peronizador:</b> sale una sola vez por nivel en una cápsula azul voladora. Rompela y agarralo: durante 5 segundos un rayo azul dispara solo y desintegra lo que toca. <b>Armas</b> (Q cambia de arma): la ametralladora tira ráfagas de 30 balas que se abren si mantenés apretado; la pistola tiene 10 balas, es precisa, pega fuerte y atraviesa (si tocás rápido, tira más rápido); la escopeta tiene 7 cartuchos: cada escopetazo larga 5 perdigones y una onda de choque que empuja a los que están cerca. Cuando se vacía, el arma recarga sola; también recarga si dejás de tirar un ratito, o con la tecla R.<br><b>Ayuda:</b> los panes recuperan vida. Arrancás con <b>vida infinita</b>; la podés sacar, y también cambiar los controles y la dificultad, en <b>Opciones</b>. En el juego, el botón de engranaje o la tecla P pausan.</div></details>'+
