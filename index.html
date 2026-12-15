@@ -211,7 +211,7 @@ canvas{border:2px solid #2b2622;box-shadow:0 10px 30px rgba(43,34,22,.28),0 0 0 
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 298 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 299 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -2273,7 +2273,7 @@ function umbPop(b){
 /* rayo peronizador: desintegra */
 function disint(e){
   /* v296: sin quemado ni particulas: el enemigo toca el rayo y desaparece */
-  e.dz=1;if(frame%3===0)sfx('dz');killE(e);
+  e.dz=1;e.hp=0;if(frame%3===0)sfx('dz');killE(e);
 }
 function rzHitE(e,px,py){
   if(e.hp<=0||e.tr>0||e.van>0)return;
