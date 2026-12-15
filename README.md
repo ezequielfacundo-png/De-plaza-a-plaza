@@ -155,6 +155,7 @@ Después de cambiar el juego (`src/juego.html`), corré `python3 tools/embed_aud
 - v281: carteles que ya no se espejan (jefes y enemigos con texto), escudo del jefe nuevo (burbuja) y puntos débiles sin cruces, rayo horizontal, rayo peronista casi sin cajas, apuntado arriba consistente, sin topadoras en nivel 9, sin ataque de rejas en jefe 3, salto y arranque de música sin ruidos.
 - v282: nivel 13 (Derechos del trabajador) con fondos nuevos: el barrio y la sede sindical, termina en el COMEDOR.
 - v283: nivel 14 (el luto por Eva, 1952) con fondos nuevos: primero los barrios en luto (con el salón de duelo) y despues la ciudad bajo la lluvia (Callao, cortejo, Congreso, CGT y cementerio).
+- v300: nivel 12: dos fondos nuevos (panorama industrial y museo/hangar con decoración patria) entre las fábricas y la zona IAME; el nivel es más largo.
 - v299: el rayo peronizador vuelve a eliminar a los enemigos que toca.
 - v298: el rayo vuelve a desintegrar enemigos (alcanza desde los ojos hasta los pies); fantasma del futuro mira hacia el héroe en la pregunta.
 - v297: puertas de los niveles 7 y 13 a mitad de nivel (no pegadas al jefe); carteles y jefes (b8–b13, gente con cartel) sin espejar; rayo sale de los ojos; piñas de Peroncito con la cara sonriente; arreglado el corte del colectivo (nivel 11); nombre del jefe siempre dentro de pantalla; fantasma del futuro mira al héroe.
