@@ -211,7 +211,7 @@ canvas{border:2px solid #2b2622;box-shadow:0 10px 30px rgba(43,34,22,.28),0 0 0 
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 295 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 296 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1929,8 +1929,10 @@ function sprKind(t){
 }
 /* dibuja un cuadro de una hoja de sprites con los pies en (x,y); fl = destello al recibir un golpe */
 var MZ=1.7,MZoff=false;function mz(){return (miniOn&&!MZoff)?MZ:1;}
-var NOFLIP={bpo:1,b8:1,b9:1,b10:1,b13:1};/* v287: e14a/e14b (pintor y cuervos) no llevan cartel: giran normal */
-var SIGNP={anti:[[6,0,67,54],[6,0,68,54],[4,0,68,54],[4,0,68,54],[5,0,68,54],[6,0,67,54],[0,0,64,73],[0,0,64,73]]};/* rectangulo del cartel por cuadro: al espejar el personaje el cartel se vuelve a pegar sin espejar */
+var NOFLIP={b8:1,b9:1,b10:1,b13:1};/* v287: e14a/e14b (pintor y cuervos) no llevan cartel: giran normal */
+var SIGNP={cvt:[[57,1,51,41],[83,1,50,41],[51,1,50,41],[64,1,50,41],[93,8,50,41],[71,1,51,41],[80,3,54,45],[88,22,59,33]],
+ leg:[[19,39,17,25],[23,40,17,25],[25,37,18,22],[23,36,18,28],[22,37,17,27],[23,37,18,27],[0,4,21,23],null,null],
+ bpo:[[47,60,64,30],[47,60,64,30],[47,60,64,30],[47,60,64,30],[47,60,64,30],[47,60,64,30],[48,75,64,30],[48,64,58,22],null],anti:[[6,0,67,54],[6,0,68,54],[4,0,68,54],[4,0,68,54],[5,0,68,54],[6,0,67,54],[0,0,64,73],[0,0,64,73]]};/* rectangulo del cartel por cuadro: al espejar el personaje el cartel se vuelve a pegar sin espejar */
 function drawFoeFrame(k,fi,x,y,face,fl,al,ks){
   if(k==='cdoc'&&face<0&&foeOn('cdocL')){k='cdocL';face=1;}/* el cartel del doctor se lee aunque mire a la izquierda */
   if(k==='gor'||k==='bmo'||k==='anti')face=-face;/* las hojas del gorila y del mosquito miran a la izquierda */
@@ -2344,7 +2346,7 @@ function umbPop(b){
 }
 /* rayo peronizador: desintegra */
 function disint(e){
-  for(var q=0;q<5;q++)expl.push({k:'dz',x:e.x+rnd(-e.w*0.6,e.w*0.6),y:e.y-rnd(2,e.h*1.1),r:0,mr:rnd(14,28),c:q%3?'#9fd0f2':'#ffffff'});
+  /* v296: sin quemado ni particulas: el enemigo toca el rayo y desaparece */
   e.dz=1;if(frame%3===0)sfx('dz');killE(e);
 }
 function rzHitE(e,px,py){
@@ -2396,6 +2398,7 @@ function killE(e){
   }
   if(!e.dz&&!e.__f&&e.spr&&foeOn(e.spr)&&!(NEWK[e.spr]&&e.t!=='boss')){corpses.push({k:e.spr,x:e.x,y:((e.t==='flyer'||e.t==='flag')?GY:e.y),face:(P&&P.x<e.x)?-1:1,t:((e.t==='boss'||e.t==='flag')?150:45),ks:e.ks});}
   if(e.t==='carrier'){sfx('kill');expl.push({x:e.x,y:e.y,r:3,mr:20,c:e.rz?'#bfe0f2':'#f6d49a'});pickups.push({k:e.drop,x:e.x,y:e.y,life:e.rz?4000:1000,fall:true,vy:0});return;}
+  if(e.dz)return;/* v296: desaparece sin explosion ni particulas */
   sfx((e.t==='boss'||e.t==='flag')?'bossdie':'kill');
   expl.push({x:e.x,y:e.y-e.h/2,r:3,mr:(e.t==='boss'||e.t==='flag')?46:18,c:'#f6d49a'});pfxKill(e,e.t==='boss'||e.t==='flag');
   if(!MLIBRE&&e.t!=='boss'&&pickups.length<(e.dz?3:10)&&Math.random()<((e.dz)?0.02:((e.esp==='esc'||e.esp==='tir')?0.5:0.05))){pickups.push({k:'am',x:e.x,y:Math.min(e.y-8,GY-12),life:900,fall:true,vy:-3});return;}
@@ -5441,10 +5444,11 @@ function drawEnemyBase(e){
       ctx.fillStyle='rgba(15,18,36,.8)';ctx.fillRect(ppx-10,pp.y+12,20,3);ctx.fillStyle='#ffd24a';ctx.fillRect(ppx-10,pp.y+12,20*Math.max(0,pd.hp)/pd.max,3);ctx.restore();}}
     if(e.f2)drawBossF2(e,sx);
     var bo=((stageIdx===5)?(foeOn('cow')?-12:-26):(e.bk?(112-BDIM[e.bk].h-18+(e.bk==='bmo'?-8:0)):0))+(miniOn?-36:0);
-    rr(sx-30,e.y-112+bo,60,7,3,'#fff',INK);
-    ctx.fillStyle='#e07b7b';ctx.fillRect(sx-29,e.y-111+bo,58*(Math.max(0,e.hp)/e.max),5);
-    ctx.fillStyle=INK;ctx.fillRect(sx-0.5,e.y-112+bo,1.5,7);
-    ctx.font='bold 11px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillStyle=INK;ctx.fillText(e.tag,sx,e.y-118+bo);ctx.textAlign='left';
+    var byb=Math.max(e.y-112+bo,76);/* v296: la barra y el nombre del jefe nunca quedan fuera de la pantalla ni debajo del HUD */
+    rr(sx-30,byb,60,7,3,'#fff',INK);
+    ctx.fillStyle='#e07b7b';ctx.fillRect(sx-29,byb+1,58*(Math.max(0,e.hp)/e.max),5);
+    ctx.fillStyle=INK;ctx.fillRect(sx-0.5,byb,1.5,7);
+    ctx.font='bold 11px DM Sans, sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.strokeText(e.tag,sx,byb-6);ctx.fillStyle=INK;ctx.fillText(e.tag,sx,byb-6);ctx.textAlign='left';
     return;
   }
   if(e.conv>0){ctx.globalAlpha=0.55+0.25*Math.sin(frame/5);}
@@ -5486,8 +5490,7 @@ function drawShots(){
       ctx.strokeStyle='#fff6d0';ctx.lineWidth=(b.k==='pi'?2:1.4);ctx.beginPath();ctx.moveTo(tx0+(bx-tx0)*0.4,ty0+(b.y-ty0)*0.4);ctx.lineTo(bx,b.y);ctx.stroke();}
   }
   for(i=0;i<shells.length;i++){var sh=shells[i];ctx.save();ctx.translate(sh.x-camX,sh.y-1);ctx.rotate(sh.r);ctx.globalAlpha=Math.min(1,sh.t/20);ctx.fillStyle=sh.sg?'#c8392e':'#d9a83a';ctx.fillRect(-2.2,-1,4.4,2);if(sh.sg){ctx.fillStyle='#d9a83a';ctx.fillRect(1.2,-1,1.2,2);}ctx.restore();}
-  for(i=0;i<PLY.length;i++){var qz=PLY[i];if(!(qz&&qz.rz>0))continue;var zx=qz.x-camX,zy=qz.y-34*mz(),zr=(26+4*Math.sin(frame/3))*mz(),gz=ctx.createRadialGradient(zx,zy,2,zx,zy,zr*1.6);
-    gz.addColorStop(0,'rgba(190,226,255,.45)');gz.addColorStop(1,'rgba(70,140,235,0)');ctx.fillStyle=gz;ctx.beginPath();ctx.arc(zx,zy,zr*1.6,0,6.3);ctx.fill();}
+  /* v296: se saco el resplandor azul sobre los personajes */
   for(i=0;i<beams.length;i++){if(beams[i].k==='onda'){var on=beams[i],oa=Math.min(1,on.t/10);ctx.save();ctx.strokeStyle='rgba(38,92,206,'+(0.3*oa)+')';ctx.lineWidth=22;ctx.beginPath();ctx.arc(on.x-camX,on.y,on.r,0,6.3);ctx.stroke();ctx.strokeStyle='rgba(150,208,252,'+(0.8*oa)+')';ctx.lineWidth=7;ctx.beginPath();ctx.arc(on.x-camX,on.y,on.r,0,6.3);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,'+oa+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(on.x-camX,on.y,on.r,0,6.3);ctx.stroke();ctx.restore();continue;}
     var bm=beams[i],al=Math.min(1,bm.t/3),pu=1+0.14*Math.sin(frame*1.7),bxx=bm.x0-camX,exx=bm.x1-camX,k2;
     ctx.save();ctx.lineCap='round';
@@ -5496,7 +5499,7 @@ function drawShots(){
     ctx.strokeStyle='rgba(150,208,252,'+(0.85*al)+')';ctx.lineWidth=3.6*pu;ctx.beginPath();ctx.moveTo(bxx,bm.y0);ctx.lineTo(exx,bm.y1);ctx.stroke();
     ctx.strokeStyle='rgba(255,255,255,'+al+')';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(bxx,bm.y0);ctx.lineTo(exx,bm.y1);ctx.stroke();
     /* chispas a lo largo del haz y destello en la boca */
-    for(k2=0;k2<10;k2++){var tt=Math.random()*560,ox2=Math.cos(bm.a)*tt,oy2=Math.sin(bm.a)*tt,jx=rnd(-5,5),jy=rnd(-5,5);
+    for(k2=0;k2<4;k2++){var tt=Math.random()*560,ox2=Math.cos(bm.a)*tt,oy2=Math.sin(bm.a)*tt,jx=rnd(-5,5),jy=rnd(-5,5);
       ctx.fillStyle=k2%2?'rgba(255,255,255,.9)':'rgba(150,208,252,.9)';ctx.fillRect(bxx+ox2+jx,bm.y0+oy2+jy,2,2);}
     ctx.restore();
   }
