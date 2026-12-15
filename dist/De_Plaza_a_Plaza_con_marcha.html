@@ -135,7 +135,7 @@ body.fx-crt #c2,body.fs.fx-crt #c2{border-radius:28px/40px}
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 286 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 287 (quince niveles completos)</p>
 </header>
 <noscript>Este juego necesita JavaScript. Abrilo desde Safari o Chrome (no desde la vista previa de Archivos o del mail).</noscript>
 
@@ -1853,7 +1853,8 @@ function sprKind(t){
 }
 /* dibuja un cuadro de una hoja de sprites con los pies en (x,y); fl = destello al recibir un golpe */
 var MZ=1.7,MZoff=false;function mz(){return (miniOn&&!MZoff)?MZ:1;}
-var NOFLIP={bpo:1,b8:1,b9:1,b10:1,b13:1,e14a:1,e14b:1};
+var NOFLIP={bpo:1,b8:1,b9:1,b10:1,b13:1};/* v287: e14a/e14b (pintor y cuervos) no llevan cartel: giran normal */
+var SIGNP={anti:[[6,0,67,54],[6,0,68,54],[4,0,68,54],[4,0,68,54],[5,0,68,54],[6,0,67,54],[0,0,64,73],[0,0,64,73]]};/* rectangulo del cartel por cuadro: al espejar el personaje el cartel se vuelve a pegar sin espejar */
 function drawFoeFrame(k,fi,x,y,face,fl,al,ks){
   if(k==='cdoc'&&face<0&&foeOn('cdocL')){k='cdocL';face=1;}/* el cartel del doctor se lee aunque mire a la izquierda */
   if(k==='gor'||k==='bmo'||k==='anti')face=-face;/* las hojas del gorila y del mosquito miran a la izquierda */
@@ -1862,6 +1863,7 @@ function drawFoeFrame(k,fi,x,y,face,fl,al,ks){
   ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.imageSmoothingEnabled=true;
   if(al!==undefined)ctx.globalAlpha=al;
   ctx.drawImage(SPI(k),m[0],m[1],m[2],m[3],-m[4]*kk,-h,w,h);
+  if(face<0&&SIGNP[k]&&SIGNP[k][fi]){var sg=SIGNP[k][fi],xd=-m[4]*kk+sg[0]*kk;ctx.save();ctx.scale(-1,1);ctx.drawImage(SPI(k),m[0]+sg[0],m[1]+sg[1],sg[2],sg[3],-(xd+sg[2]*kk),-h+sg[1]*kk,sg[2]*kk,sg[3]*kk);ctx.restore();}
   if(fl){
     FSC.width=m[2];FSC.height=m[3];var g=FSC.getContext('2d');g.clearRect(0,0,m[2],m[3]);
     g.drawImage(SPI(k),m[0],m[1],m[2],m[3],0,0,m[2],m[3]);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,m[2],m[3]);g.globalCompositeOperation='source-over';
@@ -4645,7 +4647,7 @@ function drawHero(x,y,face,moving,ax,ay,S,ch){
   var aimUp=S.shoot>0&&!S.duck&&(ay||0)<=-0.5;
   if(S.mel&&!S.duck)fi=c.shoot[0];
   else if(S.duck)fi=c.duck[(S.shoot>0)?1:0];
-  else if(aimUp&&moving&&!S.air&&Math.abs(ax||0)>=0.3){
+  else if(aimUp&&moving&&!S.air&&Math.abs(ax||0)>=0.3&&!c.ev){
     var wi2=Math.floor(frame/5)%c.walk.length,wm2=mm[c.walk[wi2]],sf=Math.floor(frame/3)%3===2&&mm[17]?17:c.sdg,sm2=mm[sf],ci2=cimg(ck),cutH=wm2[3]*0.33;if(mm[18+wi2]){wm2=mm[18+wi2];cutH=wm2[3];}
     ctx.fillStyle='rgba(10,12,28,.38)';ctx.beginPath();ctx.ellipse(x,y+1,13*mz(),3*mz(),0,0,6.3);ctx.fill();
     ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(x,y);ctx.scale(face,1);
@@ -4653,7 +4655,7 @@ function drawHero(x,y,face,moving,ax,ay,S,ch){
     ctx.drawImage(ci2,sm2[0],sm2[1],sm2[2],sm2[3]-cutH,-sm2[4]*k,-sm2[3]*k,sm2[2]*k,(sm2[3]-cutH)*k);
     ctx.restore();ctx.imageSmoothingEnabled=false;return;
   }
-  else if(moving&&!S.air&&S.shoot>0&&Math.abs(ay||0)<0.5){
+  else if(moving&&!S.air&&S.shoot>0&&Math.abs(ay||0)<0.5&&!c.ev){/* v287: Evita ya camina apuntando; no se corta la cintura */
     var wi3=Math.floor(frame/5)%c.walk.length,wm3=mm[c.walk[wi3]],sm3=mm[shootFi(c,S)],ci4=cimg(ck),cH3=wm3[3]*0.33;if(mm[18+wi3]){wm3=mm[18+wi3];cH3=wm3[3];}
     ctx.fillStyle='rgba(10,12,28,.38)';ctx.beginPath();ctx.ellipse(x,y+1,13*mz(),3*mz(),0,0,6.3);ctx.fill();
     ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(x,y);ctx.scale(face,1);
