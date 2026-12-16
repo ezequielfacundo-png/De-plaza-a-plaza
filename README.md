@@ -141,6 +141,8 @@ Después de cambiar el juego (`src/juego.html`), corré `python3 tools/embed_aud
 
 © 2026 Ezequiel Facundo Pollero. **Todos los derechos reservados.** Se puede jugar, compartir el link y usar en el aula; no se puede copiar, modificar, revender ni usar para entrenar IA sin autorización. Ver `LICENSE` y `AUTORIA.md`.
 
+☕ Si te gustó el juego, podés invitarme un cafecito: https://cafecito.app/ezequielpollero
+
 ## Aclaraciones
 
 - Los datos históricos son un resumen escolar: conviene contrastarlos con la bibliografía (ver `docs/FUENTES.md`).
@@ -159,6 +161,7 @@ Después de cambiar el juego (`src/juego.html`), corré `python3 tools/embed_aud
 - v281: carteles que ya no se espejan (jefes y enemigos con texto), escudo del jefe nuevo (burbuja) y puntos débiles sin cruces, rayo horizontal, rayo peronista casi sin cajas, apuntado arriba consistente, sin topadoras en nivel 9, sin ataque de rejas en jefe 3, salto y arranque de música sin ruidos.
 - v282: nivel 13 (Derechos del trabajador) con fondos nuevos: el barrio y la sede sindical, termina en el COMEDOR.
 - v283: nivel 14 (el luto por Eva, 1952) con fondos nuevos: primero los barrios en luto (con el salón de duelo) y despues la ciudad bajo la lluvia (Callao, cortejo, Congreso, CGT y cementerio).
+- v302: botón de Cafecito en la portada, README y FUNDING.yml.
 - v301: aviso de autoría y licencia (LICENSE, AUTORIA.md, metadatos y pie de portada).
 - v300: nivel 12: dos fondos nuevos (panorama industrial y museo/hangar con decoración patria) entre las fábricas y la zona IAME; el nivel es más largo.
 - v299: el rayo peronizador vuelve a eliminar a los enemigos que toca.
