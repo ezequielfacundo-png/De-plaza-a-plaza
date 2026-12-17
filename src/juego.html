@@ -215,7 +215,7 @@ canvas{border:2px solid #2b2622;box-shadow:0 10px 30px rgba(43,34,22,.28),0 0 0 
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 303 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 304 (quince niveles completos)</p>
   <p style="font-size:12px;opacity:.75">&copy; 2026 Ezequiel Facundo Pollero &middot; Todos los derechos reservados</p>
   <p style="font-size:13px;margin-top:6px"><a href="https://cafecito.app/ezequielpollero" target="_blank" rel="noopener" style="color:inherit">&#9749; Si te gust&oacute;, invitame un cafecito</a></p>
 </header>
@@ -1071,7 +1071,7 @@ function hitAll(bx){var r=false;forP(function(){if(hit(bx,pbox())){r=true;hurtP(
 function newPlayer(x){return {x:x,y:GY,vx:0,vy:0,face:1,hp:10,inv:0,cd:0,spread:0,wp:'base',wt:0,onGround:true,jh:false,aimx:1,aimy:0,moving:false,duck:false};}
 
 /* joystick / control de consola (Gamepad API): stick o cruceta, A/B saltar, X/gatillos disparar, Y arma/golpe, Start pausa */
-var gp2={left:false,right:false,jump:false,fire:false,up:false,down:false,slide:false},gpMW2=false,padLB=[],padRB=[],gmNav={w:0,a:0,b:0,el:null};
+var gp2={left:false,right:false,jump:false,fire:false,up:false,down:false,slide:false},gpMW2=false,padLB=[],padRB=[],padBB=[],gmNav={w:0,a:0,b:0,el:null};
 var gp={left:false,right:false,jump:false,fire:false,up:false,down:false,start:false,slide:false},gpWas=false,gpUpWas=false,gpDnWas=false,gpJWas=false,gpMWas=false;
 function pollPad(){
   var pads=null;try{pads=navigator.getGamepads?navigator.getGamepads():null;}catch(e){}
@@ -1095,9 +1095,10 @@ function pollPad(){
     if(ay>0.5||bt(13)){gg.down=true;dn0=true;}
     var std=(g.mapping==='standard');
     if(bt(0)||(!std&&bt(1)))gg.jump=true;
-    if(std&&bt(1))gg.slide=true;
+    if(std&&bt(0)&&(ay>0.5||bt(13)))gg.slide=true;
     if(bt(2)||bt(6)||bt(7)||(!std&&(bt(4)||bt(5))))gg.fire=true;
     if(std){var plq=PLY[T],pOk=(state==='play'||state==='final')&&plq&&!NET.role;
+      if(bt(1)){if(!padBB[i]&&pOk)cycleGun(T);padBB[i]=true;}else padBB[i]=false;
       if(bt(4)){if(!padLB[i]&&pOk)cycleGun(T);padLB[i]=true;}else padLB[i]=false;
       if(bt(5)){if(!padRB[i]&&pOk&&!plq.melee)startRl(plq);padRB[i]=true;}else padRB[i]=false;}
     if(bt(0))mA=true;if(bt(1))mB=true;
