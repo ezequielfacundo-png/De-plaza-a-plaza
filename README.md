@@ -161,6 +161,7 @@ Después de cambiar el juego (`src/juego.html`), corré `python3 tools/embed_aud
 - v281: carteles que ya no se espejan (jefes y enemigos con texto), escudo del jefe nuevo (burbuja) y puntos débiles sin cruces, rayo horizontal, rayo peronista casi sin cajas, apuntado arriba consistente, sin topadoras en nivel 9, sin ataque de rejas en jefe 3, salto y arranque de música sin ruidos.
 - v282: nivel 13 (Derechos del trabajador) con fondos nuevos: el barrio y la sede sindical, termina en el COMEDOR.
 - v283: nivel 14 (el luto por Eva, 1952) con fondos nuevos: primero los barrios en luto (con el salón de duelo) y despues la ciudad bajo la lluvia (Callao, cortejo, Congreso, CGT y cementerio).
+- v306: Opciones: configuración de botones del joystick (saltar, disparar, cambiar de arma, golpear) y botón Restaurar.
 - v305: joystick genérico: el botón B también cambia de arma (ya no salta).
 - v304: joystick: el botón B cambia de arma (el tobogán pasa a abajo + A).
 - v303: contador de visitas (GoatCounter, gratis y sin cookies).

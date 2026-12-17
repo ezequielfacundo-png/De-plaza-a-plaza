@@ -215,7 +215,7 @@ canvas{border:2px solid #2b2622;box-shadow:0 10px 30px rgba(43,34,22,.28),0 0 0 
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 305 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 306 (quince niveles completos)</p>
   <p style="font-size:12px;opacity:.75">&copy; 2026 Ezequiel Facundo Pollero &middot; Todos los derechos reservados</p>
   <p style="font-size:13px;margin-top:6px"><a href="https://cafecito.app/ezequielpollero" target="_blank" rel="noopener" style="color:inherit">&#9749; Si te gust&oacute;, invitame un cafecito</a></p>
 </header>
@@ -784,7 +784,7 @@ var NET={role:null,pc:null,dc:null,dr:null,open:false,gIn:{},sx:[],curOv:null,sn
 var FXN=['no','crt','ant','sep'],FXL={no:'Sin filtro',crt:'Tele vieja (CRT)',ant:'Antiguo (noticiero de los 40)',sep:'Sepia'};/* v255: sale el pixelado, entra el sepia */
 /* ?filtro=crt|antiguo|sepia|no prueba un filtro sin guardarlo */
 var FXURL=(function(){var m=location.search.match(/[?&]filtro=([a-z]+)/i);if(!m)return '';var v=m[1].toLowerCase();return {crt:'crt',tele:'crt',antiguo:'ant',ant:'ant',sepia:'sep',sep:'sep',pixelado:'no',pix:'no',no:'no',sin:'no'}[v]||'';})();
-var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,nf:false,mm:'niv',pl:1,gm:'kill',mv:3,fx:'no'};
+var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,nf:false,mm:'niv',pl:1,gm:'kill',mv:3,fx:'no',gb:null};
 try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}if(sv0.mv!==3){opt.mm='niv';opt.mv=3;}}}catch(e){}
 if(opt.ch===3)opt.ch=1;if(!(opt.ch>=0&&opt.ch<2))opt.ch=0;if(opt.mm!=='mar'&&opt.mm!=='niv'&&opt.mm!=='tem')opt.mm='mar';if(opt.pl!==2)opt.pl=1;if(opt.gm!=='soft')opt.gm='kill';if(FXN.indexOf(opt.fx)<0)opt.fx='no';
 var CORRIDO=/[?&]corrido/.test(location.search);if(CORRIDO)opt.sg=false;/* ?corrido=1: sin carteles ni preguntas, para probar el juego de corrido */
@@ -1073,8 +1073,16 @@ function newPlayer(x){return {x:x,y:GY,vx:0,vy:0,face:1,hp:10,inv:0,cd:0,spread:
 /* joystick / control de consola (Gamepad API): stick o cruceta, A/B saltar, X/gatillos disparar, Y arma/golpe, Start pausa */
 var gp2={left:false,right:false,jump:false,fire:false,up:false,down:false,slide:false},gpMW2=false,padLB=[],padRB=[],padBB=[],gmNav={w:0,a:0,b:0,el:null};
 var gp={left:false,right:false,jump:false,fire:false,up:false,down:false,start:false,slide:false},gpWas=false,gpUpWas=false,gpDnWas=false,gpJWas=false,gpMWas=false;
+var gbCap=null,gbWait=true,GBN={jump:'Saltar',fire:'Disparar',gun:'Cambiar de arma',melee:'Golpear / disparar (pu\u00f1o)'},GBD={jump:0,fire:2,gun:1,melee:3};
+function gbGet(){var o=opt.gb,r={},k;for(k in GBD)r[k]=(o&&typeof o[k]==='number')?o[k]:GBD[k];return r;}
+function gbPoll(pads){var any=-1,i,j,g;if(pads)for(i=0;i<pads.length;i++){g=pads[i];if(!g||!g.connected)continue;for(j=0;j<g.buttons.length;j++)if(g.buttons[j]&&g.buttons[j].pressed){any=j;break;}if(any>=0)break;}
+  if(any<0){gbWait=false;return;}
+  if(gbWait)return;
+  var o=gbGet();o[gbCap]=any;opt.gb=o;gbCap=null;gbWait=true;saveOpt();refreshOptions();}
 function pollPad(){
   var pads=null;try{pads=navigator.getGamepads?navigator.getGamepads():null;}catch(e){}
+  if(gbCap){try{gbPoll(navigator.getGamepads?navigator.getGamepads():null);}catch(e){}return;}
+  var GB=gbGet(),GBc=!!opt.gb;
   var G=[gp,gp2],st0=false,dn0=false,mb0=false,mb1=false,cnt=0,gk;for(gk=0;gk<2;gk++){G[gk].left=G[gk].right=G[gk].jump=G[gk].fire=G[gk].up=G[gk].down=G[gk].slide=false;}var mA=false,mB=false,mD=0;
   if(pads){for(var i=0;i<pads.length;i++){var g=pads[i];if(!g||!g.connected)continue;var T=(opt.pl===2&&cnt>0)?1:0,gg=G[T];cnt++;
     var ax=g.axes[0]||0,ay=g.axes[1]||0,bt=function(n){return g.buttons[n]&&g.buttons[n].pressed;};
@@ -1098,14 +1106,15 @@ function pollPad(){
     if(std&&bt(0)&&(ay>0.5||bt(13)))gg.slide=true;
     if(bt(2)||bt(6)||bt(7)||(!std&&(bt(4)||bt(5))))gg.fire=true;
     {var plq=PLY[T],pOk=(state==='play'||state==='final')&&plq&&!NET.role;
-      if(bt(1)){if(!padBB[i]&&pOk)cycleGun(T);padBB[i]=true;}else padBB[i]=false;
+      if(bt(GBc?GB.gun:1)){if(!padBB[i]&&pOk)cycleGun(T);padBB[i]=true;}else padBB[i]=false;
     }
+    if(GBc){gg.jump=!!bt(GB.jump);gg.fire=!!(bt(GB.fire)||(std&&(bt(6)||bt(7))));gg.slide=gg.jump&&(ay>0.5||!!bt(13));}
     if(std){var plq=PLY[T],pOk=(state==='play'||state==='final')&&plq&&!NET.role;
       if(bt(4)){if(!padLB[i]&&pOk)cycleGun(T);padLB[i]=true;}else padLB[i]=false;
       if(bt(5)){if(!padRB[i]&&pOk&&!plq.melee)startRl(plq);padRB[i]=true;}else padRB[i]=false;}
     if(bt(0))mA=true;if(bt(1))mB=true;
     if(ay<-0.5||bt(12)||ax<-0.5||bt(14))mD=-1;else if(ay>0.5||bt(13)||ax>0.5||bt(15))mD=1;
-    if(bt(3)){if(T)mb1=true;else mb0=true;}
+    if(bt(GB.melee)){if(T)mb1=true;else mb0=true;}
     if(bt(9))st0=true;
   }}
   if(st0&&!gpWas){
@@ -3277,6 +3286,9 @@ function optionsHtml(){
      '<label style="margin-top:8px"><input type="checkbox" id="oSfx"'+(opt.sfx?' checked':'')+'> Efectos (disparos, explosiones)</label>'+
      '<div style="margin-top:4px">Volumen de los efectos: <span id="oVsv">'+opt.vs+'</span>%<input type="range" id="oVs" min="0" max="100" step="5" value="'+opt.vs+'"></div>'+
      '<small>Si no se escucha nada en el celular, revisá que no esté en silencio y subí el volumen.</small></div>';
+  h+='<div class="opt"><b>Botones del joystick</b><small>Elegí qu\u00e9 bot\u00f3n hace cada cosa. Toc\u00e1 una acci\u00f3n y despu\u00e9s apret\u00e1 el bot\u00f3n del joystick que quer\u00e9s usar. Necesit\u00e1s tener el joystick conectado.</small><div class="chips">';
+  var gbv=gbGet(),gbk;for(gbk in GBN)h+=chip('gb:'+gbk,GBN[gbk]+': '+(gbCap===gbk?'apret\u00e1 un bot\u00f3n\u2026':'bot\u00f3n '+(gbv[gbk]+1)),gbCap===gbk);
+  h+='<button class="chip" data-act="gbreset">Restaurar</button></div></div>';
   h+='<div class="opt">'+plHtml()+'</div>';
   h+='<div class="opt"><b>Fantasma del futuro</b><div class="chips">'+chip('gm:kill','Mortal: si fallás, perdés la etapa',opt.gm!=='soft')+chip('gm:soft','Suave: si fallás, perdés 5 corazones',opt.gm==='soft')+'</div></div>';
   h+='<div class="opt"><b>Música de fondo</b><div class="chips">'+chip('mm:mar','Marchas de corrido',opt.mm==='mar')+chip('mm:niv','Una marcha por nivel',opt.mm==='niv')+chip('mm:tem','Temas de siempre',opt.mm==='tem')+'</div><small>'+MIDS.length+' versiones de la Marcha Peronista (Hugo del Carril, Canaro, tango, milonga, murga, rock y más). Funciona con el juego publicado. Si falta algún tema, suena una música arcade en su lugar.</small>'+dlHtml()+'</div>';
@@ -3302,6 +3314,7 @@ function openOptions(){
 }
 function refreshOptions(){var t=ov.scrollTop;showOv(optionsHtml());ov.scrollTop=t;refreshMarchaStatus();}
 function closeOptions(){
+  gbCap=null;
   saveOpt();stopMarcha();
   if(state==='paused'){state=prevState;hideOv();if(prevState==='play'&&clearT===0)musicStart();}
   else showTitle();
@@ -3368,6 +3381,8 @@ function doAct(a){
   else if(a==='again')showTitle();
   else if(a.indexOf('fpage:')===0)finalPage(parseInt(a.split(':')[1],10));
   else if(a==='tomenu'){saveOpt();stopMarcha();musicStop();fadeA=0;fadeD=0;fadeCb=null;POPE=null;TC=null;miniOn=false;clearT=0;state='title';showTitle();}
+  else if(a.indexOf('gb:')===0){gbCap=a.split(':')[1];gbWait=true;refreshOptions();}
+  else if(a==='gbreset'){opt.gb=null;gbCap=null;saveOpt();refreshOptions();}
   else if(a==='opts')openOptions();
   else if(a.indexOf('ch:')===0){opt.ch=parseInt(a.split(':')[1],10);saveOpt();if(PLY[0])PLY[0].ch=opt.ch;if(PLY[1])PLY[1].ch=opt.ch^1;var bs=card.querySelectorAll('.charbtn');for(var bi=0;bi<bs.length;bi++){bs[bi].classList.toggle('sel',bs[bi].getAttribute('data-act')===a);}}
   else if(a.indexOf('pl:')===0){opt.pl=(parseInt(a.split(':')[1],10)===2)?2:1;saveOpt();var cs=card.querySelectorAll('.chip[data-act^="pl:"]');for(var ci=0;ci<cs.length;ci++){cs[ci].classList.toggle('sel',cs[ci].getAttribute('data-act')===a);}}
