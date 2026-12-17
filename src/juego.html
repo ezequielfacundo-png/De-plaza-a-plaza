@@ -32,6 +32,8 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:var(--ar,1.7778);backgr
 #ctl{display:none;user-select:none;-webkit-user-select:none;touch-action:none}
 body.ctl-show #ctl{display:flex;justify-content:space-between;align-items:flex-end;padding:10px 12px}
 body.ctl-hide #ctl{display:none}
+#fz{display:none;position:absolute;left:0;top:0;width:55%;bottom:0;touch-action:none;-webkit-user-select:none;user-select:none}
+body.ctl-show #fz{display:block}
 #gear{position:absolute;top:44px;right:8px;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:var(--bone);color:var(--ink);font-size:18px;line-height:1;padding:0;opacity:.85;display:none;z-index:5;cursor:pointer}
 .opt{margin:12px 0;padding:10px 12px;background:#fff8e6;border:2px solid var(--line);border-radius:10px;font-size:14px}
 .opt label{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
@@ -215,7 +217,7 @@ canvas{border:2px solid #2b2622;box-shadow:0 10px 30px rgba(43,34,22,.28),0 0 0 
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 307 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 308 (quince niveles completos)</p>
   <p style="font-size:12px;opacity:.75">&copy; 2026 Ezequiel Facundo Pollero &middot; Todos los derechos reservados</p>
   <p style="font-size:13px;margin-top:6px"><a href="https://cafecito.app/ezequielpollero" target="_blank" rel="noopener" style="color:inherit">&#9749; Si te gust&oacute;, invitame un cafecito</a></p>
 </header>
@@ -227,6 +229,7 @@ canvas{border:2px solid #2b2622;box-shadow:0 10px 30px rgba(43,34,22,.28),0 0 0 
   <canvas id="c2" width="640" height="360" aria-hidden="true"></canvas>
   <button id="gear" type="button" tabindex="-1" aria-label="Opciones y pausa">&#9881;</button>
   <button id="fsb" type="button" tabindex="-1" aria-label="Pantalla completa">&#9974;</button>
+  <div id="fz" aria-hidden="true"></div>
   <div id="ctl">
     <div class="grp">
       <div class="stick" id="stick"><span class="ar u">&#9650;</span><span class="ar d">&#9660;</span><span class="ar l">&#9664;</span><span class="ar r">&#9654;</span><div class="knob" id="knob"></div></div>
@@ -784,7 +787,7 @@ var NET={role:null,pc:null,dc:null,dr:null,open:false,gIn:{},sx:[],curOv:null,sn
 var FXN=['no','crt','ant','sep'],FXL={no:'Sin filtro',crt:'Tele vieja (CRT)',ant:'Antiguo (noticiero de los 40)',sep:'Sepia'};/* v255: sale el pixelado, entra el sepia */
 /* ?filtro=crt|antiguo|sepia|no prueba un filtro sin guardarlo */
 var FXURL=(function(){var m=location.search.match(/[?&]filtro=([a-z]+)/i);if(!m)return '';var v=m[1].toLowerCase();return {crt:'crt',tele:'crt',antiguo:'ant',ant:'ant',sepia:'sep',sep:'sep',pixelado:'no',pix:'no',no:'no',sin:'no'}[v]||'';})();
-var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,nf:false,mm:'niv',pl:1,gm:'kill',mv:3,fx:'no',gb:null};
+var opt={inf:true,auto:false,diff:'normal',ctl:touchCap?'show':'hide',op:85,sz:100,mus:true,sfx:true,vm:60,vs:70,ch:0,sg:true,nf:false,mm:'niv',pl:1,gm:'kill',mv:3,fx:'no',gb:null,fl:true};
 try{var sv0=JSON.parse(localStorage.getItem('dpap_opts')||'null');if(sv0){for(var k0 in sv0){if(opt.hasOwnProperty(k0))opt[k0]=sv0[k0];}if(sv0.mv!==3){opt.mm='niv';opt.mv=3;}}}catch(e){}
 if(opt.ch===3)opt.ch=1;if(!(opt.ch>=0&&opt.ch<2))opt.ch=0;if(opt.mm!=='mar'&&opt.mm!=='niv'&&opt.mm!=='tem')opt.mm='mar';if(opt.pl!==2)opt.pl=1;if(opt.gm!=='soft')opt.gm='kill';if(FXN.indexOf(opt.fx)<0)opt.fx='no';
 var CORRIDO=/[?&]corrido/.test(location.search);if(CORRIDO)opt.sg=false;/* ?corrido=1: sin carteles ni preguntas, para probar el juego de corrido */
@@ -3298,6 +3301,7 @@ function optionsHtml(){
      '<small id="oMarchaSt" style="margin-top:6px"></small>'+
      '<div class="chips"><button class="chip" data-act="marchatest">Probar</button><button class="chip" data-act="marchadel">Quitar</button></div></div>';
   h+='<div class="opt"><b>Dificultad</b><div class="chips">'+chip('diff:easy','Fácil',opt.diff==='easy')+chip('diff:normal','Normal',opt.diff==='normal')+chip('diff:hard','Difícil',opt.diff==='hard')+'</div></div>';
+  h+='<div class="opt"><label><input type="checkbox" id="oFl"'+(opt.fl!==false?' checked':'')+'> Joystick flotante</label><small>Toc\u00e1 en cualquier lugar de la mitad izquierda de la pantalla y la palanca aparece ah\u00ed, para no tener que buscarla. Solo en pantallas t\u00e1ctiles.</small></div>';
   h+='<div class="opt"><b>Controles en pantalla</b><div class="chips">'+chip('ctl:show','Mostrar',opt.ctl==='show')+chip('ctl:hide','Ocultar',opt.ctl==='hide')+'</div>'+
      '<small>Si los ocultás, jugás con teclado. Transparentes se siguen pudiendo tocar.</small>'+
      '<div style="margin-top:8px">Transparencia: <span id="oOpv">'+opt.op+'</span>%<input type="range" id="oOp" min="15" max="100" step="5" value="'+opt.op+'"></div>'+
@@ -3325,6 +3329,7 @@ ov.addEventListener('input',function(e){
   if(id==='oOp'){opt.op=parseInt(e.target.value,10);document.getElementById('oOpv').textContent=opt.op;applyOpt();saveOpt();}
   else if(id==='oSz'){opt.sz=parseInt(e.target.value,10);document.getElementById('oSzv').textContent=opt.sz;applyOpt();saveOpt();}
   else if(id==='oInf'){opt.inf=e.target.checked;if(P&&opt.inf)P.hp=10;saveOpt();}
+  else if(id==='oFl'){opt.fl=e.target.checked;saveOpt();}
   else if(id==='oNf'){opt.nf=e.target.checked;saveOpt();}
   else if(id==='oBig'){opt.big=e.target.checked;saveOpt();}
   else if(id==='oSg'){opt.sg=e.target.checked;if(CORRIDO)return;saveOpt();}
@@ -6197,14 +6202,29 @@ bind('bJ','jump');bind('bF','fire');
 (function(){var el=document.getElementById('bM');el.addEventListener('pointerdown',function(e){e.preventDefault();if(state==='play'||state==='final')toggleMelee();});el.addEventListener('contextmenu',function(e){e.preventDefault();});})();
 (function(){
   var st=document.getElementById('stick'),kn=document.getElementById('knob'),pid=null;
+  var fc=null,fz=document.getElementById('fz'),fpid=null;
   function upd(e){
-    var r=st.getBoundingClientRect(),R=r.width/2,cx=r.left+R,cy=r.top+R,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.sqrt(dx*dx+dy*dy),sc=opt.sz/100,m=R*0.62*sc;
+    var r=st.getBoundingClientRect(),R=r.width/2,cx=fc?fc.x:r.left+R,cy=fc?fc.y:r.top+R,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.sqrt(dx*dx+dy*dy),sc=opt.sz/100,m=R*0.62*sc;
     if(d>m){dx=dx/d*m;dy=dy/d*m;}
     kn.style.transform='translate('+dx+'px,'+dy+'px)';
     var t=R*0.2*sc;
     touch.left=dx<-t;touch.right=dx>t;touch.up=dy<-t*1.1;touch.down=dy>t*1.1;
   }
-  function rel(){pid=null;st.classList.remove('on');kn.style.transform='';touch.left=touch.right=touch.up=touch.down=false;}
+  function rel(){pid=null;fpid=null;if(fc){fc=null;st.style.position='';st.style.left='';st.style.top='';st.style.zIndex='';st.style.pointerEvents='';}st.classList.remove('on');kn.style.transform='';touch.left=touch.right=touch.up=touch.down=false;}
+  if(fz){
+    fz.addEventListener('pointerdown',function(e){
+      if(opt.fl===false||e.pointerType==='mouse'||pid!==null||fpid!==null)return;
+      e.preventDefault();fpid=e.pointerId;try{fz.setPointerCapture(fpid);}catch(x){}
+      var r=st.getBoundingClientRect(),w=r.width,h=r.height;
+      fc={x:e.clientX,y:e.clientY};
+      st.style.position='fixed';st.style.left=(fc.x-w/2)+'px';st.style.top=(fc.y-h/2)+'px';st.style.zIndex='5';st.style.pointerEvents='none';
+      st.classList.add('on');upd(e);
+    });
+    fz.addEventListener('pointermove',function(e){if(e.pointerId===fpid&&fc){e.preventDefault();upd(e);}});
+    fz.addEventListener('pointerup',function(e){if(e.pointerId===fpid)rel();});
+    fz.addEventListener('pointercancel',function(e){if(e.pointerId===fpid)rel();});
+    fz.addEventListener('contextmenu',function(e){e.preventDefault();});
+  }
   st.addEventListener('pointerdown',function(e){e.preventDefault();pid=e.pointerId;try{st.setPointerCapture(pid);}catch(x){}st.classList.add('on');upd(e);});
   st.addEventListener('pointermove',function(e){if(e.pointerId===pid){e.preventDefault();upd(e);}});
   st.addEventListener('pointerup',function(e){if(e.pointerId===pid)rel();});
