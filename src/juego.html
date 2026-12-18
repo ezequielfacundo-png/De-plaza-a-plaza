@@ -217,7 +217,7 @@ canvas{border:2px solid #2b2622;box-shadow:0 10px 30px rgba(43,34,22,.28),0 0 0 
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 308 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 310 (quince niveles completos)</p>
   <p style="font-size:12px;opacity:.75">&copy; 2026 Ezequiel Facundo Pollero &middot; Todos los derechos reservados</p>
   <p style="font-size:13px;margin-top:6px"><a href="https://cafecito.app/ezequielpollero" target="_blank" rel="noopener" style="color:inherit">&#9749; Si te gust&oacute;, invitame un cafecito</a></p>
 </header>
@@ -863,6 +863,12 @@ function sfx0(n){
   switch(n){
     case 'shoot':noise(0.07,0.4,'highpass',900);noise(0.1,0.34,'lowpass',1500);tone(150,0.08,'square',0.15,60);break;
     case 'shoot2':noise(0.08,0.28,'bandpass',1600);tone(420,0.1,'triangle',0.16,160);tone(120,0.1,'sine',0.2,50);break;
+    case 'holy':(function(){var t0=AC.currentTime,fs=[261.6,329.6,392,523.3,659.3,784],i,o,g,o2,g2;
+      for(i=0;i<fs.length;i++){o=AC.createOscillator();g=AC.createGain();o.type=i<3?'sine':'triangle';o.frequency.value=fs[i];
+        o2=AC.createOscillator();o2.type='sine';o2.frequency.value=6;g2=AC.createGain();g2.gain.value=2.5;o2.connect(g2);g2.connect(o.frequency);
+        g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(i<3?0.12:0.06,t0+0.9);g.gain.setValueAtTime(i<3?0.12:0.06,t0+1.6);g.gain.exponentialRampToValueAtTime(0.0001,t0+3.6);
+        o.connect(g);g.connect(sfxG);o.start(t0);o2.start(t0);o.stop(t0+3.7);o2.stop(t0+3.7);}
+      tone(1568,1.6,'sine',0.08,0,t0+0.5);tone(2093,1.8,'sine',0.06,0,t0+0.9);tone(2637,2,'sine',0.04,0,t0+1.3);})();break;
     case 'whoosh':noise(0.12,0.22,'bandpass',900);break;
     case 'pop':noise(0.25,0.45,'lowpass',900);tone(220,0.18,'triangle',0.18,80);break;
     case 'dz':noise(0.3,0.22,'highpass',2400);tone(1800,0.28,'sine',0.1,220);break;
@@ -1541,22 +1547,28 @@ var FQ={
 function ghostReset(){GH={k:0,o:null,used:[],qz:null,t:0,fail:0,dn:0,ready:false};ghostMsg='';}
 var POPE=null,popeUsed=false,popeH=[false,false],popeAnn=false;
 var TEACH=["Cada ser humano posee una dignidad sagrada e inalienable, anterior a cualquier mérito, título o utilidad social.", "La grandeza de una sociedad se mide por cómo trata a los más vulnerables, no por su riqueza acumulada.", "La vida humana merece ser acogida, protegida y cuidada en todas sus etapas, desde su inicio hasta su ocaso natural.", "Nadie es descartable: la cultura del descarte hiere el corazón de la humanidad y empobrece a quien descarta.", "La verdadera libertad no es hacer lo que a uno le place sin límite, sino la capacidad de elegir el bien y comprometerse con los demás.", "La fragilidad y el límite no son fallos de la condición humana, sino lugares donde se aprende la ternura y la interdependencia.", "El trabajo digno es un derecho y una fuente de realización personal, no una simple mercancía sujeta al mercado.", "Toda persona tiene derecho a un techo, a la tierra y al trabajo: las tres \"T\" de la dignidad concreta.", "La conciencia recta es un santuario interior que debe formarse en la verdad, la humildad y el discernimiento.", "La grandeza interior florece cuando la persona sale de sí misma y se abre al encuentro con el otro.", "Todos formamos parte de una misma familia humana; ningún hermano es extraño ni ajeno.", "La fraternidad universal exige pasar de la indiferencia a la cercanía y a la compasión activa.", "La cultura del encuentro supera la polarización, el odio y la lógica de \"nosotros contra ellos\".", "El diálogo sincero no exige renunciar a la propia identidad, sino escuchar con respeto para construir puentes.", "La justicia social no es un añadido opcional, sino una exigencia inseparable de la caridad y del bien común.", "Los pobres no son solo destinatarios de ayuda: son sujetos activos, testigos y maestros de humanidad.", "La hospitalidad hacia el migrante y el refugiado pone a prueba la autenticidad ética y espiritual de los pueblos.", "La paz no es la mera ausencia de guerra, sino el fruto de la justicia, el perdón y el cuidado de las relaciones.", "La política, en su sentido más noble, es una de las formas más altas de caridad cuando busca el bien de todos.", "El perdón libera tanto a quien lo ofrece como a quien lo recibe, rompiendo cadenas de resentimiento.", "La Tierra es nuestra \"casa común\", un don compartido que debemos custodiar y no depredar.", "Todo está íntimamente conectado: el grito de la Tierra y el grito de los pobres resuenan juntos.", "La ecología integral une el cuidado ambiental con la justicia social, económica y cultural.", "La codicia y el consumo desmedido destruyen tanto los ecosistemas como el tejido de la solidaridad humana.", "La esperanza cristiana no es un optimismo ingenuo, sino una certeza anclada en la promesa de Dios y en el bien que resiste.", "La alegría auténtica nace de saberse amado y acompañado, incluso en medio de las pruebas y las fatigas.", "La misericordia es el rostro más cercano de Dios y el camino privilegiado para sanar heridas humanas.", "La sinodalidad invita a caminar juntos, escuchando al Espíritu y valorando el aporte de cada miembro del pueblo de Dios.", "La santidad cotidiana se vive en lo ordinario: en la familia, en el oficio, en la vecindad y en la fidelidad diaria.", "La humanidad alcanza su plenitud cuando aprende a amar con ternura, a servir con humildad y a cuidar la vida en todas sus formas."];
-var PG={k:0},TC=null,PGT=[0.36,0.7];
+var PG={k:0},TC=null,PGT=[0.5],TEACHT=900;/* una vez por nivel, a mitad; se queda 15 s (900 cuadros) */
 function popeReady(){return false;}
 function callPope(){}
 function teachN(){var n=st&&st.n;return (n>=1&&n<=15&&stageIdx!==9)?n:0;}
 function popeSpawn(){
-  return;
   var n=teachN();if(!n)return;
-  POPE={sx:W+50,x:camX+W+50,t:0,ph:'in',d:-1,fr:0,al:0,fy:0,n:2*(n-1)+PG.k};PG.k++;
-  sfx('alert');toastTx='¡Viene el papa Francisco del futuro!';toastT=150;
+  POPE={sx:W+50,x:camX+W+50,t:0,ph:'in',d:-1,fr:0,al:0,fy:0,n:2*(n-1)};PG.k++;
+  sfx('holy');popeEvap(true);toastTx='\u00a1Llegan las Magn\u00edficas Humanistas!';toastT=180;
+}
+function popeEvap(first){
+  var i,e,n=0;
+  for(i=0;i<enemies.length;i++){e=enemies[i];if(e&&e.hp>0&&e.t!=='boss'&&e.t!=='flag'){e.dz=1;e.hp=0;killE(e);n++;}}
+  ebullets=[];
+  if(n&&!first&&frame%20===0)sfx('dz');
 }
 function popeTick(){
   var o=POPE;
   if(!o){
-    if(PG.k<2&&state==='play'&&st&&!GH.o&&!bossOn&&!miniOn&&!gateOn&&clearT===0&&teachN()&&camX>=(st.len-W)*PGT[PG.k])popeSpawn();
+    if(PG.k<1&&opt.sg!==false&&state==='play'&&st&&!GH.o&&!bossOn&&!miniOn&&!gateOn&&clearT===0&&teachN()&&camX>=(st.len-W)*PGT[PG.k])popeSpawn();
     return;
   }
+  if(o.ph==='in'||o.ph==='greet')popeEvap(false);
   o.t++;o.al=Math.min(0.9,o.t/25)*(o.ph==='out'?Math.max(0,1-(o.ot||0)/50):1);o.fy=Math.sin(o.t/16)*3;
   if(o.ph==='in'){
     o.sx-=2.1;o.d=-1;o.fr=Math.floor(o.t/7)%4;
@@ -1571,8 +1583,8 @@ function popeTick(){
   if(POPE)o.x=camX+o.sx;
 }
 function openTeach(o){
-  TC={t:0,idx:o.n,txt:TEACH[o.n],lines:null,ready:false,full:false};
-  prevState='play';state='teach';sfx('alert');
+  popeEvap(true);TC={t:0,idx:o.n,txt:TEACH[o.n],lines:null,ready:false,full:false};
+  prevState='play';state='teach';
 }
 function closeTeach(){
   TC=null;state='play';if(POPE){POPE.ph='out';POPE.ot=0;}
@@ -1580,11 +1592,11 @@ function closeTeach(){
 function teachTap(){
   if(state!=='teach'||!TC)return;
   if(!TC.ready){TC.full=true;return;}
-  if(TC.t>=40)closeTeach();
+  if(TC.t>=TEACHT)closeTeach();
 }
 function teachTick(){
   if(!TC)return;TC.t++;
-  if(TC.t>=1800)closeTeach();
+  if(TC.t>=TEACHT*6)closeTeach();
 }
 function teachLines(){
   var w=TC.txt.split(' '),cur='',out=[];
@@ -1601,9 +1613,9 @@ function drawTeachPanel(){
   rr(28,56,592,248,16,'rgba(30,34,52,.25)',null);
   rr(24,50,592,248,16,'#f7f5ee',INK);
   rr(24,50,9,248,5,'#8fb4d9',null);
-  rr(44,62,262,20,10,'#6f93bd',null);
+  rr(44,62,300,20,10,'#6f93bd',null);
   ctx.fillStyle='#fff';ctx.font='bold 10px DM Sans, sans-serif';
-  ctx.fillText('El papa Francisco del futuro \u00b7 ense\u00f1anza '+(TC.idx+1)+' de 30',54,76);
+  ctx.fillText('\u2726 MAGN\u00cdFICAS HUMANISTAS \u2726 \u00b7 '+(Math.floor(TC.idx/2)+1)+' de 15',54,76);
   /* retrato */
   var gl=ctx.createRadialGradient(100,200,10,100,200,80);gl.addColorStop(0,'rgba(190,220,255,.55)');gl.addColorStop(1,'rgba(190,220,255,0)');
   ctx.fillStyle=gl;ctx.fillRect(20,120,160,170);
@@ -1620,16 +1632,16 @@ function drawTeachPanel(){
     left-=ln.length+1;y+=23;
   }
   ctx.font='italic 10px DM Sans, sans-serif';ctx.fillStyle='#6b6a63';
-  ctx.fillText('Reflexi\u00f3n inspirada en el magisterio del papa Francisco',190,262);
+  ctx.fillText('El papa Francisco del futuro \u00b7 reflexi\u00f3n inspirada en su magisterio',190,262);
   /* barra de 30 segundos */
-  var pr=Math.max(0,1-t/1800);
+  var pr=Math.max(0,1-t/TEACHT);
   rr(44,274,300,8,4,'#e1ddcf',null);rr(44,274,Math.max(2,300*pr),8,4,'#6f93bd',null);
-  var ok=TC.ready&&t>=40,b={x:402,y:268,w:196,h:22};
+  var ok=TC.ready&&t>=TEACHT,b={x:402,y:268,w:196,h:22};
   var g2=ok?1+0.03*Math.sin(frame/6):1;
   ctx.save();ctx.translate(b.x+b.w/2,b.y+b.h/2);ctx.scale(g2,g2);ctx.translate(-b.w/2,-b.h/2);
   rr(0,0,b.w,b.h,9,ok?'#e8c36a':'#d8d3c4',INK);
   ctx.fillStyle=INK;ctx.font='bold 12px DM Sans, sans-serif';ctx.textAlign='center';
-  ctx.fillText(ok?'Seguir \u25b6':'Tocá para leer todo',b.w/2,15);
+  ctx.fillText(ok?'Seguir \u25b6':(!TC.ready?'Toc\u00e1 para leer todo':'Pod\u00e9s seguir en '+Math.ceil((TEACHT-t)/60)+' s'),b.w/2,15);
   ctx.restore();ctx.textAlign='left';
   ctx.restore();
 }
