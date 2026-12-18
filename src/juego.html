@@ -217,7 +217,7 @@ canvas{border:2px solid #2b2622;box-shadow:0 10px 30px rgba(43,34,22,.28),0 0 0 
 <body>
 <header>
   <h1>Peroncito y Evita contra el liberalismo</h1>
-  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 308 (quince niveles completos)</p>
+  <p>1945 &middot; 1955 &middot; Un juego de historia argentina &middot; versi&oacute;n 309 (quince niveles completos)</p>
   <p style="font-size:12px;opacity:.75">&copy; 2026 Ezequiel Facundo Pollero &middot; Todos los derechos reservados</p>
   <p style="font-size:13px;margin-top:6px"><a href="https://cafecito.app/ezequielpollero" target="_blank" rel="noopener" style="color:inherit">&#9749; Si te gust&oacute;, invitame un cafecito</a></p>
 </header>
@@ -1546,7 +1546,6 @@ function popeReady(){return false;}
 function callPope(){}
 function teachN(){var n=st&&st.n;return (n>=1&&n<=15&&stageIdx!==9)?n:0;}
 function popeSpawn(){
-  return;
   var n=teachN();if(!n)return;
   POPE={sx:W+50,x:camX+W+50,t:0,ph:'in',d:-1,fr:0,al:0,fy:0,n:2*(n-1)+PG.k};PG.k++;
   sfx('alert');toastTx='¡Viene el papa Francisco del futuro!';toastT=150;
