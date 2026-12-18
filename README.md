@@ -161,6 +161,7 @@ Después de cambiar el juego (`src/juego.html`), corré `python3 tools/embed_aud
 - v281: carteles que ya no se espejan (jefes y enemigos con texto), escudo del jefe nuevo (burbuja) y puntos débiles sin cruces, rayo horizontal, rayo peronista casi sin cajas, apuntado arriba consistente, sin topadoras en nivel 9, sin ataque de rejas en jefe 3, salto y arranque de música sin ruidos.
 - v282: nivel 13 (Derechos del trabajador) con fondos nuevos: el barrio y la sede sindical, termina en el COMEDOR.
 - v283: nivel 14 (el luto por Eva, 1952) con fondos nuevos: primero los barrios en luto (con el salón de duelo) y despues la ciudad bajo la lluvia (Callao, cortejo, Congreso, CGT y cementerio).
+- v314: puntaje por etapa, partida guardada (Continuar) y ranking online (Firebase, hay que completar RANK_URL).
 - v313: botón Artbook en la portada y se quita el link al PDF del juego.
 - v312: Artbook dentro del juego (Opciones → Artbook), carpeta `artbook/` con la versión web y el PDF, y página nueva de las Magníficas Humanistas.
 - v311: papa Francisco con dibujo nuevo (acuarela) y sonido de coro al entrar.
